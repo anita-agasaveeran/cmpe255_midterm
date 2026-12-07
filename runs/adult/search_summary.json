@@ -1,0 +1,85 @@
+{
+ "random_search": {
+  "logreg": {
+   "best_score": 0.928516744707556,
+   "feature_set": "full",
+   "hyperparameters": {
+    "max_iter": 3000,
+    "random_state": 42,
+    "C": 73.92266140516048,
+    "class_weight": null
+   },
+   "n_iter": 20,
+   "seconds": 6.5
+  },
+  "hist_gb": {
+   "best_score": 0.9300698186215884,
+   "feature_set": "full",
+   "hyperparameters": {
+    "random_state": 42,
+    "early_stopping": true,
+    "l2_regularization": 0.05719341217670732,
+    "learning_rate": 0.03453585293743814,
+    "max_features": 1.0,
+    "max_iter": 800,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20
+   },
+   "n_iter": 20,
+   "seconds": 43.9
+  },
+  "random_forest": {
+   "best_score": 0.9197879445463899,
+   "feature_set": "base",
+   "hyperparameters": {
+    "n_estimators": 300,
+    "random_state": 42,
+    "min_samples_leaf": 3,
+    "max_features": 0.2,
+    "max_depth": 16,
+    "class_weight": "balanced_subsample"
+   },
+   "n_iter": 10,
+   "seconds": 37.2
+  }
+ },
+ "nested": [
+  {
+   "family": "hist_gb",
+   "inner_best_mean": 0.9291502562453093,
+   "outer_mean": 0.9300698186215884,
+   "outer_std": 0.003455036209492065,
+   "outer_pr_auc_mean": 0.8321216790453431,
+   "optimism": -0.0009195623762791039
+  },
+  {
+   "family": "logreg",
+   "inner_best_mean": 0.9276028703547607,
+   "outer_mean": 0.9285357254927341,
+   "outer_std": 0.0029801686788694503,
+   "outer_pr_auc_mean": 0.8267933613234597,
+   "optimism": -0.0009328551379733652
+  },
+  {
+   "family": "random_forest",
+   "inner_best_mean": 0.9192505841567213,
+   "outer_mean": 0.91973646771002,
+   "outer_std": 0.0034767604139613133,
+   "outer_pr_auc_mean": 0.809084797459233,
+   "optimism": -0.0004858835532987049
+  }
+ ],
+ "nested_rule_procedure": {
+  "outer_mean": 0.9285357254927341,
+  "outer_std": 0.0029801686788694503,
+  "inner_best_mean": 0.9276028703547607,
+  "outer_pr_auc_mean": 0.8267933613234597,
+  "families_picked": [
+   "logreg",
+   "logreg",
+   "logreg",
+   "logreg",
+   "logreg"
+  ]
+ }
+}

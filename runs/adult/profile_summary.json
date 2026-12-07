@@ -1,0 +1,250 @@
+{
+ "n_rows_raw": 48842,
+ "n_exact_duplicates_removed": 52,
+ "n_rows": 48790,
+ "n_cols": 14,
+ "columns": [
+  "age",
+  "workclass",
+  "fnlwgt",
+  "education",
+  "education-num",
+  "marital-status",
+  "occupation",
+  "relationship",
+  "race",
+  "sex",
+  "capital-gain",
+  "capital-loss",
+  "hours-per-week",
+  "native-country"
+ ],
+ "dtypes": {
+  "age": "float64",
+  "workclass": "str",
+  "fnlwgt": "float64",
+  "education": "str",
+  "education-num": "float64",
+  "marital-status": "str",
+  "occupation": "str",
+  "relationship": "str",
+  "race": "str",
+  "sex": "str",
+  "capital-gain": "float64",
+  "capital-loss": "float64",
+  "hours-per-week": "float64",
+  "native-country": "str"
+ },
+ "positive_rate": 0.23941381430621028,
+ "positive_rate_raw": 0.23928176569346055,
+ "minority_share": 0.23941381430621028,
+ "imbalanced": true,
+ "target_ok": true,
+ "missing_cols": [
+  {
+   "column": "workclass",
+   "n_missing": 2795,
+   "pct_missing": 5.729
+  },
+  {
+   "column": "occupation",
+   "n_missing": 2805,
+   "pct_missing": 5.749
+  },
+  {
+   "column": "native-country",
+   "n_missing": 856,
+   "pct_missing": 1.754
+  }
+ ],
+ "missing_cols_raw_counts": {
+  "workclass": 2799,
+  "occupation": 2809,
+  "native-country": 857
+ },
+ "rows_with_any_missing": 3615,
+ "rows_with_any_missing_pct": 7.41,
+ "missing_patterns": {
+  "none": 45175,
+  "workclass+occupation": 2749,
+  "native-country": 810,
+  "workclass+occupation+native-country": 46,
+  "occupation": 10
+ },
+ "high_missing": [],
+ "near_constant": [],
+ "id_like": [],
+ "high_cardinality": [
+  "fnlwgt"
+ ],
+ "feature_identical_conflicting_label_rows": 10,
+ "feature_identical_conflicting_label_groups": 5,
+ "all_remaining_feature_dups_conflict": true,
+ "rows_feature_dup_if_fnlwgt_dropped": 11097,
+ "extra_dup_rows_if_fnlwgt_dropped": 7351,
+ "fnlwgt": {
+  "min": 12285.0,
+  "max": 1490400.0,
+  "median": 178138.5,
+  "n_unique": 28523,
+  "unique_ratio": 0.5846,
+  "skew": 1.44
+ },
+ "education_one_to_one_with_education_num": true,
+ "education_to_num": {
+  "Preschool": 1,
+  "1st-4th": 2,
+  "5th-6th": 3,
+  "7th-8th": 4,
+  "9th": 5,
+  "10th": 6,
+  "11th": 7,
+  "12th": 8,
+  "HS-grad": 9,
+  "Some-college": 10,
+  "Assoc-voc": 11,
+  "Assoc-acdm": 12,
+  "Bachelors": 13,
+  "Masters": 14,
+  "Prof-school": 15,
+  "Doctorate": 16
+ },
+ "capital": {
+  "capital-gain_pct_zero": 91.73,
+  "capital-loss_pct_zero": 95.32,
+  "both_nonzero_rows": 0,
+  "capital-gain_max": 99999.0,
+  "capital-gain_n_at_99999": 244,
+  "capital-gain_nonzero_median": 7298.0,
+  "capital-loss_nonzero_median": 1887.0
+ },
+ "top_coding": {
+  "hours-per-week_n_at_99": 137,
+  "age_n_at_90": 54
+ },
+ "native_country": {
+  "n_levels": 41,
+  "top": "United-States",
+  "top_share_of_non_missing": 0.9136,
+  "n_levels_lt_0.1pct": 15,
+  "n_levels_lt_50_rows": 17,
+  "smallest": {
+   "Outlying-US(Guam-USVI-etc)": 23,
+   "Scotland": 21,
+   "Honduras": 20,
+   "Hungary": 19,
+   "Holand-Netherlands": 1
+  }
+ },
+ "rare_levels_lt_0.1pct": {
+  "workclass": {
+   "Without-pay": 21,
+   "Never-worked": 10
+  },
+  "marital-status": {
+   "Married-AF-spouse": 37
+  },
+  "occupation": {
+   "Armed-Forces": 15
+  },
+  "native-country": {
+   "Peru": 46,
+   "Ecuador": 45,
+   "France": 38,
+   "Ireland": 37,
+   "Thailand": 30,
+   "Hong": 30,
+   "Cambodia": 28,
+   "Trinadad&Tobago": 27,
+   "Laos": 23,
+   "Yugoslavia": 23,
+   "Outlying-US(Guam-USVI-etc)": 23,
+   "Scotland": 21,
+   "Honduras": 20,
+   "Hungary": 19,
+   "Holand-Netherlands": 1
+  }
+ },
+ "relationship_x_sex": {
+  "Female": {
+   "Husband": 1,
+   "Not-in-family": 5861,
+   "Other-relative": 689,
+   "Own-child": 3370,
+   "Unmarried": 3927,
+   "Wife": 2328
+  },
+  "Male": {
+   "Husband": 19702,
+   "Not-in-family": 6696,
+   "Other-relative": 817,
+   "Own-child": 4199,
+   "Unmarried": 1197,
+   "Wife": 3
+  }
+ },
+ "relationship_x_marital_status": {
+  "Divorced": {
+   "Husband": 0,
+   "Not-in-family": 3626,
+   "Other-relative": 181,
+   "Own-child": 455,
+   "Unmarried": 2368,
+   "Wife": 0
+  },
+  "Married-AF-spouse": {
+   "Husband": 12,
+   "Not-in-family": 0,
+   "Other-relative": 1,
+   "Own-child": 1,
+   "Unmarried": 0,
+   "Wife": 23
+  },
+  "Married-civ-spouse": {
+   "Husband": 19691,
+   "Not-in-family": 23,
+   "Other-relative": 201,
+   "Own-child": 143,
+   "Unmarried": 0,
+   "Wife": 2308
+  },
+  "Married-spouse-absent": {
+   "Husband": 0,
+   "Not-in-family": 329,
+   "Other-relative": 54,
+   "Own-child": 61,
+   "Unmarried": 183,
+   "Wife": 0
+  },
+  "Never-married": {
+   "Husband": 0,
+   "Not-in-family": 7091,
+   "Other-relative": 920,
+   "Own-child": 6738,
+   "Unmarried": 1333,
+   "Wife": 0
+  },
+  "Separated": {
+   "Husband": 0,
+   "Not-in-family": 637,
+   "Other-relative": 79,
+   "Own-child": 146,
+   "Unmarried": 668,
+   "Wife": 0
+  },
+  "Widowed": {
+   "Husband": 0,
+   "Not-in-family": 851,
+   "Other-relative": 70,
+   "Own-child": 25,
+   "Unmarried": 572,
+   "Wife": 0
+  }
+ },
+ "leak_name_hits": [
+  "workclass",
+  "marital-status"
+ ],
+ "known_leaky_still_present": [],
+ "notes": "UCI Adult / Census Income (48,842 rows). '?' means missing. Positive class (>50K) is ~24%, so accuracy alone is misleading."
+}

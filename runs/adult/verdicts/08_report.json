@@ -1,0 +1,19 @@
+{
+ "stage": "08_report",
+ "verdict": "go",
+ "reasons": [
+  "All 10 ds-report sections are present in report.md, and every section cites the artifact behind each number (00_plan.md, data_meta.json, profile.md, split.json summary fields, verdicts/01_data.json, eda.md, verdicts/02_eda.json, segments.md, features.md, features_ablation.csv, cv_results.csv, model.md, selection.json, search_summary.json, nested_cv.csv, cv_finalists_repeated.csv, holdout_metrics.json, holdout_summary.json, holdout_groups.json, holdout.md, audit_pre.json/.md, audit_post.json/.md, verdicts/*.json, agent_log.md).",
+  "The report copies numbers from the artifacts and does not recompute them. The values are those printed in model.md, selection.json, holdout.md and the audit files. The compact CV table rows were cross-checked against the full-precision cv_results.csv, and the full 69-row table is linked rather than reproduced.",
+  "Headline: selected baseline_logreg (shared preprocessor, 'full' features, threshold 0.39). Hold-out ROC-AUC 0.9241 (CI 0.9184-0.9298) and PR-AUC 0.8139, against CV 0.9282 +/- 0.0032 and 0.8267 +/- 0.0057. The post-audit attributes the gap to sampling variation (z = -1.33 ROC, -1.81 PR against a test-size sampling SD).",
+  "The cost of the simplicity rule is stated: on hold-out, HGB beats LR by +0.0026 ROC-AUC (paired CI +0.0010 to +0.0042) and +0.0068 PR-AUC. In CV the gap is +0.0019, and on fresh folds HGB wins 15/15.",
+  "The conservative no_capital figure is reported (hold-out 0.8901 / 0.7027), with the capital-gain proxy rationale and the 99,999 top-code (202/202 positive in training, 244 rows in the full data).",
+  "Caveat disclosed: the files cannot prove the selection rule was fixed before the results. 04_model.py has mtime 20:25:26, after cv_results.csv at 20:18:50.",
+  "The fairness table is reported descriptively, with no causal attribution of the recall gaps. This follows the post-audit's minor note 3. The report also notes that sex is recoverable from the other features (AUC 0.936).",
+  "The integrity section lists the anti-reward-hacking measures and the pre- and post-audit findings tables, including every non-blocking warning and caveat.",
+  "Delivery: report.md and model_card.md are returned inline for the orchestrator to save, as instructed; this stage did not write them to disk."
+ ],
+ "artifacts": [
+  "runs/adult/report.md",
+  "runs/adult/model_card.md"
+ ]
+}

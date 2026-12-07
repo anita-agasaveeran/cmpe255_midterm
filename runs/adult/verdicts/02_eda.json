@@ -1,0 +1,43 @@
+{
+ "stage": "02_eda",
+ "verdict": "go",
+ "reasons": [
+  "EDA ran on the training split only (n=39,032, 9,345 positives, base rate 0.2394) via load_train. The hold-out was never loaded into a variable. Nothing was imputed, encoded, dropped or saved for modeling. Every quoted number is in eda_summary.json or segments_summary.json.",
+  "Leakage smell test: single-feature 5-fold CV ROC-AUC (HGB inside a full Pipeline). Max is relationship 0.781, then marital-status 0.771, occupation 0.730; capital-gain 0.621, capital-loss 0.560, fnlwgt 0.531. No feature reaches the 0.85 warn level, so there is no new leak suspect. Full HGB (14 features) CV ROC-AUC is 0.9283 +/- 0.003 (PR-AUC 0.8296), inside the plan's credible 0.90-0.93 band and below the 0.95 alarm.",
+  "capital-gain/capital-loss soft caution, quantified: capital-gain >= 7,000 is 98.8% positive (1,617/1,636 rows, 17.3% of all positives); capital-gain = 99,999 is 202/202 positive (top-code; next value 41,310); capital-gain 1-3k is 0/562; capital-loss 1.8k-2k is 0.866 (n=806). Without capital-*, CV drops to HGB 0.8945 ROC / 0.7211 PR (-0.034 / -0.109) and logreg 0.8877 / 0.6963. Keep them per the plan; the auditor should report the without-capital ablation as the conservative figure.",
+  "fnlwgt has no usable signal: AUC 0.531, Spearman with y -0.006, decile rates 0.217-0.259, binned MI 0.001. Its kNN MI of 0.037 is a tie artifact (0.003 at k=50). Dropping it raises HGB 0.9283 -> 0.9294. Its exact-value ties (22,145 rows in 7,798 groups) share sex 93.8% and race 94.9% (post-stratification cells), so it is a weak lookup channel for sensitive attributes. Exclude by default; ablation only.",
+  "education vs education-num: exact 1:1 on the training split (Cramer's V 1.0). Dropping the education string changes CV by +0.0002 (HGB) / -0.0001 (logreg). Keep education-num only.",
+  "Fairness: base rates Male 0.303 (n=26,088) vs Female 0.111 (n=12,944); White 0.254 (33,338), Asian-Pac-Islander 0.261 (1,226), Black 0.122 (3,760), Amer-Indian-Eskimo 0.122 (377), Other 0.121 (331). Among Married-civ-spouse the sex gap vanishes (F 0.454 n=1,987 vs M 0.446 n=15,869). Sex is recoverable from relationship alone (AUC 0.866) and from all other features (0.936), and dropping sex+race costs only 0.0004 AUC, so unawareness does not remove sex information. Keep the per-group hold-out report.",
+  "Missingness: workclass/occupation missing (2,233 / 2,241 rows, mostly together) has positive rate 0.094 vs 0.248 present. These are people outside the labour force (31.2% aged <=22, 26.7% aged >=60). Keep as its own level. native-country missing (674) carries no signal (0.251 vs 0.239). The 8 occupation-only-missing rows are all Never-worked.",
+  "Rare levels: native-country has 41 levels in train, 11 with n<30 (189 rows; Holand-Netherlands n=1). US/Mexico/Other/missing rates are 0.245/0.051/0.223/0.251. Also Married-AF-spouse n=28, Without-pay n=20, Armed-Forces n=12, Never-worked n=8. Group them inside the pipeline (min_frequency or a fixed map).",
+  "Caps: hours=99 (112 rows, rate 0.286, in line with the 61-98 band at 0.360) and age=90 (48 rows, rate 0.229; only 12 rows aged 85-89, so heaping at the cap). These are real values; keep all rows. Univariate IQR is degenerate for capital-* (IQR=0) and hours (IQR=5; flags 27.7%).",
+  "Non-linear shapes: age is an inverted U (0.0014 at 17-20, peak 0.382 at 41-50); hours peaks at 51-60 (0.437) then falls; capital-* are step-like. For logreg, fixed capital bands beat raw and log1p (ROC 0.9126 vs 0.9074 vs 0.9010; PR 0.7921 vs 0.7686 vs 0.7421). The band edges were chosen on the training split, so learn them in-fold.",
+  "Segmentation (informational): stratified 6,000-row subsample for k-means/Ward/GMM/LOF; PCA and IsolationForest on all 39,032 rows. Silhouette is best at k=2 (0.285), which is just capital-gain>0 (Ward ARI 0.983). k=5 (silhouette 0.169) re-encodes capital-gain>0, capital-loss>0, married men, young never-married and older low-education people (Ward ARI 0.539). GMM BIC does not settle (minimum at k=9). 80% of variance needs 10 PCs.",
+  "Outliers: IsolationForest (2%, 781 rows) flags mostly non-US (75.0% vs 10.3%) and non-White (81.2% vs 14.6%) rows; LOF flags points near the dense married-male core; IF and LOF overlap is 0 (Jaccard 0.00). No rows were dropped. Dropping IF outliers would bias against minority groups.",
+  "eda.md contains 12 numbered feature hypotheses with evidence. 14 figures were produced (fig01-fig14).",
+  "Environment: scripts were run with PYTHONPATH=src (the venv .pth file is hidden). src/dsagents and tests were not modified."
+ ],
+ "artifacts": [
+  "runs/adult/02_eda.py",
+  "runs/adult/02b_segments.py",
+  "runs/adult/eda.md",
+  "runs/adult/segments.md",
+  "runs/adult/eda_summary.json",
+  "runs/adult/segments_summary.json",
+  "runs/adult/figures/fig01_numeric_distributions.png",
+  "runs/adult/figures/fig02_categorical_counts.png",
+  "runs/adult/figures/fig03_missingness.png",
+  "runs/adult/figures/fig04_rate_by_category.png",
+  "runs/adult/figures/fig05_numeric_by_class.png",
+  "runs/adult/figures/fig06_capital_caps_fnlwgt.png",
+  "runs/adult/figures/fig07_mutual_info.png",
+  "runs/adult/figures/fig08_correlation_redundancy.png",
+  "runs/adult/figures/fig09_probe_ablation.png",
+  "runs/adult/figures/fig10_fairness_proxies.png",
+  "runs/adult/figures/fig11_pca.png",
+  "runs/adult/figures/fig12_kmeans_sweep.png",
+  "runs/adult/figures/fig13_clusters.png",
+  "runs/adult/figures/fig14_outliers.png",
+  "runs/adult/verdicts/02_eda.json"
+ ]
+}

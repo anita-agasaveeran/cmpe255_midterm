@@ -1,0 +1,23 @@
+{
+ "stage": "03_features",
+ "verdict": "go",
+ "reasons": [
+  "features.py is importable as `features` (PYTHONPATH=src:runs/adult). It exposes make_features(), make_preprocessor(scale=True|False) and FEATURE_SETS = {base, full, full_unsupervised, full_bands_only, no_capital, no_sex_race}. The pipeline pickles, and joblib workers (n_jobs=2) unpickle it: CV ROC-AUC 0.9282.",
+  "Every learned value is learned in fit and refit per fold: capital band edges (CapitalBinner.edges_), spline knots (SplineExpand.splines_), medians, scaler, one-hot categories and rare-level grouping (min_frequency=10). No EDA band edge or knot is hard-coded. Two CV training folds learned different capital-gain edges, and transform() leaves the learned state unchanged (asserted).",
+  "The only feature step that reads y is CapitalBinner(method='tree'): supervised discretisation fit on the training fold's non-zero values, with 0 as a fixed band. Leakage self-test: with y permuted, CV ROC-AUC of the full pipeline is 0.5015 +/- 0.0035. The y-free alternative is offered as the full_unsupervised set.",
+  "03_features_check.py fits make_model_pipeline(LogisticRegression(max_iter=2000), features=make_features(), preprocessor=make_preprocessor()) on load_train. The design matrix is 39,032 x 136 with 0 NaN/inf and finite predictions. fnlwgt and the education string do not reach the model. Unseen, missing and out-of-range probe rows score. It does not write cv_results.csv (asserted).",
+  "5-fold stratified CV (seed 42), ROC-AUC / PR-AUC. Logreg: base 0.9072 / 0.7680, full 0.9282 / 0.8266. HGB: base 0.9294 / 0.8315, full 0.9301 / 0.8323. Conservative no_capital: logreg 0.8934 / 0.7135, HGB 0.8943 / 0.7194. no_sex_race (ablation only): logreg 0.9272 / 0.8254, HGB 0.9295 / 0.8311. All are below the 0.95 alarm. Train/CV gaps are 0.0018 (logreg) and 0.014 (HGB).",
+  "Paired 5x3 repeated-CV ablation (features_ablation.csv, 31 variants x logreg/HGB). Selected: in-fold capital bands (H3; removing them costs logreg -0.0157 ROC / -0.0452 PR on 15/15 folds and HGB -0.0011 on 15/15), age spline (H6; logreg -0.0027 without it), hours spline (H7; logreg -0.0009), drop fnlwgt/education (H1/H2), __missing__ level and min_frequency rare grouping (H4/H8). Rejected on CV: log1p capital (-0.022 logreg), not_in_lf, married x edu, hours>40 flag, semantic and country maps, cap flags, k-means distances, education rank collapse.",
+  "Logreg full (0.928) is above the plan's ~0.90 logreg expectation. The whole gain comes from the fine in-fold capital bands (the capital-gain >= 7k step). The permuted-label test and the small train/CV gap rule out a leak. The capital-* caution stands, so the auditor should report no_capital as the conservative figure.",
+  "Caveat: the capital band count (16 bands, >= 25 rows per band) and min_frequency were chosen on the same repeated-CV folds. The gain plateaus (24 bands: +0.0001), so selection optimism is small, but the modeler's nested CV and the hold-out are the honest check. fnlwgt is excluded by plan policy despite a borderline logreg PR +0.0005 (HGB -0.0005).",
+  "No learned transform sits outside the Pipeline. The hold-out was never loaded. src/dsagents/, tests/, split.json and the holdout files were not modified."
+ ],
+ "artifacts": [
+  "runs/adult/features.py",
+  "runs/adult/features.md",
+  "runs/adult/03_features_check.py",
+  "runs/adult/03b_feature_ablation.py",
+  "runs/adult/features_ablation.csv",
+  "runs/adult/verdicts/03_features.json"
+ ]
+}

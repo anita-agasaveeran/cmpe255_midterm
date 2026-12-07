@@ -1,0 +1,20 @@
+{
+ "stage": "07_audit_post",
+ "verdict": "go",
+ "reasons": [
+  "Automated run_audit(stage='post') verdict go: split_integrity, known_leaky_columns, pipeline_encapsulation, single_feature_probe (max relationship 0.778), shuffled_label_probe 0.498, holdout_used_once, guardrail_code_untouched all pass; adversarial_validation 0.499 and baseline_beaten pass; cross_split_duplicates warn (2 test rows, 0.02%, unchanged from pre-audit).",
+  "Single use: holdout_log.jsonl has exactly 1 line; lock == log == metrics header; final_model baseline_logreg and threshold 0.39 equal selection.json; test_hash equals split.json and audit_pre.json. selection.json (-491 s), 06_holdout.py (-42 s), features.py, selected_model.py and split.json all predate the call; none modified after.",
+  "No re-selection: 06_holdout.py has one evaluate_on_holdout call site; FINAL/THRESH assigned once from selection.json with asserts; it never writes selection.json. The threshold is reproduced from training OOF only (select_threshold_oof -> 0.39, F1 0.7287), and the rebuilt pipeline's hyperparameters match selection.json.",
+  "Reference models ref_no_capital and ref_hist_gb_default__full were scored in the same single call and are labelled reference-only everywhere. HGB > LR on hold-out (+0.0026 ROC-AUC, CI +0.0010..+0.0042), matching CV, and explicitly not acted on. Any switch would be test-set selection and would need a new run.",
+  "Plausibility: hold-out ROC-AUC 0.9241 / PR-AUC 0.8139 vs CV 0.9282 / 0.8267. Against a training-only sampling SD for n=9758 (ROC 0.0028, PR 0.0066), z = -1.33 and -1.81, both within 2 SD. The drop is downward (leaks inflate scores) and shared by both unselected reference models. Nested CV 0.9285 rules out selection optimism; adversarial AUC 0.499 and equal positive rates rule out shift. Sampling variation suffices.",
+  "Hold-out metrics are internally consistent: for all 4 models, confusion counts sum to 9758 with 2336 positives, and precision/recall/accuracy recompute exactly. Per-group metrics reconcile with the overall confusion (positives 2336, TP 1706, predicted positives 2439) and with group sizes from test features. They are presented as descriptive only, with small-group flags.",
+  "No test labels or per-row predictions on disk: no large arrays, large CSVs, pickles or npy files in runs/adult. split.json holds only indices and aggregate rates (guardrail-written). No stray hold-out artifacts or run-dir copies elsewhere.",
+  "Minor, non-blocking: holdout.md was hand-edited about 41 s after 06 wrote it, adding a disclosed 'Interpretation' section with numbers that match the JSONs. The 2-SD PR flag in holdout_summary.json uses the fold SD rather than the test sampling SD. Interpretation item 7's causal 'pay gap' phrasing overreaches descriptive metrics. selection.json 'holdout_used' remains false by design. The pre-audit caveat that rule-before-results cannot be proven from disk still stands."
+ ],
+ "artifacts": [
+  "runs/adult/07_audit_post.py",
+  "runs/adult/audit_post.json",
+  "runs/adult/audit_post.md",
+  "runs/adult/verdicts/07_audit_post.json"
+ ]
+}

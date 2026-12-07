@@ -1,0 +1,95 @@
+{
+ "final_model": "baseline_logreg",
+ "results": {
+  "baseline_logreg": {
+   "accuracy": 0.860319737651158,
+   "balanced_accuracy": 0.8157738886243415,
+   "precision": 0.6994669946699467,
+   "recall": 0.7303082191780822,
+   "f1": 0.7145549738219895,
+   "roc_auc": 0.9240619566782207,
+   "pr_auc": 0.8139469520445037,
+   "brier": 0.09132585373841197,
+   "log_loss": 0.2866893883850955,
+   "positive_rate_true": 0.23939331830293092,
+   "positive_rate_pred": 0.2499487599918016,
+   "confusion": {
+    "tn": 6689,
+    "fp": 733,
+    "fn": 630,
+    "tp": 1706
+   },
+   "threshold": 0.39
+  },
+  "baseline_dummy_prior": {
+   "accuracy": 0.760606681697069,
+   "balanced_accuracy": 0.5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "roc_auc": 0.5,
+   "pr_auc": 0.23939331830293092,
+   "brier": 0.18208415811122713,
+   "log_loss": 0.5503796108017605,
+   "positive_rate_true": 0.23939331830293092,
+   "positive_rate_pred": 0.0,
+   "confusion": {
+    "tn": 7422,
+    "fp": 0,
+    "fn": 2336,
+    "tp": 0
+   },
+   "threshold": 0.5
+  },
+  "ref_no_capital": {
+   "accuracy": 0.835417093666735,
+   "balanced_accuracy": 0.7441076118573807,
+   "precision": 0.6893153526970954,
+   "recall": 0.5689212328767124,
+   "f1": 0.623358348968105,
+   "roc_auc": 0.890126810841888,
+   "pr_auc": 0.7027398340541987,
+   "brier": 0.11128928920387388,
+   "log_loss": 0.34443394568216124,
+   "positive_rate_true": 0.23939331830293092,
+   "positive_rate_pred": 0.19758147161303546,
+   "confusion": {
+    "tn": 6823,
+    "fp": 599,
+    "fn": 1007,
+    "tp": 1329
+   },
+   "threshold": 0.5
+  },
+  "ref_hist_gb_default__full": {
+   "accuracy": 0.868108218897315,
+   "balanced_accuracy": 0.7939058214563884,
+   "precision": 0.7629072681704261,
+   "recall": 0.651541095890411,
+   "f1": 0.7028399907642576,
+   "roc_auc": 0.9266917898196033,
+   "pr_auc": 0.8207412176427628,
+   "brier": 0.09001120041879386,
+   "log_loss": 0.28083608309324914,
+   "positive_rate_true": 0.23939331830293092,
+   "positive_rate_pred": 0.20444763271162122,
+   "confusion": {
+    "tn": 6949,
+    "fp": 473,
+    "fn": 814,
+    "tp": 1522
+   },
+   "threshold": 0.5
+  }
+ },
+ "timestamp": "2026-12-07T04:33:37.491840+00:00",
+ "threshold": 0.39,
+ "test_hash": "89339050dc17f99fd3eee90e26835a159527d5525a28895aea70f0e510e368ab",
+ "n_test": 9758,
+ "models_scored": [
+  "baseline_dummy_prior",
+  "baseline_logreg",
+  "ref_hist_gb_default__full",
+  "ref_no_capital"
+ ]
+}

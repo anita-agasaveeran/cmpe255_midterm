@@ -1,0 +1,76 @@
+{
+ "selected_model": "baseline_logreg",
+ "family": "logreg_sharedprep",
+ "estimator_class": "LogisticRegression",
+ "feature_set": "full",
+ "preprocessor": "shared",
+ "hyperparameters": {
+  "max_iter": 2000,
+  "random_state": 42
+ },
+ "primary_metric": "roc_auc",
+ "threshold": 0.39,
+ "threshold_method": "select_threshold_oof (max OOF F1 on stratified_cv(42), training split only)",
+ "oof_f1_at_threshold": 0.7287,
+ "cv_primary_mean": 0.9282,
+ "cv_primary_std": 0.0032,
+ "cv_pr_auc_mean": 0.8267,
+ "cv_pr_auc_std": 0.0057,
+ "cv_overfit_gap_roc_auc": 0.0015,
+ "cv_other": {
+  "accuracy": 0.872,
+  "balanced_accuracy": 0.794,
+  "precision": 0.7826,
+  "recall": 0.6444,
+  "f1": 0.7068,
+  "brier": 0.0883,
+  "log_loss": 0.2781
+ },
+ "cv_other_note": "accuracy/precision/recall/F1 in cv_other use the default 0.5 cut, not the OOF threshold",
+ "selection_rule": "R1 best = eligible (baseline/candidate, non-dummy) row with max CV ROC-AUC; floor = best mean - best std. R2 band = eligible rows with mean >= floor; keep the simplest family in the band (logreg 1 < random_forest 4 < hist_gb 5). R3 within that pool, rows within 0.0005 of the pool's top mean are tied; break ties by smallest overfit gap (train-CV ROC-AUC), then highest CV PR-AUC, then name. R4 the pick must beat the dummy by more than its CV std. Fixed in 04_model.py before any stage-4 result.",
+ "best_overall_model": "hist_gb_default__full",
+ "best_overall_cv_primary_mean": 0.9301,
+ "best_overall_cv_primary_std": 0.0033,
+ "one_sd_band_floor": 0.9268,
+ "best_per_family": {
+  "hist_gb": "hist_gb_default__full",
+  "logreg": "logreg_rs15__full",
+  "logreg_sharedprep": "baseline_logreg",
+  "random_forest": "random_forest_rs07__base"
+ },
+ "margin_over_dummy": 0.4282,
+ "margin_over_dummy_in_sd": 134.4,
+ "margin_over_baseline_logreg": 0.0,
+ "beats_dummy_by_more_than_one_sd": true,
+ "ablations_of_selected": {
+  "no_capital": {
+   "roc_auc": 0.8934,
+   "pr_auc": 0.7141
+  },
+  "no_sex_race": {
+   "roc_auc": 0.9272,
+   "pr_auc": 0.8255
+  }
+ },
+ "n_configurations_tried": 69,
+ "n_configurations_eligible": 60,
+ "search_reproduction_max_abs_dev": 1.6510669671010447e-05,
+ "nested_cv_rule_outer_roc_auc": 0.9285,
+ "nested_cv_rule_outer_std": 0.003,
+ "nested_cv_rule_families_picked": [
+  "logreg",
+  "logreg",
+  "logreg",
+  "logreg",
+  "logreg"
+ ],
+ "fresh_folds_5x3_seed": 2026,
+ "fresh_folds_roc_auc_mean": 0.928,
+ "fresh_folds_roc_auc_std": 0.0031,
+ "reason": "The best CV ROC-AUC is hist_gb_default__full (0.9301 +/- 0.0033). The one-SD floor is 0.9268; 31 eligible rows are in the band, and its simplest complexity level is 1 (logreg/logreg_sharedprep, 11 rows). 9 of those lie within 0.0005 of the pool's top mean 0.9285, and baseline_logreg wins the tie-break (overfit gap 0.0015, PR-AUC 0.8267). Best per family: hist_gb: 0.9301; logreg: 0.9285; logreg_sharedprep: 0.9282; random_forest: 0.9198. It beats the dummy by 0.4282 (134 CV SDs) and baseline_logreg by +0.0000. Fresh 5x3 folds (seed 2026): 0.9280 +/- 0.0031. Nested CV of the whole rule: 0.9285 +/- 0.0030.",
+ "cv": "StratifiedKFold(5, shuffle=True, random_state=42) on the 39,032-row training split",
+ "seed": 42,
+ "sklearn_version": "1.9.1",
+ "rebuild": "PYTHONPATH=src:runs/adult; import selected_model; selected_model.build_selected_pipeline()",
+ "holdout_used": false
+}

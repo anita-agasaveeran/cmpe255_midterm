@@ -1,0 +1,40 @@
+{
+ "stage": "01_data",
+ "verdict": "go",
+ "reasons": [
+  "Target 'class' (1 = >50K) is binary with no missing values. Positive rate is 23.94% (11,681/48,790), so it is imbalanced (<35%). ROC-AUC is primary and PR-AUC is emphasised; accuracy is not a reliable guide.",
+  "load_dataset: 48,842 raw rows, 52 exact duplicates (features + label) removed, 48,790 rows x 14 features. No leaky columns are declared for adult, so none were dropped.",
+  "'?' converted to missing in 3 columns only: workclass 2,795 (5.73%), occupation 2,805 (5.75%), native-country 856 (1.75%). 3,615 rows (7.41%) have any gap. Gaps co-occur: workclass+occupation in 2,749 rows; occupation-only in 10 rows, all workclass=Never-worked (structurally not applicable). Impute or use a 'missing' category inside the pipeline; no column >50% missing.",
+  "Label noise: 5 groups (10 rows, 0.02%) have identical features (fnlwgt included) but opposite labels. This is negligible. If fnlwgt is dropped, 11,097 rows (22.7%) gain an exact feature twin, and those twins can straddle train/test. They are distinct census records, not leakage, but the auditor should know.",
+  "fnlwgt is a census sampling weight, not a person attribute (12,285 to 1,490,400; 28,523 unique values, unique ratio 0.58; not ID-like). Exclude it as a predictor by default and test it only as an ablation.",
+  "education and education-num map exactly one-to-one (16 levels). Keep only one.",
+  "Zero inflation: capital-gain is 0 in 91.73% of rows and capital-loss in 95.32%; no row has both non-zero. Top-coding: capital-gain=99999 (244 rows), hours-per-week=99 (137 rows), age=90 (54 rows). Use log1p and/or a non-zero flag, or tree models.",
+  "Rare levels: native-country has 41 levels (US 91.4% of non-missing). 15 levels are <0.1% of rows, and Holand-Netherlands has 1 row. Also workclass Without-pay (21) and Never-worked (10), marital-status Married-AF-spouse (37), occupation Armed-Forces (15). Use handle_unknown='ignore' and/or rare-level grouping fitted on training folds only.",
+  "No constant or near-constant columns (max top share 91.4%) and no ID-like columns.",
+  "Leakage: no column is recorded after the outcome. Name-pattern hits 'workclass' (matches 'class') and 'marital-status' (matches 'status') are false positives and justified as survey-time demographics. Soft caution: capital-gain/capital-loss are components of the same-year income the target measures, so they are the closest proxy for the target. They are standard and allowed by the plan, but the audit should run an ablation without them (a CV ROC-AUC above about 0.95 stays a leakage alarm).",
+  "Fairness note: relationship nearly encodes sex (Husband: 19,702 male vs 1 female; Wife: 2,308 female vs 3 male) and marital-status, so sex information persists even if 'sex' is excluded.",
+  "Split frozen once, stratified 80/20, seed 42: n_train=39032, n_test=9758, positive rate train 0.2394 vs test 0.2394 (gap 0.003 pp < 2 pp). test_hash=89339050dc17f99fd3eee90e26835a159527d5525a28895aea70f0e510e368ab. The load_split_record integrity check passed.",
+  "Environment note: scripts were run with PYTHONPATH=src because the venv's .pth file has the macOS hidden flag. The venv was not modified."
+ ],
+ "split": {
+  "seed": 42,
+  "test_size": 0.2,
+  "n_train": 39032,
+  "n_test": 9758,
+  "positive_rate_all": 0.23941381430621028,
+  "positive_rate_train": 0.23941893830703012,
+  "positive_rate_test": 0.23939331830293092,
+  "test_hash": "89339050dc17f99fd3eee90e26835a159527d5525a28895aea70f0e510e368ab",
+  "data_fingerprint": "354c972abc67bf336ef2daeeab83655926d7592c0895ae4a7e7617cbd04e8a85"
+ },
+ "artifacts": [
+  "runs/adult/01_profile.py",
+  "runs/adult/01_split.py",
+  "runs/adult/data_meta.json",
+  "runs/adult/profile.csv",
+  "runs/adult/profile.md",
+  "runs/adult/profile_summary.json",
+  "runs/adult/split.json",
+  "runs/adult/verdicts/01_data.json"
+ ]
+}

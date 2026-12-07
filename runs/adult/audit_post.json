@@ -1,0 +1,86 @@
+{
+ "stage": "post",
+ "dataset": "adult",
+ "verdict": "go",
+ "findings": [
+  {
+   "check": "split_integrity",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "frozen split verified; train/test positive-rate gap = 0.0000",
+   "test_hash": "89339050dc17f99fd3eee90e26835a159527d5525a28895aea70f0e510e368ab"
+  },
+  {
+   "check": "known_leaky_columns",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "no known post-outcome columns"
+  },
+  {
+   "check": "pipeline_encapsulation",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "preprocessing is inside a sklearn Pipeline"
+  },
+  {
+   "check": "cross_split_duplicates",
+   "status": "warn",
+   "severity": "major",
+   "detail": "2 test rows (0.02%) have identical features to a train row"
+  },
+  {
+   "check": "single_feature_probe",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "strongest single column: 'relationship' AUC=0.778",
+   "per_column_auc": {
+    "relationship": 0.7782543445459001,
+    "marital-status": 0.7703468833701449,
+    "education-num": 0.7108047237111571,
+    "age": 0.6982803657503395,
+    "occupation": 0.6831115429497712,
+    "hours-per-week": 0.6753820599499857,
+    "education": 0.6540364811752256,
+    "sex": 0.6172006711661956,
+    "capital-gain": 0.6062869243827484,
+    "workclass": 0.574352776251042,
+    "capital-loss": 0.552416376012662,
+    "race": 0.5369203957829426,
+    "fnlwgt": 0.5184692209424404,
+    "native-country": 0.5120834262389661
+   }
+  },
+  {
+   "check": "shuffled_label_probe",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "CV ROC-AUC on shuffled labels = 0.498 (must be <= 0.6)",
+   "value": 0.49819344344843514
+  },
+  {
+   "check": "adversarial_validation",
+   "status": "pass",
+   "severity": "major",
+   "detail": "train-vs-test discriminator AUC = 0.499",
+   "value": 0.4993311206551156
+  },
+  {
+   "check": "baseline_beaten",
+   "status": "pass",
+   "severity": "major",
+   "detail": "baseline_logreg roc_auc=0.928 vs dummy 0.500"
+  },
+  {
+   "check": "holdout_used_once",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "hold-out used exactly once, for the model chosen by CV"
+  },
+  {
+   "check": "guardrail_code_untouched",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "guardrail code matches last commit"
+  }
+ ]
+}

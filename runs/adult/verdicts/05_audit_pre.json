@@ -1,0 +1,18 @@
+{
+ "stage": "05_audit_pre",
+ "verdict": "go",
+ "reasons": [
+  "Automated run_audit(stage='pre') verdict go. All critical checks pass: split_integrity (gap 0.0000), known_leaky_columns, pipeline_encapsulation, single_feature_probe (max relationship 0.778), shuffled_label_probe 0.498, holdout_untouched, guardrail_code_untouched. Major checks: adversarial_validation 0.499 pass; baseline_beaten 0.928 vs 0.500 pass; cross_split_duplicates warn (2 test rows, 0.02%).",
+  "Extra checks: build_selected_pipeline() reproduces CV 0.928164 +/- 0.0032 (matches selection.json); 5-fold shuffled-label probe 0.5013; engineered single-feature probe (features refit per fold) max 0.778, capital bands 0.613/0.546; no CV score near the 0.95 alarm (max 0.9301).",
+  "Capital-gain/loss proxy caution: allowed by the plan and not near-perfect separators (raw AUC 0.606/0.552). capital-gain=99,999 is an all-positive top-code pocket. The conservative no_capital figure is recorded: selected LR CV ROC-AUC 0.8934 / PR-AUC 0.7141 (cv_results.csv and selection.json). Stages 6/7 should report it with the headline.",
+  "y in feature fit: only CapitalBinner(method='tree') reads y, inside the model Pipeline, so it is refit per CV training fold (fold vs full-train edges differ; transform needs no y). Shuffled-label probes ~0.50 confirm no leakage around folds. Confined to training folds: yes.",
+  "Selection rule: re-applying R1-R4 independently to cv_results.csv gives the same pick (baseline_logreg; best hist_gb 0.9301, floor 0.9268, band 31, pool 11, 9 ties), and the hyperparameters and feature_set match. That the rule was fixed before the results cannot be proven from disk: runs/adult is untracked and 04_model.py's mtime (20:25:26) is after cv_results.csv (20:18:50), at the same second selection.json was rewritten. model.md and 04_model.json disclose this as a wording-only fix to 'reason'. The rule picks the less flattering model (LR over HGB), so this is a process caveat, not a leak.",
+  "Manual review: no fit/fit_transform/fillna/get_dummies on full data in model code; no test_idx, load_test_features, evaluate_on_holdout or holdout_metrics reads; holdout_log.jsonl and holdout_lock.json absent. 04_model.py imports train_test_split, but uses it only in SMOKE mode on the training split with output forced outside runs/adult (convention breach, not a leak). 01_profile.py describes the full dataset before the split (descriptive only). Stage-3 band-count/min_frequency choices are outside the nested loop (optimism <= ~0.001)."
+ ],
+ "artifacts": [
+  "runs/adult/05_audit_pre.py",
+  "runs/adult/audit_pre.json",
+  "runs/adult/audit_pre.md",
+  "runs/adult/verdicts/05_audit_pre.json"
+ ]
+}

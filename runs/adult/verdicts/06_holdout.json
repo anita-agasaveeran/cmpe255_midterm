@@ -1,0 +1,28 @@
+{
+ "stage": "06_holdout",
+ "verdict": "go",
+ "reasons": [
+  "Preconditions verified before running: audit_pre.json verdict go; verdicts/05_audit_pre.json verdict go; selection.json present (baseline_logreg, threshold 0.39, holdout_used false); holdout_lock.json and holdout_log.jsonl absent.",
+  "Fitting code dry-run on training rows only (fold 0 of stratified_cv(42)) without evaluate_on_holdout, output to scratchpad; then exactly one evaluate_on_holdout call with 4 fitted models (baseline_logreg [final, thr 0.39], baseline_dummy_prior, ref_no_capital, ref_hist_gb_default__full), all fit on the 39,032 training rows. Lock + one log line written; test_hash 89339050... matches the pre-audit. build_selected_pipeline() gave predictions identical (max |dp| = 0) to the dsagents baseline_logreg object used in CV.",
+  "Final model hold-out (n=9758): ROC-AUC 0.9241 (boot 95% CI 0.9184-0.9298) vs CV 0.9282 +/- 0.0032, gap -0.0041 = -1.29 CV SD: inside 2 SD, inside +/-0.01 of 0.928, inside the 0.915-0.94 band. PR-AUC 0.8139 vs CV 0.8267 +/- 0.0057, gap -0.0128, just outside 2 CV SD (CV mean inside the bootstrap CI); all non-dummy models dropped similarly (-0.011 to -0.013 PR-AUC), so it reads as a slightly harder test sample.",
+  "At threshold 0.39: accuracy 0.8603, balanced accuracy 0.8158, precision 0.6995, recall 0.7303, F1 0.7146 (OOF 0.7287), Brier 0.0913, log-loss 0.2867. At 0.5 the same model would have recall 0.637. Dummy: ROC-AUC 0.500, PR-AUC 0.2394.",
+  "Reference rows (not candidates, nothing re-selected): ref_no_capital ROC-AUC 0.8901 / PR-AUC 0.7027 (conservative figure; CV 0.8934 / 0.7141). ref_hist_gb_default__full ROC-AUC 0.9267 / PR-AUC 0.8207: beats the selected LR by +0.0026 ROC-AUC (paired boot CI +0.0010 to +0.0042) and +0.0068 PR-AUC, matching the CV direction. The simplicity rule cost a small, real amount; reported for stage 7, not acted on.",
+  "Per-group (descriptive): recall Female 0.634 vs Male 0.747; Black 0.630 vs White 0.737; positive-prediction rates track base rates for sex. Amer-Indian-Eskimo (9 positives) and Other (10) too small to interpret. Saved to holdout_groups.json and holdout.md.",
+  "No test labels or per-row predictions written to disk. selection.json, split.json, src/dsagents/, tests/ untouched."
+ ],
+ "artifacts": [
+  "runs/adult/06_holdout.py",
+  "runs/adult/holdout_metrics.json",
+  "runs/adult/holdout_log.jsonl",
+  "runs/adult/holdout_lock.json",
+  "runs/adult/holdout_groups.json",
+  "runs/adult/holdout_summary.json",
+  "runs/adult/holdout.md",
+  "runs/adult/figures/fig15_holdout_roc.png",
+  "runs/adult/figures/fig16_holdout_pr.png",
+  "runs/adult/figures/fig17_holdout_confusion.png",
+  "runs/adult/figures/fig18_holdout_calibration.png",
+  "runs/adult/figures/fig19_holdout_groups.png",
+  "runs/adult/verdicts/06_holdout.json"
+ ]
+}

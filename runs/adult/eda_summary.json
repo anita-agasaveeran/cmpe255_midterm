@@ -1,0 +1,2914 @@
+{
+ "n_train": 39032,
+ "n_pos": 9345,
+ "base_rate": 0.23941893830703012,
+ "univariate_numeric": {
+  "age": {
+   "min": 17.0,
+   "q25": 28.0,
+   "median": 37.0,
+   "q75": 48.0,
+   "max": 90.0,
+   "mean": 38.643651362984215,
+   "skew": 0.554,
+   "kurtosis": -0.19,
+   "skew_log1p": -0.116,
+   "zero_share": 0.0,
+   "n_unique": 74
+  },
+  "fnlwgt": {
+   "min": 12285.0,
+   "q25": 117767.0,
+   "median": 178253.0,
+   "q75": 237469.0,
+   "max": 1490400.0,
+   "mean": 189746.72650645624,
+   "skew": 1.474,
+   "kurtosis": 6.5,
+   "skew_log1p": -0.838,
+   "zero_share": 0.0,
+   "n_unique": 24685
+  },
+  "education-num": {
+   "min": 1.0,
+   "q25": 9.0,
+   "median": 10.0,
+   "q75": 12.0,
+   "max": 16.0,
+   "mean": 10.075655872104939,
+   "skew": -0.317,
+   "kurtosis": 0.62,
+   "skew_log1p": -1.729,
+   "zero_share": 0.0,
+   "n_unique": 16
+  },
+  "capital-gain": {
+   "min": 0.0,
+   "q25": 0.0,
+   "median": 0.0,
+   "q75": 0.0,
+   "max": 99999.0,
+   "mean": 1090.0384556261529,
+   "skew": 11.786,
+   "kurtosis": 149.25,
+   "skew_log1p": 3.124,
+   "zero_share": 0.9178,
+   "n_unique": 122,
+   "nonzero_n": 3210,
+   "nonzero_median": 7298.0,
+   "nonzero_skew_log1p": 0.586,
+   "nonzero_distinct_values": 121,
+   "nonzero_top10_share": 0.5555,
+   "nonzero_top5_values": {
+    "15024": 407,
+    "7688": 323,
+    "7298": 295,
+    "99999": 202,
+    "3103": 123
+   }
+  },
+  "capital-loss": {
+   "min": 0.0,
+   "q25": 0.0,
+   "median": 0.0,
+   "q75": 0.0,
+   "max": 4356.0,
+   "mean": 88.95695839311334,
+   "skew": 4.51,
+   "kurtosis": 19.31,
+   "skew_log1p": 4.26,
+   "zero_share": 0.9524,
+   "n_unique": 98,
+   "nonzero_n": 1856,
+   "nonzero_median": 1887.0,
+   "nonzero_skew_log1p": -3.893,
+   "nonzero_distinct_values": 97,
+   "nonzero_top10_share": 0.5506,
+   "nonzero_top5_values": {
+    "1902": 249,
+    "1977": 213,
+    "1887": 192,
+    "1485": 62,
+    "2415": 61
+   }
+  },
+  "hours-per-week": {
+   "min": 1.0,
+   "q25": 40.0,
+   "median": 40.0,
+   "q75": 45.0,
+   "max": 99.0,
+   "mean": 40.41609448657512,
+   "skew": 0.252,
+   "kurtosis": 2.94,
+   "skew_log1p": -2.326,
+   "zero_share": 0.0,
+   "n_unique": 94,
+   "share_eq_40": 0.4679
+  }
+ },
+ "categorical_counts": {
+  "workclass": {
+   "Private": 27088,
+   "Self-emp-not-inc": 3104,
+   "Local-gov": 2522,
+   "__missing__": 2233,
+   "State-gov": 1590,
+   "Self-emp-inc": 1330,
+   "Federal-gov": 1137,
+   "Without-pay": 20,
+   "Never-worked": 8
+  },
+  "education": {
+   "HS-grad": 12672,
+   "Some-college": 8647,
+   "Bachelors": 6406,
+   "Masters": 2129,
+   "Assoc-voc": 1669,
+   "11th": 1427,
+   "Assoc-acdm": 1292,
+   "10th": 1121,
+   "7th-8th": 759,
+   "Prof-school": 649,
+   "9th": 610,
+   "12th": 522,
+   "Doctorate": 464,
+   "5th-6th": 405,
+   "1st-4th": 197,
+   "Preschool": 63
+  },
+  "marital-status": {
+   "Married-civ-spouse": 17856,
+   "Never-married": 12888,
+   "Divorced": 5311,
+   "Separated": 1241,
+   "Widowed": 1209,
+   "Married-spouse-absent": 499,
+   "Married-AF-spouse": 28
+  },
+  "occupation": {
+   "Prof-specialty": 4913,
+   "Exec-managerial": 4901,
+   "Craft-repair": 4899,
+   "Adm-clerical": 4482,
+   "Sales": 4406,
+   "Other-service": 3919,
+   "Machine-op-inspct": 2384,
+   "__missing__": 2241,
+   "Transport-moving": 1898,
+   "Handlers-cleaners": 1673,
+   "Farming-fishing": 1210,
+   "Tech-support": 1147,
+   "Protective-serv": 763,
+   "Priv-house-serv": 184,
+   "Armed-Forces": 12
+  },
+  "relationship": {
+   "Husband": 15726,
+   "Not-in-family": 10039,
+   "Own-child": 6075,
+   "Unmarried": 4119,
+   "Wife": 1873,
+   "Other-relative": 1200
+  },
+  "race": {
+   "White": 33338,
+   "Black": 3760,
+   "Asian-Pac-Islander": 1226,
+   "Amer-Indian-Eskimo": 377,
+   "Other": 331
+  },
+  "sex": {
+   "Male": 26088,
+   "Female": 12944
+  },
+  "native-country": {
+   "United-States": 35006,
+   "Mexico": 759,
+   "__missing__": 674,
+   "Philippines": 237,
+   "Germany": 173,
+   "Puerto-Rico": 150,
+   "Canada": 145,
+   "El-Salvador": 125,
+   "India": 119,
+   "Cuba": 109,
+   "England": 101,
+   "South": 96,
+   "China": 96,
+   "Italy": 87,
+   "Jamaica": 86,
+   "Dominican-Republic": 83,
+   "Vietnam": 74,
+   "Columbia": 69,
+   "Poland": 68,
+   "Guatemala": 66,
+   "Japan": 66,
+   "Haiti": 62,
+   "Taiwan": 56,
+   "Portugal": 55,
+   "Iran": 50,
+   "Peru": 44,
+   "Nicaragua": 43,
+   "Greece": 42,
+   "Ecuador": 40,
+   "Ireland": 32,
+   "France": 30,
+   "Thailand": 24,
+   "Hong": 24,
+   "Cambodia": 21,
+   "Trinadad&Tobago": 20,
+   "Yugoslavia": 19,
+   "Outlying-US(Guam-USVI-etc)": 19,
+   "Laos": 18,
+   "Scotland": 15,
+   "Honduras": 14,
+   "Hungary": 14,
+   "Holand-Netherlands": 1
+  }
+ },
+ "missingness": {
+  "workclass": {
+   "n_missing": 2233,
+   "pct": 5.721,
+   "rate_missing": 0.0945,
+   "ci_missing": [
+    0.083,
+    0.1073
+   ],
+   "rate_present": 0.2482,
+   "ci_present": [
+    0.2438,
+    0.2527
+   ]
+  },
+  "occupation": {
+   "n_missing": 2241,
+   "pct": 5.741,
+   "rate_missing": 0.0942,
+   "ci_missing": [
+    0.0827,
+    0.107
+   ],
+   "rate_present": 0.2483,
+   "ci_present": [
+    0.2439,
+    0.2527
+   ]
+  },
+  "native-country": {
+   "n_missing": 674,
+   "pct": 1.727,
+   "rate_missing": 0.2507,
+   "ci_missing": [
+    0.2195,
+    0.2848
+   ],
+   "rate_present": 0.2392,
+   "ci_present": [
+    0.235,
+    0.2435
+   ]
+  },
+  "patterns": {
+   "native-country": {
+    "n": 639,
+    "pos": 165,
+    "rate": 0.2582,
+    "ci95": [
+     0.2258,
+     0.2935
+    ],
+    "small": false
+   },
+   "none": {
+    "n": 36152,
+    "pos": 8969,
+    "rate": 0.2481,
+    "ci95": [
+     0.2437,
+     0.2526
+    ],
+    "small": false
+   },
+   "all three": {
+    "n": 35,
+    "pos": 4,
+    "rate": 0.1143,
+    "ci95": [
+     0.0454,
+     0.2595
+    ],
+    "small": false
+   },
+   "workclass+occupation": {
+    "n": 2198,
+    "pos": 207,
+    "rate": 0.0942,
+    "ci95": [
+     0.0827,
+     0.1071
+    ],
+    "small": false
+   },
+   "occupation only": {
+    "n": 8,
+    "pos": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.3244
+    ],
+    "small": true
+   }
+  },
+  "wo_missing_profile": {
+   "median_age_missing": 34.0,
+   "median_age_present": 37.0,
+   "share_age_ge_60_missing": 0.2674,
+   "share_age_ge_60_present": 0.0716,
+   "share_age_le_22_missing": 0.3117,
+   "share_age_le_22_present": 0.1087,
+   "median_hours_missing": 36.0,
+   "median_hours_present": 40.0
+  },
+  "occupation_only_missing_workclass_levels": {
+   "Never-worked": 8
+  }
+ },
+ "rate_by_category": {
+  "workclass": {
+   "Self-emp-inc": {
+    "n": 1330,
+    "pos": 728,
+    "rate": 0.5474,
+    "ci95": [
+     0.5205,
+     0.5739
+    ],
+    "small": false
+   },
+   "Federal-gov": {
+    "n": 1137,
+    "pos": 448,
+    "rate": 0.394,
+    "ci95": [
+     0.366,
+     0.4227
+    ],
+    "small": false
+   },
+   "Local-gov": {
+    "n": 2522,
+    "pos": 740,
+    "rate": 0.2934,
+    "ci95": [
+     0.276,
+     0.3115
+    ],
+    "small": false
+   },
+   "Self-emp-not-inc": {
+    "n": 3104,
+    "pos": 853,
+    "rate": 0.2748,
+    "ci95": [
+     0.2594,
+     0.2908
+    ],
+    "small": false
+   },
+   "State-gov": {
+    "n": 1590,
+    "pos": 437,
+    "rate": 0.2748,
+    "ci95": [
+     0.2535,
+     0.2973
+    ],
+    "small": false
+   },
+   "Private": {
+    "n": 27088,
+    "pos": 5926,
+    "rate": 0.2188,
+    "ci95": [
+     0.2139,
+     0.2237
+    ],
+    "small": false
+   },
+   "Without-pay": {
+    "n": 20,
+    "pos": 2,
+    "rate": 0.1,
+    "ci95": [
+     0.0279,
+     0.301
+    ],
+    "small": true
+   },
+   "__missing__": {
+    "n": 2233,
+    "pos": 211,
+    "rate": 0.0945,
+    "ci95": [
+     0.083,
+     0.1073
+    ],
+    "small": false
+   },
+   "Never-worked": {
+    "n": 8,
+    "pos": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.3244
+    ],
+    "small": true
+   }
+  },
+  "education": {
+   "Doctorate": {
+    "n": 464,
+    "pos": 344,
+    "rate": 0.7414,
+    "ci95": [
+     0.6997,
+     0.7791
+    ],
+    "small": false
+   },
+   "Prof-school": {
+    "n": 649,
+    "pos": 481,
+    "rate": 0.7411,
+    "ci95": [
+     0.7061,
+     0.7734
+    ],
+    "small": false
+   },
+   "Masters": {
+    "n": 2129,
+    "pos": 1175,
+    "rate": 0.5519,
+    "ci95": [
+     0.5307,
+     0.5729
+    ],
+    "small": false
+   },
+   "Bachelors": {
+    "n": 6406,
+    "pos": 2642,
+    "rate": 0.4124,
+    "ci95": [
+     0.4004,
+     0.4245
+    ],
+    "small": false
+   },
+   "Assoc-acdm": {
+    "n": 1292,
+    "pos": 343,
+    "rate": 0.2655,
+    "ci95": [
+     0.2421,
+     0.2902
+    ],
+    "small": false
+   },
+   "Assoc-voc": {
+    "n": 1669,
+    "pos": 425,
+    "rate": 0.2546,
+    "ci95": [
+     0.2343,
+     0.2761
+    ],
+    "small": false
+   },
+   "Some-college": {
+    "n": 8647,
+    "pos": 1642,
+    "rate": 0.1899,
+    "ci95": [
+     0.1818,
+     0.1983
+    ],
+    "small": false
+   },
+   "HS-grad": {
+    "n": 12672,
+    "pos": 2010,
+    "rate": 0.1586,
+    "ci95": [
+     0.1524,
+     0.1651
+    ],
+    "small": false
+   },
+   "12th": {
+    "n": 522,
+    "pos": 40,
+    "rate": 0.0766,
+    "ci95": [
+     0.0568,
+     0.1027
+    ],
+    "small": false
+   },
+   "10th": {
+    "n": 1121,
+    "pos": 70,
+    "rate": 0.0624,
+    "ci95": [
+     0.0497,
+     0.0782
+    ],
+    "small": false
+   },
+   "7th-8th": {
+    "n": 759,
+    "pos": 47,
+    "rate": 0.0619,
+    "ci95": [
+     0.0469,
+     0.0814
+    ],
+    "small": false
+   },
+   "9th": {
+    "n": 610,
+    "pos": 32,
+    "rate": 0.0525,
+    "ci95": [
+     0.0374,
+     0.0731
+    ],
+    "small": false
+   },
+   "5th-6th": {
+    "n": 405,
+    "pos": 20,
+    "rate": 0.0494,
+    "ci95": [
+     0.0322,
+     0.075
+    ],
+    "small": false
+   },
+   "11th": {
+    "n": 1427,
+    "pos": 67,
+    "rate": 0.047,
+    "ci95": [
+     0.0371,
+     0.0592
+    ],
+    "small": false
+   },
+   "1st-4th": {
+    "n": 197,
+    "pos": 6,
+    "rate": 0.0305,
+    "ci95": [
+     0.014,
+     0.0648
+    ],
+    "small": false
+   },
+   "Preschool": {
+    "n": 63,
+    "pos": 1,
+    "rate": 0.0159,
+    "ci95": [
+     0.0028,
+     0.0846
+    ],
+    "small": false
+   }
+  },
+  "marital-status": {
+   "Married-civ-spouse": {
+    "n": 17856,
+    "pos": 7981,
+    "rate": 0.447,
+    "ci95": [
+     0.4397,
+     0.4543
+    ],
+    "small": false
+   },
+   "Married-AF-spouse": {
+    "n": 28,
+    "pos": 10,
+    "rate": 0.3571,
+    "ci95": [
+     0.2071,
+     0.5417
+    ],
+    "small": true
+   },
+   "Divorced": {
+    "n": 5311,
+    "pos": 539,
+    "rate": 0.1015,
+    "ci95": [
+     0.0937,
+     0.1099
+    ],
+    "small": false
+   },
+   "Married-spouse-absent": {
+    "n": 499,
+    "pos": 45,
+    "rate": 0.0902,
+    "ci95": [
+     0.0681,
+     0.1185
+    ],
+    "small": false
+   },
+   "Widowed": {
+    "n": 1209,
+    "pos": 108,
+    "rate": 0.0893,
+    "ci95": [
+     0.0745,
+     0.1067
+    ],
+    "small": false
+   },
+   "Separated": {
+    "n": 1241,
+    "pos": 78,
+    "rate": 0.0629,
+    "ci95": [
+     0.0507,
+     0.0778
+    ],
+    "small": false
+   },
+   "Never-married": {
+    "n": 12888,
+    "pos": 584,
+    "rate": 0.0453,
+    "ci95": [
+     0.0419,
+     0.049
+    ],
+    "small": false
+   }
+  },
+  "occupation": {
+   "Exec-managerial": {
+    "n": 4901,
+    "pos": 2358,
+    "rate": 0.4811,
+    "ci95": [
+     0.4672,
+     0.4951
+    ],
+    "small": false
+   },
+   "Prof-specialty": {
+    "n": 4913,
+    "pos": 2220,
+    "rate": 0.4519,
+    "ci95": [
+     0.438,
+     0.4658
+    ],
+    "small": false
+   },
+   "Armed-Forces": {
+    "n": 12,
+    "pos": 5,
+    "rate": 0.4167,
+    "ci95": [
+     0.1933,
+     0.6805
+    ],
+    "small": true
+   },
+   "Protective-serv": {
+    "n": 763,
+    "pos": 244,
+    "rate": 0.3198,
+    "ci95": [
+     0.2877,
+     0.3537
+    ],
+    "small": false
+   },
+   "Tech-support": {
+    "n": 1147,
+    "pos": 326,
+    "rate": 0.2842,
+    "ci95": [
+     0.2589,
+     0.311
+    ],
+    "small": false
+   },
+   "Sales": {
+    "n": 4406,
+    "pos": 1161,
+    "rate": 0.2635,
+    "ci95": [
+     0.2507,
+     0.2767
+    ],
+    "small": false
+   },
+   "Craft-repair": {
+    "n": 4899,
+    "pos": 1088,
+    "rate": 0.2221,
+    "ci95": [
+     0.2107,
+     0.2339
+    ],
+    "small": false
+   },
+   "Transport-moving": {
+    "n": 1898,
+    "pos": 382,
+    "rate": 0.2013,
+    "ci95": [
+     0.1838,
+     0.2199
+    ],
+    "small": false
+   },
+   "Adm-clerical": {
+    "n": 4482,
+    "pos": 637,
+    "rate": 0.1421,
+    "ci95": [
+     0.1322,
+     0.1527
+    ],
+    "small": false
+   },
+   "Machine-op-inspct": {
+    "n": 2384,
+    "pos": 296,
+    "rate": 0.1242,
+    "ci95": [
+     0.1115,
+     0.138
+    ],
+    "small": false
+   },
+   "Farming-fishing": {
+    "n": 1210,
+    "pos": 142,
+    "rate": 0.1174,
+    "ci95": [
+     0.1004,
+     0.1367
+    ],
+    "small": false
+   },
+   "__missing__": {
+    "n": 2241,
+    "pos": 211,
+    "rate": 0.0942,
+    "ci95": [
+     0.0827,
+     0.107
+    ],
+    "small": false
+   },
+   "Handlers-cleaners": {
+    "n": 1673,
+    "pos": 110,
+    "rate": 0.0658,
+    "ci95": [
+     0.0548,
+     0.0786
+    ],
+    "small": false
+   },
+   "Other-service": {
+    "n": 3919,
+    "pos": 163,
+    "rate": 0.0416,
+    "ci95": [
+     0.0358,
+     0.0483
+    ],
+    "small": false
+   },
+   "Priv-house-serv": {
+    "n": 184,
+    "pos": 2,
+    "rate": 0.0109,
+    "ci95": [
+     0.003,
+     0.0388
+    ],
+    "small": false
+   }
+  },
+  "relationship": {
+   "Wife": {
+    "n": 1873,
+    "pos": 887,
+    "rate": 0.4736,
+    "ci95": [
+     0.451,
+     0.4962
+    ],
+    "small": false
+   },
+   "Husband": {
+    "n": 15726,
+    "pos": 7056,
+    "rate": 0.4487,
+    "ci95": [
+     0.4409,
+     0.4565
+    ],
+    "small": false
+   },
+   "Not-in-family": {
+    "n": 10039,
+    "pos": 1034,
+    "rate": 0.103,
+    "ci95": [
+     0.0972,
+     0.1091
+    ],
+    "small": false
+   },
+   "Unmarried": {
+    "n": 4119,
+    "pos": 234,
+    "rate": 0.0568,
+    "ci95": [
+     0.0501,
+     0.0643
+    ],
+    "small": false
+   },
+   "Other-relative": {
+    "n": 1200,
+    "pos": 41,
+    "rate": 0.0342,
+    "ci95": [
+     0.0253,
+     0.046
+    ],
+    "small": false
+   },
+   "Own-child": {
+    "n": 6075,
+    "pos": 93,
+    "rate": 0.0153,
+    "ci95": [
+     0.0125,
+     0.0187
+    ],
+    "small": false
+   }
+  },
+  "race": {
+   "Asian-Pac-Islander": {
+    "n": 1226,
+    "pos": 320,
+    "rate": 0.261,
+    "ci95": [
+     0.2372,
+     0.2863
+    ],
+    "small": false
+   },
+   "White": {
+    "n": 33338,
+    "pos": 8481,
+    "rate": 0.2544,
+    "ci95": [
+     0.2497,
+     0.2591
+    ],
+    "small": false
+   },
+   "Amer-Indian-Eskimo": {
+    "n": 377,
+    "pos": 46,
+    "rate": 0.122,
+    "ci95": [
+     0.0927,
+     0.1589
+    ],
+    "small": false
+   },
+   "Black": {
+    "n": 3760,
+    "pos": 458,
+    "rate": 0.1218,
+    "ci95": [
+     0.1117,
+     0.1327
+    ],
+    "small": false
+   },
+   "Other": {
+    "n": 331,
+    "pos": 40,
+    "rate": 0.1208,
+    "ci95": [
+     0.09,
+     0.1604
+    ],
+    "small": false
+   }
+  },
+  "sex": {
+   "Male": {
+    "n": 26088,
+    "pos": 7912,
+    "rate": 0.3033,
+    "ci95": [
+     0.2977,
+     0.3089
+    ],
+    "small": false
+   },
+   "Female": {
+    "n": 12944,
+    "pos": 1433,
+    "rate": 0.1107,
+    "ci95": [
+     0.1054,
+     0.1162
+    ],
+    "small": false
+   }
+  },
+  "native-country": {
+   "France": {
+    "n": 30,
+    "pos": 13,
+    "rate": 0.4333,
+    "ci95": [
+     0.2738,
+     0.608
+    ],
+    "small": false
+   },
+   "India": {
+    "n": 119,
+    "pos": 51,
+    "rate": 0.4286,
+    "ci95": [
+     0.3433,
+     0.5183
+    ],
+    "small": false
+   },
+   "Taiwan": {
+    "n": 56,
+    "pos": 22,
+    "rate": 0.3929,
+    "ci95": [
+     0.2758,
+     0.5237
+    ],
+    "small": false
+   },
+   "England": {
+    "n": 101,
+    "pos": 39,
+    "rate": 0.3861,
+    "ci95": [
+     0.297,
+     0.4836
+    ],
+    "small": false
+   },
+   "Yugoslavia": {
+    "n": 19,
+    "pos": 7,
+    "rate": 0.3684,
+    "ci95": [
+     0.1915,
+     0.5896
+    ],
+    "small": true
+   },
+   "Iran": {
+    "n": 50,
+    "pos": 18,
+    "rate": 0.36,
+    "ci95": [
+     0.2414,
+     0.4986
+    ],
+    "small": false
+   },
+   "Greece": {
+    "n": 42,
+    "pos": 15,
+    "rate": 0.3571,
+    "ci95": [
+     0.2299,
+     0.5083
+    ],
+    "small": false
+   },
+   "Japan": {
+    "n": 66,
+    "pos": 22,
+    "rate": 0.3333,
+    "ci95": [
+     0.2316,
+     0.4534
+    ],
+    "small": false
+   },
+   "Canada": {
+    "n": 145,
+    "pos": 48,
+    "rate": 0.331,
+    "ci95": [
+     0.2597,
+     0.4111
+    ],
+    "small": false
+   },
+   "Italy": {
+    "n": 87,
+    "pos": 27,
+    "rate": 0.3103,
+    "ci95": [
+     0.2229,
+     0.4138
+    ],
+    "small": false
+   },
+   "Philippines": {
+    "n": 237,
+    "pos": 70,
+    "rate": 0.2954,
+    "ci95": [
+     0.2409,
+     0.3563
+    ],
+    "small": false
+   },
+   "Germany": {
+    "n": 173,
+    "pos": 51,
+    "rate": 0.2948,
+    "ci95": [
+     0.2319,
+     0.3666
+    ],
+    "small": false
+   },
+   "Hong": {
+    "n": 24,
+    "pos": 7,
+    "rate": 0.2917,
+    "ci95": [
+     0.1491,
+     0.4917
+    ],
+    "small": true
+   },
+   "Hungary": {
+    "n": 14,
+    "pos": 4,
+    "rate": 0.2857,
+    "ci95": [
+     0.1172,
+     0.5465
+    ],
+    "small": true
+   },
+   "Ireland": {
+    "n": 32,
+    "pos": 9,
+    "rate": 0.2812,
+    "ci95": [
+     0.1556,
+     0.4537
+    ],
+    "small": false
+   },
+   "__missing__": {
+    "n": 674,
+    "pos": 169,
+    "rate": 0.2507,
+    "ci95": [
+     0.2195,
+     0.2848
+    ],
+    "small": false
+   },
+   "China": {
+    "n": 96,
+    "pos": 24,
+    "rate": 0.25,
+    "ci95": [
+     0.1741,
+     0.3451
+    ],
+    "small": false
+   },
+   "Cuba": {
+    "n": 109,
+    "pos": 27,
+    "rate": 0.2477,
+    "ci95": [
+     0.1762,
+     0.3364
+    ],
+    "small": false
+   },
+   "United-States": {
+    "n": 35006,
+    "pos": 8558,
+    "rate": 0.2445,
+    "ci95": [
+     0.24,
+     0.249
+    ],
+    "small": false
+   },
+   "Cambodia": {
+    "n": 21,
+    "pos": 5,
+    "rate": 0.2381,
+    "ci95": [
+     0.1063,
+     0.4509
+    ],
+    "small": true
+   },
+   "Scotland": {
+    "n": 15,
+    "pos": 3,
+    "rate": 0.2,
+    "ci95": [
+     0.0705,
+     0.4519
+    ],
+    "small": true
+   },
+   "South": {
+    "n": 96,
+    "pos": 17,
+    "rate": 0.1771,
+    "ci95": [
+     0.1136,
+     0.2654
+    ],
+    "small": false
+   },
+   "Poland": {
+    "n": 68,
+    "pos": 12,
+    "rate": 0.1765,
+    "ci95": [
+     0.1039,
+     0.2836
+    ],
+    "small": false
+   },
+   "Thailand": {
+    "n": 24,
+    "pos": 4,
+    "rate": 0.1667,
+    "ci95": [
+     0.0668,
+     0.3585
+    ],
+    "small": true
+   },
+   "Ecuador": {
+    "n": 40,
+    "pos": 6,
+    "rate": 0.15,
+    "ci95": [
+     0.0706,
+     0.2907
+    ],
+    "small": false
+   },
+   "Portugal": {
+    "n": 55,
+    "pos": 8,
+    "rate": 0.1455,
+    "ci95": [
+     0.0756,
+     0.2616
+    ],
+    "small": false
+   },
+   "Haiti": {
+    "n": 62,
+    "pos": 8,
+    "rate": 0.129,
+    "ci95": [
+     0.0669,
+     0.2345
+    ],
+    "small": false
+   },
+   "Jamaica": {
+    "n": 86,
+    "pos": 11,
+    "rate": 0.1279,
+    "ci95": [
+     0.0729,
+     0.2147
+    ],
+    "small": false
+   },
+   "Puerto-Rico": {
+    "n": 150,
+    "pos": 17,
+    "rate": 0.1133,
+    "ci95": [
+     0.072,
+     0.174
+    ],
+    "small": false
+   },
+   "Trinadad&Tobago": {
+    "n": 20,
+    "pos": 2,
+    "rate": 0.1,
+    "ci95": [
+     0.0279,
+     0.301
+    ],
+    "small": true
+   },
+   "Peru": {
+    "n": 44,
+    "pos": 4,
+    "rate": 0.0909,
+    "ci95": [
+     0.0359,
+     0.2116
+    ],
+    "small": false
+   },
+   "Vietnam": {
+    "n": 74,
+    "pos": 6,
+    "rate": 0.0811,
+    "ci95": [
+     0.0377,
+     0.1658
+    ],
+    "small": false
+   },
+   "Honduras": {
+    "n": 14,
+    "pos": 1,
+    "rate": 0.0714,
+    "ci95": [
+     0.0127,
+     0.3147
+    ],
+    "small": true
+   },
+   "Columbia": {
+    "n": 69,
+    "pos": 4,
+    "rate": 0.058,
+    "ci95": [
+     0.0228,
+     0.1398
+    ],
+    "small": false
+   },
+   "El-Salvador": {
+    "n": 125,
+    "pos": 7,
+    "rate": 0.056,
+    "ci95": [
+     0.0274,
+     0.1111
+    ],
+    "small": false
+   },
+   "Laos": {
+    "n": 18,
+    "pos": 1,
+    "rate": 0.0556,
+    "ci95": [
+     0.0099,
+     0.2576
+    ],
+    "small": true
+   },
+   "Outlying-US(Guam-USVI-etc)": {
+    "n": 19,
+    "pos": 1,
+    "rate": 0.0526,
+    "ci95": [
+     0.0094,
+     0.2464
+    ],
+    "small": true
+   },
+   "Mexico": {
+    "n": 759,
+    "pos": 39,
+    "rate": 0.0514,
+    "ci95": [
+     0.0378,
+     0.0695
+    ],
+    "small": false
+   },
+   "Nicaragua": {
+    "n": 43,
+    "pos": 2,
+    "rate": 0.0465,
+    "ci95": [
+     0.0128,
+     0.1546
+    ],
+    "small": false
+   },
+   "Guatemala": {
+    "n": 66,
+    "pos": 3,
+    "rate": 0.0455,
+    "ci95": [
+     0.0156,
+     0.1253
+    ],
+    "small": false
+   },
+   "Dominican-Republic": {
+    "n": 83,
+    "pos": 3,
+    "rate": 0.0361,
+    "ci95": [
+     0.0124,
+     0.101
+    ],
+    "small": false
+   },
+   "Holand-Netherlands": {
+    "n": 1,
+    "pos": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.7935
+    ],
+    "small": true
+   }
+  }
+ },
+ "rate_by_education_num": {
+  "1": {
+   "n": 63,
+   "pos": 1,
+   "rate": 0.0159,
+   "ci95": [
+    0.0028,
+    0.0846
+   ],
+   "small": false
+  },
+  "2": {
+   "n": 197,
+   "pos": 6,
+   "rate": 0.0305,
+   "ci95": [
+    0.014,
+    0.0648
+   ],
+   "small": false
+  },
+  "3": {
+   "n": 405,
+   "pos": 20,
+   "rate": 0.0494,
+   "ci95": [
+    0.0322,
+    0.075
+   ],
+   "small": false
+  },
+  "4": {
+   "n": 759,
+   "pos": 47,
+   "rate": 0.0619,
+   "ci95": [
+    0.0469,
+    0.0814
+   ],
+   "small": false
+  },
+  "5": {
+   "n": 610,
+   "pos": 32,
+   "rate": 0.0525,
+   "ci95": [
+    0.0374,
+    0.0731
+   ],
+   "small": false
+  },
+  "6": {
+   "n": 1121,
+   "pos": 70,
+   "rate": 0.0624,
+   "ci95": [
+    0.0497,
+    0.0782
+   ],
+   "small": false
+  },
+  "7": {
+   "n": 1427,
+   "pos": 67,
+   "rate": 0.047,
+   "ci95": [
+    0.0371,
+    0.0592
+   ],
+   "small": false
+  },
+  "8": {
+   "n": 522,
+   "pos": 40,
+   "rate": 0.0766,
+   "ci95": [
+    0.0568,
+    0.1027
+   ],
+   "small": false
+  },
+  "9": {
+   "n": 12672,
+   "pos": 2010,
+   "rate": 0.1586,
+   "ci95": [
+    0.1524,
+    0.1651
+   ],
+   "small": false
+  },
+  "10": {
+   "n": 8647,
+   "pos": 1642,
+   "rate": 0.1899,
+   "ci95": [
+    0.1818,
+    0.1983
+   ],
+   "small": false
+  },
+  "11": {
+   "n": 1669,
+   "pos": 425,
+   "rate": 0.2546,
+   "ci95": [
+    0.2343,
+    0.2761
+   ],
+   "small": false
+  },
+  "12": {
+   "n": 1292,
+   "pos": 343,
+   "rate": 0.2655,
+   "ci95": [
+    0.2421,
+    0.2902
+   ],
+   "small": false
+  },
+  "13": {
+   "n": 6406,
+   "pos": 2642,
+   "rate": 0.4124,
+   "ci95": [
+    0.4004,
+    0.4245
+   ],
+   "small": false
+  },
+  "14": {
+   "n": 2129,
+   "pos": 1175,
+   "rate": 0.5519,
+   "ci95": [
+    0.5307,
+    0.5729
+   ],
+   "small": false
+  },
+  "15": {
+   "n": 649,
+   "pos": 481,
+   "rate": 0.7411,
+   "ci95": [
+    0.7061,
+    0.7734
+   ],
+   "small": false
+  },
+  "16": {
+   "n": 464,
+   "pos": 344,
+   "rate": 0.7414,
+   "ci95": [
+    0.6997,
+    0.7791
+   ],
+   "small": false
+  }
+ },
+ "numeric_by_class": {
+  "age": {
+   "median_pos": 43.0,
+   "median_neg": 34.0,
+   "mean_pos": 44.28,
+   "mean_neg": 36.87,
+   "cohens_d": 0.556,
+   "cohens_d_log1p": 0.645,
+   "auc_raw_rank": 0.6821
+  },
+  "fnlwgt": {
+   "median_pos": 176683.0,
+   "median_neg": 178953.0,
+   "mean_pos": 188663.94,
+   "mean_neg": 190087.57,
+   "cohens_d": -0.013,
+   "cohens_d_log1p": 0.004,
+   "auc_raw_rank": 0.4963
+  },
+  "education-num": {
+   "median_pos": 12.0,
+   "median_neg": 9.0,
+   "mean_pos": 11.6,
+   "mean_neg": 9.59,
+   "cohens_d": 0.831,
+   "cohens_d_log1p": 0.714,
+   "auc_raw_rank": 0.7171
+  },
+  "capital-gain": {
+   "median_pos": 0.0,
+   "median_neg": 0.0,
+   "mean_pos": 4095.78,
+   "mean_neg": 143.88,
+   "cohens_d": 0.536,
+   "cohens_d_log1p": 0.71,
+   "auc_raw_rank": 0.5897
+  },
+  "capital-loss": {
+   "median_pos": 0.0,
+   "median_neg": 0.0,
+   "mean_pos": 200.01,
+   "mean_neg": 54.0,
+   "cohens_d": 0.364,
+   "cohens_d_log1p": 0.34,
+   "auc_raw_rank": 0.5358
+  },
+  "hours-per-week": {
+   "median_pos": 40.0,
+   "median_neg": 40.0,
+   "mean_pos": 45.46,
+   "mean_neg": 38.83,
+   "cohens_d": 0.55,
+   "cohens_d_log1p": 0.488,
+   "auc_raw_rank": 0.6727
+  }
+ },
+ "interaction_edu_x_married": {
+  "1|not_married": {
+   "n": 36,
+   "rate": 0.0278
+  },
+  "1|married": {
+   "n": 27,
+   "rate": 0.0
+  },
+  "2|not_married": {
+   "n": 93,
+   "rate": 0.0
+  },
+  "2|married": {
+   "n": 104,
+   "rate": 0.0577
+  },
+  "3|not_married": {
+   "n": 191,
+   "rate": 0.0052
+  },
+  "3|married": {
+   "n": 214,
+   "rate": 0.0888
+  },
+  "4|not_married": {
+   "n": 330,
+   "rate": 0.0121
+  },
+  "4|married": {
+   "n": 429,
+   "rate": 0.1002
+  },
+  "5|not_married": {
+   "n": 329,
+   "rate": 0.0243
+  },
+  "5|married": {
+   "n": 281,
+   "rate": 0.0854
+  },
+  "6|not_married": {
+   "n": 700,
+   "rate": 0.01
+  },
+  "6|married": {
+   "n": 421,
+   "rate": 0.1496
+  },
+  "7|not_married": {
+   "n": 996,
+   "rate": 0.01
+  },
+  "7|married": {
+   "n": 431,
+   "rate": 0.1323
+  },
+  "8|not_married": {
+   "n": 372,
+   "rate": 0.0161
+  },
+  "8|married": {
+   "n": 150,
+   "rate": 0.2267
+  },
+  "9|not_married": {
+   "n": 6876,
+   "rate": 0.0303
+  },
+  "9|married": {
+   "n": 5796,
+   "rate": 0.3109
+  },
+  "10|not_married": {
+   "n": 5333,
+   "rate": 0.0366
+  },
+  "10|married": {
+   "n": 3314,
+   "rate": 0.4366
+  },
+  "11|not_married": {
+   "n": 848,
+   "rate": 0.0637
+  },
+  "11|married": {
+   "n": 821,
+   "rate": 0.4519
+  },
+  "12|not_married": {
+   "n": 720,
+   "rate": 0.0556
+  },
+  "12|married": {
+   "n": 572,
+   "rate": 0.5297
+  },
+  "13|not_married": {
+   "n": 3128,
+   "rate": 0.1391
+  },
+  "13|married": {
+   "n": 3278,
+   "rate": 0.6733
+  },
+  "14|not_married": {
+   "n": 899,
+   "rate": 0.2614
+  },
+  "14|married": {
+   "n": 1230,
+   "rate": 0.7642
+  },
+  "15|not_married": {
+   "n": 179,
+   "rate": 0.4581
+  },
+  "15|married": {
+   "n": 470,
+   "rate": 0.8489
+  },
+  "16|not_married": {
+   "n": 146,
+   "rate": 0.5342
+  },
+  "16|married": {
+   "n": 318,
+   "rate": 0.8365
+  }
+ },
+ "interaction_age_x_sex": {
+  "[16, 25)|Female": {
+   "n": 3049,
+   "rate": 0.0075
+  },
+  "[16, 25)|Male": {
+   "n": 3687,
+   "rate": 0.0165
+  },
+  "[25, 35)|Female": {
+   "n": 3358,
+   "rate": 0.0989
+  },
+  "[25, 35)|Male": {
+   "n": 6688,
+   "rate": 0.2011
+  },
+  "[35, 45)|Female": {
+   "n": 2842,
+   "rate": 0.1907
+  },
+  "[35, 45)|Male": {
+   "n": 6916,
+   "rate": 0.3927
+  },
+  "[45, 55)|Female": {
+   "n": 2028,
+   "rate": 0.1746
+  },
+  "[45, 55)|Male": {
+   "n": 4963,
+   "rate": 0.4842
+  },
+  "[55, 65)|Female": {
+   "n": 1123,
+   "rate": 0.1264
+  },
+  "[55, 65)|Male": {
+   "n": 2725,
+   "rate": 0.3996
+  },
+  "[65, 91)|Female": {
+   "n": 544,
+   "rate": 0.0735
+  },
+  "[65, 91)|Male": {
+   "n": 1109,
+   "rate": 0.2687
+  }
+ },
+ "interaction_married_x_sex": {
+  "not_married|Female": {
+   "n": 10957,
+   "rate": 0.0485
+  },
+  "not_married|Male": {
+   "n": 10219,
+   "rate": 0.0815
+  },
+  "married|Female": {
+   "n": 1987,
+   "rate": 0.454
+  },
+  "married|Male": {
+   "n": 15869,
+   "rate": 0.4461
+  }
+ },
+ "capital_and_caps": {
+  "capital_gain_bins": {
+   "0": {
+    "n": 35822,
+    "pos": 7356,
+    "rate": 0.2053,
+    "ci95": [
+     0.2012,
+     0.2096
+    ],
+    "small": false
+   },
+   "1-3k": {
+    "n": 562,
+    "pos": 0,
+    "rate": 0.0,
+    "ci95": [
+     -0.0,
+     0.0068
+    ],
+    "small": false
+   },
+   "3k-5k": {
+    "n": 685,
+    "pos": 222,
+    "rate": 0.3241,
+    "ci95": [
+     0.2901,
+     0.36
+    ],
+    "small": false
+   },
+   "5k-7k": {
+    "n": 327,
+    "pos": 150,
+    "rate": 0.4587,
+    "ci95": [
+     0.4055,
+     0.5129
+    ],
+    "small": false
+   },
+   "7k-10k": {
+    "n": 726,
+    "pos": 719,
+    "rate": 0.9904,
+    "ci95": [
+     0.9802,
+     0.9953
+    ],
+    "small": false
+   },
+   "10k-20k": {
+    "n": 607,
+    "pos": 602,
+    "rate": 0.9918,
+    "ci95": [
+     0.9809,
+     0.9965
+    ],
+    "small": false
+   },
+   "20k-99,998": {
+    "n": 101,
+    "pos": 94,
+    "rate": 0.9307,
+    "ci95": [
+     0.8638,
+     0.966
+    ],
+    "small": false
+   },
+   "99,999": {
+    "n": 202,
+    "pos": 202,
+    "rate": 1.0,
+    "ci95": [
+     0.9813,
+     1.0
+    ],
+    "small": false
+   }
+  },
+  "capital_loss_bins": {
+   "0": {
+    "n": 37176,
+    "pos": 8400,
+    "rate": 0.226,
+    "ci95": [
+     0.2217,
+     0.2302
+    ],
+    "small": false
+   },
+   "1-1.5k": {
+    "n": 170,
+    "pos": 42,
+    "rate": 0.2471,
+    "ci95": [
+     0.1883,
+     0.317
+    ],
+    "small": false
+   },
+   "1.5k-1.8k": {
+    "n": 475,
+    "pos": 34,
+    "rate": 0.0716,
+    "ci95": [
+     0.0517,
+     0.0984
+    ],
+    "small": false
+   },
+   "1.8k-2k": {
+    "n": 806,
+    "pos": 698,
+    "rate": 0.866,
+    "ci95": [
+     0.8407,
+     0.8878
+    ],
+    "small": false
+   },
+   "2k-2.5k": {
+    "n": 354,
+    "pos": 136,
+    "rate": 0.3842,
+    "ci95": [
+     0.335,
+     0.4358
+    ],
+    "small": false
+   },
+   ">2.5k": {
+    "n": 51,
+    "pos": 35,
+    "rate": 0.6863,
+    "ci95": [
+     0.5497,
+     0.7967
+    ],
+    "small": false
+   }
+  },
+  "hours_bins": {
+   "1-20": {
+    "n": 3574,
+    "pos": 242,
+    "rate": 0.0677,
+    "ci95": [
+     0.0599,
+     0.0764
+    ],
+    "small": false
+   },
+   "21-35": {
+    "n": 4709,
+    "pos": 447,
+    "rate": 0.0949,
+    "ci95": [
+     0.0869,
+     0.1036
+    ],
+    "small": false
+   },
+   "36-39": {
+    "n": 1072,
+    "pos": 188,
+    "rate": 0.1754,
+    "ci95": [
+     0.1538,
+     0.1993
+    ],
+    "small": false
+   },
+   "40": {
+    "n": 18265,
+    "pos": 3875,
+    "rate": 0.2122,
+    "ci95": [
+     0.2063,
+     0.2181
+    ],
+    "small": false
+   },
+   "41-45": {
+    "n": 2884,
+    "pos": 1029,
+    "rate": 0.3568,
+    "ci95": [
+     0.3395,
+     0.3745
+    ],
+    "small": false
+   },
+   "46-50": {
+    "n": 4190,
+    "pos": 1782,
+    "rate": 0.4253,
+    "ci95": [
+     0.4104,
+     0.4403
+    ],
+    "small": false
+   },
+   "51-60": {
+    "n": 2972,
+    "pos": 1299,
+    "rate": 0.4371,
+    "ci95": [
+     0.4193,
+     0.455
+    ],
+    "small": false
+   },
+   "61-98": {
+    "n": 1254,
+    "pos": 451,
+    "rate": 0.3596,
+    "ci95": [
+     0.3336,
+     0.3866
+    ],
+    "small": false
+   },
+   "99": {
+    "n": 112,
+    "pos": 32,
+    "rate": 0.2857,
+    "ci95": [
+     0.2102,
+     0.3754
+    ],
+    "small": false
+   }
+  },
+  "age_bins": {
+   "17-20": {
+    "n": 2874,
+    "pos": 4,
+    "rate": 0.0014,
+    "ci95": [
+     0.0005,
+     0.0036
+    ],
+    "small": false
+   },
+   "21-25": {
+    "n": 4811,
+    "pos": 146,
+    "rate": 0.0303,
+    "ci95": [
+     0.0259,
+     0.0356
+    ],
+    "small": false
+   },
+   "26-30": {
+    "n": 4949,
+    "pos": 649,
+    "rate": 0.1311,
+    "ci95": [
+     0.122,
+     0.1408
+    ],
+    "small": false
+   },
+   "31-40": {
+    "n": 10214,
+    "pos": 2866,
+    "rate": 0.2806,
+    "ci95": [
+     0.272,
+     0.2894
+    ],
+    "small": false
+   },
+   "41-50": {
+    "n": 8327,
+    "pos": 3184,
+    "rate": 0.3824,
+    "ci95": [
+     0.372,
+     0.3929
+    ],
+    "small": false
+   },
+   "51-60": {
+    "n": 5004,
+    "pos": 1814,
+    "rate": 0.3625,
+    "ci95": [
+     0.3493,
+     0.3759
+    ],
+    "small": false
+   },
+   "61-70": {
+    "n": 2173,
+    "pos": 562,
+    "rate": 0.2586,
+    "ci95": [
+     0.2407,
+     0.2775
+    ],
+    "small": false
+   },
+   "71-89": {
+    "n": 632,
+    "pos": 109,
+    "rate": 0.1725,
+    "ci95": [
+     0.145,
+     0.2039
+    ],
+    "small": false
+   },
+   "90": {
+    "n": 48,
+    "pos": 11,
+    "rate": 0.2292,
+    "ci95": [
+     0.1331,
+     0.3654
+    ],
+    "small": false
+   }
+  },
+  "fnlwgt_deciles": {
+   "(12284.999, 65624.0]": {
+    "n": 3906,
+    "pos": 846,
+    "rate": 0.2166,
+    "ci95": [
+     0.204,
+     0.2298
+    ],
+    "small": false
+   },
+   "(65624.0, 106236.0]": {
+    "n": 3901,
+    "pos": 965,
+    "rate": 0.2474,
+    "ci95": [
+     0.2341,
+     0.2612
+    ],
+    "small": false
+   },
+   "(106236.0, 130870.7]": {
+    "n": 3903,
+    "pos": 969,
+    "rate": 0.2483,
+    "ci95": [
+     0.235,
+     0.2621
+    ],
+    "small": false
+   },
+   "(130870.7, 158292.2]": {
+    "n": 3903,
+    "pos": 982,
+    "rate": 0.2516,
+    "ci95": [
+     0.2382,
+     0.2655
+    ],
+    "small": false
+   },
+   "(158292.2, 178253.0]": {
+    "n": 3903,
+    "pos": 1010,
+    "rate": 0.2588,
+    "ci95": [
+     0.2453,
+     0.2727
+    ],
+    "small": false
+   },
+   "(178253.0, 196330.4]": {
+    "n": 3903,
+    "pos": 967,
+    "rate": 0.2478,
+    "ci95": [
+     0.2345,
+     0.2615
+    ],
+    "small": false
+   },
+   "(196330.4, 220054.7]": {
+    "n": 3903,
+    "pos": 927,
+    "rate": 0.2375,
+    "ci95": [
+     0.2244,
+     0.2511
+    ],
+    "small": false
+   },
+   "(220054.7, 260494.8]": {
+    "n": 3903,
+    "pos": 862,
+    "rate": 0.2209,
+    "ci95": [
+     0.2081,
+     0.2341
+    ],
+    "small": false
+   },
+   "(260494.8, 328569.1]": {
+    "n": 3903,
+    "pos": 880,
+    "rate": 0.2255,
+    "ci95": [
+     0.2126,
+     0.2388
+    ],
+    "small": false
+   },
+   "(328569.1, 1490400.0]": {
+    "n": 3904,
+    "pos": 937,
+    "rate": 0.24,
+    "ci95": [
+     0.2269,
+     0.2537
+    ],
+    "small": false
+   }
+  },
+  "cg_nonzero": {
+   "n": 3210,
+   "rate": 0.6196
+  },
+  "cl_nonzero": {
+   "n": 1856,
+   "rate": 0.5092
+  },
+  "both_zero": {
+   "n": 33966,
+   "rate": 0.1887
+  },
+  "both_nonzero_n": 0,
+  "cg_ge_7000": {
+   "n": 1636,
+   "pos": 1617,
+   "rate": 0.9884,
+   "share_of_all_positives": 0.173
+  },
+  "cg_99999": {
+   "n": 202,
+   "pos": 202,
+   "rate": 1.0,
+   "next_largest_value": 41310.0
+  },
+  "hours_99": {
+   "n": 112,
+   "rate": 0.2857,
+   "n_ge_80": 422
+  },
+  "age_90": {
+   "n": 48,
+   "rate": 0.2292,
+   "n_age_85_89": 12
+  },
+  "fnlwgt_spearman_with_y": -0.0055
+ },
+ "native_country": {
+  "n_levels_train": 41,
+  "n_levels_lt30": 11,
+  "n_levels_lt50": 17,
+  "rows_in_levels_lt30": 189,
+  "levels_lt30": {
+   "Holand-Netherlands": 1,
+   "Hungary": 14,
+   "Honduras": 14,
+   "Scotland": 15,
+   "Laos": 18,
+   "Yugoslavia": 19,
+   "Outlying-US(Guam-USVI-etc)": 19,
+   "Trinadad&Tobago": 20,
+   "Cambodia": 21,
+   "Hong": 24,
+   "Thailand": 24
+  },
+  "grouped_us_mexico_other": {
+   "__missing__": {
+    "n": 674,
+    "pos": 169,
+    "rate": 0.2507,
+    "ci95": [
+     0.2195,
+     0.2848
+    ],
+    "small": false
+   },
+   "United-States": {
+    "n": 35006,
+    "pos": 8558,
+    "rate": 0.2445,
+    "ci95": [
+     0.24,
+     0.249
+    ],
+    "small": false
+   },
+   "Other": {
+    "n": 2593,
+    "pos": 579,
+    "rate": 0.2233,
+    "ci95": [
+     0.2077,
+     0.2397
+    ],
+    "small": false
+   },
+   "Mexico": {
+    "n": 759,
+    "pos": 39,
+    "rate": 0.0514,
+    "ci95": [
+     0.0378,
+     0.0695
+    ],
+    "small": false
+   }
+  },
+  "us_share_nonmissing": 0.9126
+ },
+ "mutual_info": {
+  "relationship": 0.1149,
+  "marital-status": 0.1092,
+  "capital-gain": 0.0814,
+  "age": 0.0662,
+  "education-num": 0.0661,
+  "education": 0.0644,
+  "occupation": 0.0638,
+  "hours-per-week": 0.0447,
+  "capital-loss": 0.0371,
+  "fnlwgt": 0.0369,
+  "sex": 0.0249,
+  "workclass": 0.0149,
+  "native-country": 0.0057,
+  "race": 0.0056
+ },
+ "mutual_info_null_permuted_y": {
+  "age": 0.0,
+  "fnlwgt": 0.001,
+  "education-num": 0.0,
+  "capital-gain": 0.0,
+  "capital-loss": 0.0,
+  "hours-per-week": 0.0,
+  "uniform_noise": 0.0
+ },
+ "mutual_info_binned": {
+  "relationship": 0.1149,
+  "marital-status": 0.1092,
+  "capital-gain": 0.0674,
+  "age": 0.0662,
+  "education": 0.0644,
+  "education-num": 0.0639,
+  "occupation": 0.0638,
+  "hours-per-week": 0.0402,
+  "capital-loss": 0.0267,
+  "sex": 0.0249,
+  "workclass": 0.0149,
+  "native-country": 0.0057,
+  "race": 0.0056,
+  "fnlwgt": 0.001
+ },
+ "fnlwgt_knn_mi_by_k": {
+  "3": 0.0361,
+  "10": 0.0131,
+  "50": 0.0033
+ },
+ "fnlwgt_ties": {
+  "n_unique": 24685,
+  "rows_in_shared_value_groups": 22145,
+  "n_groups": 7798,
+  "label_pure_share": 0.5953,
+  "label_pure_share_permuted_mean20": 0.5237,
+  "same_within_group_share": {
+   "sex": 0.9379,
+   "race": 0.9495,
+   "native-country": 0.8305,
+   "marital-status": 0.4452,
+   "education": 0.1698,
+   "age": 0.1484
+  }
+ },
+ "spearman_numeric": {
+  "age|fnlwgt": -0.0781,
+  "age|education-num": 0.062,
+  "age|capital-gain": 0.1234,
+  "age|capital-loss": 0.0561,
+  "age|hours-per-week": 0.1517,
+  "age|y": 0.2693,
+  "fnlwgt|education-num": -0.0305,
+  "fnlwgt|capital-gain": -0.0064,
+  "fnlwgt|capital-loss": -0.0005,
+  "fnlwgt|hours-per-week": -0.0178,
+  "fnlwgt|y": -0.0055,
+  "education-num|capital-gain": 0.117,
+  "education-num|capital-loss": 0.0784,
+  "education-num|hours-per-week": 0.1629,
+  "education-num|y": 0.3293,
+  "capital-gain|capital-loss": -0.0668,
+  "capital-gain|hours-per-week": 0.0909,
+  "capital-gain|y": 0.2785,
+  "capital-loss|hours-per-week": 0.058,
+  "capital-loss|y": 0.1436,
+  "hours-per-week|y": 0.2697
+ },
+ "cramers_v": {
+  "workclass|education": 0.097,
+  "workclass|marital-status": 0.0857,
+  "workclass|occupation": 0.4002,
+  "workclass|relationship": 0.1011,
+  "workclass|race": 0.0585,
+  "workclass|sex": 0.1536,
+  "workclass|native-country": 0.0438,
+  "education|marital-status": 0.0934,
+  "education|occupation": 0.1853,
+  "education|relationship": 0.1241,
+  "education|race": 0.0709,
+  "education|sex": 0.0934,
+  "education|native-country": 0.1311,
+  "marital-status|occupation": 0.1318,
+  "marital-status|relationship": 0.4876,
+  "marital-status|race": 0.0837,
+  "marital-status|sex": 0.4584,
+  "marital-status|native-country": 0.0653,
+  "occupation|relationship": 0.178,
+  "occupation|race": 0.0777,
+  "occupation|sex": 0.4243,
+  "occupation|native-country": 0.0687,
+  "relationship|race": 0.098,
+  "relationship|sex": 0.6476,
+  "relationship|native-country": 0.0802,
+  "race|sex": 0.1144,
+  "race|native-country": 0.4003,
+  "sex|native-country": 0.0612
+ },
+ "education_one_to_one_train": true,
+ "cramers_v_education_vs_education_num": 1.0,
+ "relationship_x_sex": {
+  "Husband": {
+   "Female": 1,
+   "Male": 15725
+  },
+  "Not-in-family": {
+   "Female": 4674,
+   "Male": 5365
+  },
+  "Other-relative": {
+   "Female": 543,
+   "Male": 657
+  },
+  "Own-child": {
+   "Female": 2679,
+   "Male": 3396
+  },
+  "Unmarried": {
+   "Female": 3176,
+   "Male": 943
+  },
+  "Wife": {
+   "Female": 1871,
+   "Male": 2
+  }
+ },
+ "relationship_x_marital": {
+  "Husband": {
+   "Married-AF-spouse": 9,
+   "Married-civ-spouse": 15717
+  },
+  "Not-in-family": {
+   "Divorced": 2899,
+   "Married-civ-spouse": 20,
+   "Married-spouse-absent": 260,
+   "Never-married": 5648,
+   "Separated": 526,
+   "Widowed": 686
+  },
+  "Other-relative": {
+   "Divorced": 150,
+   "Married-AF-spouse": 1,
+   "Married-civ-spouse": 151,
+   "Married-spouse-absent": 42,
+   "Never-married": 735,
+   "Separated": 65,
+   "Widowed": 56
+  },
+  "Own-child": {
+   "Divorced": 362,
+   "Married-AF-spouse": 1,
+   "Married-civ-spouse": 112,
+   "Married-spouse-absent": 47,
+   "Never-married": 5412,
+   "Separated": 121,
+   "Widowed": 20
+  },
+  "Unmarried": {
+   "Divorced": 1900,
+   "Married-spouse-absent": 150,
+   "Never-married": 1093,
+   "Separated": 529,
+   "Widowed": 447
+  },
+  "Wife": {
+   "Married-AF-spouse": 17,
+   "Married-civ-spouse": 1856
+  }
+ },
+ "husband_wife_share_married_civ": 0.9985,
+ "married_civ_share_husband_wife": 0.9842,
+ "outliers_univariate": {
+  "age": {
+   "iqr": 20.0,
+   "lower": -2.0,
+   "upper": 78.0,
+   "n_iqr_low": 0,
+   "n_iqr_high": 170,
+   "n_abs_z_gt3": 147,
+   "rate_iqr_outliers": 0.1824
+  },
+  "fnlwgt": {
+   "iqr": 119702.0,
+   "lower": -61786.0,
+   "upper": 417022.0,
+   "n_iqr_low": 0,
+   "n_iqr_high": 1164,
+   "n_abs_z_gt3": 409,
+   "rate_iqr_outliers": 0.2053
+  },
+  "education-num": {
+   "iqr": 3.0,
+   "lower": 4.5,
+   "upper": 16.5,
+   "n_iqr_low": 1424,
+   "n_iqr_high": 0,
+   "n_abs_z_gt3": 260,
+   "rate_iqr_outliers": 0.052
+  },
+  "capital-gain": {
+   "iqr": 0.0,
+   "lower": 0.0,
+   "upper": 0.0,
+   "n_iqr_low": 0,
+   "n_iqr_high": 3210,
+   "n_abs_z_gt3": 266,
+   "rate_iqr_outliers": 0.6196
+  },
+  "capital-loss": {
+   "iqr": 0.0,
+   "lower": 0.0,
+   "upper": 0.0,
+   "n_iqr_low": 0,
+   "n_iqr_high": 1856,
+   "n_abs_z_gt3": 1802,
+   "rate_iqr_outliers": 0.5092
+  },
+  "hours-per-week": {
+   "iqr": 5.0,
+   "lower": 32.5,
+   "upper": 52.5,
+   "n_iqr_low": 6664,
+   "n_iqr_high": 4157,
+   "n_abs_z_gt3": 539,
+   "rate_iqr_outliers": 0.202
+  }
+ },
+ "capital_gain_max_z": 13.09,
+ "share_not_married_civ_by_sex": {
+  "Female": 0.8465,
+  "Male": 0.3917
+ },
+ "single_feature_probe_hgb_cv5": {
+  "relationship": {
+   "mean": 0.7806,
+   "std": 0.0012
+  },
+  "marital-status": {
+   "mean": 0.7707,
+   "std": 0.002
+  },
+  "occupation": {
+   "mean": 0.7299,
+   "std": 0.0058
+  },
+  "education": {
+   "mean": 0.7172,
+   "std": 0.0057
+  },
+  "education-num": {
+   "mean": 0.7172,
+   "std": 0.0057
+  },
+  "age": {
+   "mean": 0.7106,
+   "std": 0.0029
+  },
+  "hours-per-week": {
+   "mean": 0.6766,
+   "std": 0.0073
+  },
+  "capital-gain": {
+   "mean": 0.6212,
+   "std": 0.006
+  },
+  "sex": {
+   "mean": 0.6172,
+   "std": 0.003
+  },
+  "workclass": {
+   "mean": 0.5829,
+   "std": 0.0065
+  },
+  "capital-loss": {
+   "mean": 0.5605,
+   "std": 0.0013
+  },
+  "race": {
+   "mean": 0.536,
+   "std": 0.0021
+  },
+  "fnlwgt": {
+   "mean": 0.531,
+   "std": 0.0059
+  },
+  "native-country": {
+   "mean": 0.5267,
+   "std": 0.0032
+  }
+ },
+ "single_feature_probe_max": 0.7806,
+ "ablation_cv5": {
+  "hgb|all_14": {
+   "roc_auc": 0.9283,
+   "roc_auc_std": 0.0029,
+   "pr_auc": 0.8296,
+   "pr_auc_std": 0.0069
+  },
+  "hgb|minus_fnlwgt": {
+   "roc_auc": 0.9294,
+   "roc_auc_std": 0.003,
+   "pr_auc": 0.8314,
+   "pr_auc_std": 0.0073
+  },
+  "hgb|minus_capital": {
+   "roc_auc": 0.8945,
+   "roc_auc_std": 0.0035,
+   "pr_auc": 0.7211,
+   "pr_auc_std": 0.0137
+  },
+  "hgb|minus_fnlwgt_capital": {
+   "roc_auc": 0.8947,
+   "roc_auc_std": 0.0033,
+   "pr_auc": 0.7204,
+   "pr_auc_std": 0.0136
+  },
+  "hgb|minus_education_str": {
+   "roc_auc": 0.9285,
+   "roc_auc_std": 0.0032,
+   "pr_auc": 0.8301,
+   "pr_auc_std": 0.0072
+  },
+  "hgb|minus_sex_race": {
+   "roc_auc": 0.9279,
+   "roc_auc_std": 0.0027,
+   "pr_auc": 0.829,
+   "pr_auc_std": 0.0068
+  },
+  "hgb|minus_sex_race_relationship_marital": {
+   "roc_auc": 0.8874,
+   "roc_auc_std": 0.0026,
+   "pr_auc": 0.7666,
+   "pr_auc_std": 0.0063
+  },
+  "logreg|all_14": {
+   "roc_auc": 0.9074,
+   "roc_auc_std": 0.0026,
+   "pr_auc": 0.7686,
+   "pr_auc_std": 0.0072
+  },
+  "logreg|minus_fnlwgt": {
+   "roc_auc": 0.9072,
+   "roc_auc_std": 0.0026,
+   "pr_auc": 0.7681,
+   "pr_auc_std": 0.0071
+  },
+  "logreg|minus_capital": {
+   "roc_auc": 0.8877,
+   "roc_auc_std": 0.002,
+   "pr_auc": 0.6963,
+   "pr_auc_std": 0.0103
+  },
+  "logreg|minus_fnlwgt_capital": {
+   "roc_auc": 0.8875,
+   "roc_auc_std": 0.002,
+   "pr_auc": 0.6954,
+   "pr_auc_std": 0.0101
+  },
+  "logreg|minus_education_str": {
+   "roc_auc": 0.9073,
+   "roc_auc_std": 0.0027,
+   "pr_auc": 0.7687,
+   "pr_auc_std": 0.0071
+  },
+  "logreg|minus_sex_race": {
+   "roc_auc": 0.9064,
+   "roc_auc_std": 0.0029,
+   "pr_auc": 0.7678,
+   "pr_auc_std": 0.0077
+  },
+  "logreg|minus_sex_race_relationship_marital": {
+   "roc_auc": 0.8481,
+   "roc_auc_std": 0.0029,
+   "pr_auc": 0.6768,
+   "pr_auc_std": 0.0067
+  },
+  "logreg_log1p_capital|all_14": {
+   "roc_auc": 0.901,
+   "roc_auc_std": 0.002,
+   "pr_auc": 0.7421,
+   "pr_auc_std": 0.0076
+  },
+  "logreg_capital_bands|all_14": {
+   "roc_auc": 0.9126,
+   "roc_auc_std": 0.0029,
+   "pr_auc": 0.7921,
+   "pr_auc_std": 0.0057
+  }
+ },
+ "ablation_note": "HistGradientBoosting (default params) on build_preprocessor(scale=False, max_categories=50); logreg = dsagents default preprocessor (median impute + indicator, StandardScaler, one-hot max 20 levels). Raw capital-* go into logreg untransformed. Exploratory, not model selection.",
+ "sensitive_attr_recoverability_auc": {
+  "sex_from_relationship": 0.8657,
+  "sex_from_relationship+marital": 0.8779,
+  "sex_from_all_except_sex": 0.9355,
+  "race_white_from_native-country": 0.6082,
+  "race_white_from_all_except_race": 0.7844
+ },
+ "fairness_base_rates": {
+  "sex": {
+   "Male": {
+    "n": 26088,
+    "pos": 7912,
+    "rate": 0.3033,
+    "ci95": [
+     0.2977,
+     0.3089
+    ],
+    "small": false
+   },
+   "Female": {
+    "n": 12944,
+    "pos": 1433,
+    "rate": 0.1107,
+    "ci95": [
+     0.1054,
+     0.1162
+    ],
+    "small": false
+   }
+  },
+  "race": {
+   "Asian-Pac-Islander": {
+    "n": 1226,
+    "pos": 320,
+    "rate": 0.261,
+    "ci95": [
+     0.2372,
+     0.2863
+    ],
+    "small": false
+   },
+   "White": {
+    "n": 33338,
+    "pos": 8481,
+    "rate": 0.2544,
+    "ci95": [
+     0.2497,
+     0.2591
+    ],
+    "small": false
+   },
+   "Amer-Indian-Eskimo": {
+    "n": 377,
+    "pos": 46,
+    "rate": 0.122,
+    "ci95": [
+     0.0927,
+     0.1589
+    ],
+    "small": false
+   },
+   "Black": {
+    "n": 3760,
+    "pos": 458,
+    "rate": 0.1218,
+    "ci95": [
+     0.1117,
+     0.1327
+    ],
+    "small": false
+   },
+   "Other": {
+    "n": 331,
+    "pos": 40,
+    "rate": 0.1208,
+    "ci95": [
+     0.09,
+     0.1604
+    ],
+    "small": false
+   }
+  },
+  "sex_x_race": {
+   "Male | Asian-Pac-Islander": {
+    "n": 797,
+    "pos": 264,
+    "rate": 0.3312,
+    "ci95": [
+     0.2994,
+     0.3647
+    ],
+    "small": false
+   },
+   "Male | White": {
+    "n": 22953,
+    "pos": 7229,
+    "rate": 0.3149,
+    "ci95": [
+     0.309,
+     0.321
+    ],
+    "small": false
+   },
+   "Male | Black": {
+    "n": 1912,
+    "pos": 353,
+    "rate": 0.1846,
+    "ci95": [
+     0.1679,
+     0.2026
+    ],
+    "small": false
+   },
+   "Male | Other": {
+    "n": 199,
+    "pos": 32,
+    "rate": 0.1608,
+    "ci95": [
+     0.1163,
+     0.2182
+    ],
+    "small": false
+   },
+   "Male | Amer-Indian-Eskimo": {
+    "n": 227,
+    "pos": 34,
+    "rate": 0.1498,
+    "ci95": [
+     0.1092,
+     0.202
+    ],
+    "small": false
+   },
+   "Female | Asian-Pac-Islander": {
+    "n": 429,
+    "pos": 56,
+    "rate": 0.1305,
+    "ci95": [
+     0.1019,
+     0.1657
+    ],
+    "small": false
+   },
+   "Female | White": {
+    "n": 10385,
+    "pos": 1252,
+    "rate": 0.1206,
+    "ci95": [
+     0.1144,
+     0.127
+    ],
+    "small": false
+   },
+   "Female | Amer-Indian-Eskimo": {
+    "n": 150,
+    "pos": 12,
+    "rate": 0.08,
+    "ci95": [
+     0.0464,
+     0.1346
+    ],
+    "small": false
+   },
+   "Female | Other": {
+    "n": 132,
+    "pos": 8,
+    "rate": 0.0606,
+    "ci95": [
+     0.031,
+     0.115
+    ],
+    "small": false
+   },
+   "Female | Black": {
+    "n": 1848,
+    "pos": 105,
+    "rate": 0.0568,
+    "ci95": [
+     0.0472,
+     0.0683
+    ],
+    "small": false
+   }
+  }
+ }
+}

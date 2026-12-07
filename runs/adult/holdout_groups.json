@@ -1,0 +1,105 @@
+{
+ "description": "Per-group metrics of the selected model on the hold-out at its fixed threshold. Descriptive only: nothing was tuned or re-selected on them.",
+ "final_model": "baseline_logreg",
+ "threshold": 0.39,
+ "n_test": 9758,
+ "overall": {
+  "n": 9758,
+  "n_positive": 2336,
+  "base_rate": 0.23939331830293092,
+  "positive_prediction_rate": 0.2499487599918016,
+  "recall": 0.7303082191780822,
+  "precision": 0.6994669946699467,
+  "roc_auc": 0.9240619566782207
+ },
+ "sex": [
+  {
+   "group": "Male",
+   "n": 6526,
+   "n_positive": 2000,
+   "base_rate": 0.30646644192460926,
+   "positive_prediction_rate": 0.32562059454489733,
+   "recall": 0.7465,
+   "precision": 0.7025882352941176,
+   "n_predicted_positive": 2125,
+   "roc_auc": 0.9064028943879806,
+   "small_group_warning": false
+  },
+  {
+   "group": "Female",
+   "n": 3232,
+   "n_positive": 336,
+   "base_rate": 0.10396039603960396,
+   "positive_prediction_rate": 0.09715346534653466,
+   "recall": 0.6339285714285714,
+   "precision": 0.678343949044586,
+   "n_predicted_positive": 314,
+   "roc_auc": 0.9371290038805578,
+   "small_group_warning": false
+  }
+ ],
+ "race": [
+  {
+   "group": "White",
+   "n": 8376,
+   "n_positive": 2120,
+   "base_rate": 0.2531041069723018,
+   "positive_prediction_rate": 0.2664756446991404,
+   "recall": 0.7372641509433963,
+   "precision": 0.7002688172043011,
+   "n_predicted_positive": 2232,
+   "roc_auc": 0.9210581238237707,
+   "small_group_warning": false
+  },
+  {
+   "group": "Black",
+   "n": 923,
+   "n_positive": 108,
+   "base_rate": 0.11700975081256772,
+   "positive_prediction_rate": 0.10725893824485373,
+   "recall": 0.6296296296296297,
+   "precision": 0.6868686868686869,
+   "n_predicted_positive": 99,
+   "roc_auc": 0.9544421722335832,
+   "small_group_warning": false
+  },
+  {
+   "group": "Asian-Pac-Islander",
+   "n": 291,
+   "n_positive": 89,
+   "base_rate": 0.30584192439862545,
+   "positive_prediction_rate": 0.32989690721649484,
+   "recall": 0.7303370786516854,
+   "precision": 0.6770833333333334,
+   "n_predicted_positive": 96,
+   "roc_auc": 0.8809656246523528,
+   "small_group_warning": false
+  },
+  {
+   "group": "Amer-Indian-Eskimo",
+   "n": 93,
+   "n_positive": 9,
+   "base_rate": 0.0967741935483871,
+   "positive_prediction_rate": 0.053763440860215055,
+   "recall": 0.4444444444444444,
+   "precision": 0.8,
+   "n_predicted_positive": 5,
+   "roc_auc": 0.8664021164021165,
+   "small_group_warning": true
+  },
+  {
+   "group": "Other",
+   "n": 75,
+   "n_positive": 10,
+   "base_rate": 0.13333333333333333,
+   "positive_prediction_rate": 0.09333333333333334,
+   "recall": 0.6,
+   "precision": 0.8571428571428571,
+   "n_predicted_positive": 7,
+   "roc_auc": 0.9600000000000001,
+   "small_group_warning": true
+  }
+ ],
+ "note": "small_group_warning = fewer than 50 positives in the group; its recall/precision are noisy.",
+ "dry_run": false
+}

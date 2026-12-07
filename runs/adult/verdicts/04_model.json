@@ -1,0 +1,26 @@
+{
+ "stage": "04_model",
+ "verdict": "go",
+ "reasons": [
+  "Selection rule (R1 best CV ROC-AUC; R2 simplest family within one SD of it; R3 ties within 0.0005 broken by overfit gap, then PR-AUC; R4 beat dummy by > 1 SD) was written into the 04_model.py docstring before any stage-4 score and was not changed afterwards.",
+  "69 configurations scored with cross_validate_models on stratified_cv(42) and all written to cv_results.csv: 2 baselines (dummy, baseline_logreg), 9 untuned defaults (LR on base/full/full_bands_only/full_unsupervised; HGB on base/full/full_unsupervised; RF on base/full), 50 RandomizedSearchCV rows (LR 20, HGB 20, RF 10) and 8 ablation rows (role=ablation, never eligible). The table reproduces every search score (max |dev| 1.65e-5). SVC/kNN were skipped (cost on 39k rows, no expected gain).",
+  "Selected baseline_logreg (full features, dsagents shared preprocessor, LogisticRegression C=1): CV ROC-AUC 0.9282 +/- 0.0032, PR-AUC 0.8267 +/- 0.0057, train/CV gap 0.0015, Brier 0.0883. Best overall was hist_gb_default__full 0.9301 +/- 0.0033 (floor 0.9268). LR is the simplest family in the band, and baseline_logreg wins the R3 tie-break among 9 LR rows (0.9281-0.9285) on overfit gap.",
+  "It beats baseline_dummy_prior (0.5000) by 0.4282, about 134 CV SDs, far more than its CV std. Below the 0.95 leakage alarm (max in table 0.9301).",
+  "Threshold 0.39 from select_threshold_oof (OOF F1 0.7287, training split only). selection.json holds selected_model, primary_metric, threshold, cv_primary_mean/std, reason, feature_set and exact hyperparameters. selected_model.build_selected_pipeline() reproduces the CV row exactly (0.928164).",
+  "Optimism is negligible. Nested CV of the whole rule (outer stratified_cv(42), searches re-run per outer fold) gives 0.9285 +/- 0.0030 and picks logreg in 5/5 folds. Inner-vs-outer optimism is -0.0009 (LR), -0.0009 (HGB) and -0.0005 (RF). Fresh 5x3 folds (seed 2026): selected 0.9280 +/- 0.0031.",
+  "Caveat recorded in model.md: HGB is consistently slightly better on paired fresh folds (+0.0017 +/- 0.0009 ROC on 15/15 folds, +0.0052 PR-AUC), but below one CV SD, so the fixed rule keeps LR. The R3 tie-break between baseline_logreg and logreg_default__full (run preprocessor) is decided by noise (0.92816 vs 0.92815).",
+  "Ablations of the selected model: no_capital 0.8934 / PR 0.7141 (conservative figure); no_sex_race 0.9272 / PR 0.8255. The same ablations exist for the best HGB and RF rows. Tuned RF is the weakest family (0.9198); untuned RF overfits (gap about 0.10).",
+  "Hold-out never loaded (no load_test_features, evaluate_on_holdout or test_idx). src/dsagents/, tests/, split.json and the holdout files were not modified. After the run only the wording of selection.json 'reason' was corrected (pool = complexity level 1, both LR variants); the template in 04_model.py was updated to match, and no number or choice changed."
+ ],
+ "artifacts": [
+  "runs/adult/04_model.py",
+  "runs/adult/selected_model.py",
+  "runs/adult/selection.json",
+  "runs/adult/cv_results.csv",
+  "runs/adult/nested_cv.csv",
+  "runs/adult/cv_finalists_repeated.csv",
+  "runs/adult/search_summary.json",
+  "runs/adult/model.md",
+  "runs/adult/verdicts/04_model.json"
+ ]
+}

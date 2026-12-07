@@ -1,0 +1,526 @@
+{
+ "n_train": 39032,
+ "base_rate": 0.23941893830703012,
+ "n_subsample": 6000,
+ "outlier_flag_fraction": 0.02,
+ "n_features_after_preprocess": 69,
+ "preprocess_note": "fnlwgt and education dropped, log1p on capital-*, then dsagents build_preprocessor() (median impute + StandardScaler on numerics, '__missing__' + one-hot max 20 levels on categoricals), fit on the training split.",
+ "pca": {
+  "evr_first10": [
+   0.1791,
+   0.1241,
+   0.1214,
+   0.1068,
+   0.0922,
+   0.0701,
+   0.0348,
+   0.0295,
+   0.0227,
+   0.0194
+  ],
+  "cum_first10": [
+   0.1791,
+   0.3032,
+   0.4246,
+   0.5314,
+   0.6236,
+   0.6937,
+   0.7285,
+   0.758,
+   0.7808,
+   0.8001
+  ],
+  "n_for_80pct": 10,
+  "n_for_90pct": 18
+ },
+ "pca_top_loadings": {
+  "PC1": [
+   "age (+0.50)",
+   "hours-per-week (+0.47)",
+   "capital-gain (+0.35)",
+   "education-num (+0.34)",
+   "relationship_Husband (+0.24)",
+   "marital-status_Married-civ-spouse (+0.24)"
+  ],
+  "PC2": [
+   "education-num (+0.62)",
+   "age (-0.50)",
+   "capital-loss (+0.47)",
+   "hours-per-week (+0.24)",
+   "capital-gain (-0.16)",
+   "marital-status_Never-married (+0.15)"
+  ]
+ },
+ "pc_class_auc": {
+  "PC1": 0.8622,
+  "PC2": 0.5428,
+  "PC3": 0.5221
+ },
+ "subsample_base_rate": 0.2395,
+ "kmeans_sweep": {
+  "2": {
+   "inertia": 45914.3,
+   "silhouette": 0.2847
+  },
+  "3": {
+   "inertia": 40254.1,
+   "silhouette": 0.1486
+  },
+  "4": {
+   "inertia": 34801.4,
+   "silhouette": 0.1681
+  },
+  "5": {
+   "inertia": 32142.7,
+   "silhouette": 0.1686
+  },
+  "6": {
+   "inertia": 30299.8,
+   "silhouette": 0.1565
+  },
+  "7": {
+   "inertia": 29020.6,
+   "silhouette": 0.1589
+  },
+  "8": {
+   "inertia": 27964.4,
+   "silhouette": 0.1496
+  },
+  "9": {
+   "inertia": 26955.7,
+   "silhouette": 0.1451
+  },
+  "10": {
+   "inertia": 26132.5,
+   "silhouette": 0.1461
+  }
+ },
+ "kmeans_best_silhouette_k": 2,
+ "gmm_bic_pc10": {
+  "1": 133940.1,
+  "2": 20652.9,
+  "3": 8662.6,
+  "4": -15918.1,
+  "5": -27975.7,
+  "6": -32255.0,
+  "7": -38588.4,
+  "8": -46592.9,
+  "9": -50068.5,
+  "10": -48186.6
+ },
+ "gmm_best_k": 9,
+ "cluster_results": {
+  "2": {
+   "ari_kmeans_vs_ward": 0.9832,
+   "ari_kmeans_vs_gmm_pc10": 0.7086,
+   "ari_kmeans_seed_stability": 1.0,
+   "silhouette_kmeans": 0.2847,
+   "silhouette_ward": 0.281,
+   "kmeans": {
+    "0": {
+     "n": 502,
+     "pos_rate": 0.6175,
+     "mean_age": 44.64,
+     "mean_education-num": 11.07,
+     "mean_capital-gain": 12905.73,
+     "mean_capital-loss": 0.0,
+     "mean_hours-per-week": 43.47,
+     "share_married_civ": 0.679,
+     "share_never_married": 0.163,
+     "share_male": 0.793,
+     "share_cg_pos": 1.0,
+     "share_cl_pos": 0.0,
+     "share_workclass_missing": 0.06,
+     "top_relationship": "Husband",
+     "top_occupation": "Prof-specialty"
+    },
+    "1": {
+     "n": 5498,
+     "pos_rate": 0.205,
+     "mean_age": 38.3,
+     "mean_education-num": 10.01,
+     "mean_capital-gain": 0.04,
+     "mean_capital-loss": 98.73,
+     "mean_hours-per-week": 40.38,
+     "share_married_civ": 0.441,
+     "share_never_married": 0.343,
+     "share_male": 0.664,
+     "share_cg_pos": 0.0,
+     "share_cl_pos": 0.052,
+     "share_workclass_missing": 0.056,
+     "top_relationship": "Husband",
+     "top_occupation": "Craft-repair"
+    }
+   },
+   "ward": {
+    "0": {
+     "n": 5507,
+     "pos_rate": 0.2052,
+     "mean_age": 38.36,
+     "mean_education-num": 10.01,
+     "mean_capital-gain": 9.96,
+     "mean_capital-loss": 98.56,
+     "mean_hours-per-week": 40.32,
+     "share_married_civ": 0.441,
+     "share_never_married": 0.342,
+     "share_male": 0.664,
+     "share_cg_pos": 0.002,
+     "share_cl_pos": 0.052,
+     "share_workclass_missing": 0.057,
+     "top_relationship": "Husband",
+     "top_occupation": "Craft-repair"
+    },
+    "1": {
+     "n": 493,
+     "pos_rate": 0.6227,
+     "mean_age": 44.06,
+     "mean_education-num": 11.06,
+     "mean_capital-gain": 13030.5,
+     "mean_capital-loss": 0.0,
+     "mean_hours-per-week": 44.18,
+     "share_married_civ": 0.682,
+     "share_never_married": 0.166,
+     "share_male": 0.795,
+     "share_cg_pos": 1.0,
+     "share_cl_pos": 0.0,
+     "share_workclass_missing": 0.045,
+     "top_relationship": "Husband",
+     "top_occupation": "Prof-specialty"
+    }
+   },
+   "kmeans_vs_ward_crosstab": {
+    "0": {
+     "0": 11,
+     "1": 491
+    },
+    "1": {
+     "0": 5496,
+     "1": 2
+    }
+   }
+  },
+  "5": {
+   "ari_kmeans_vs_ward": 0.5388,
+   "ari_kmeans_vs_gmm_pc10": 0.4114,
+   "ari_kmeans_seed_stability": 0.9984,
+   "silhouette_kmeans": 0.1686,
+   "silhouette_ward": 0.154,
+   "kmeans": {
+    "0": {
+     "n": 1224,
+     "pos_rate": 0.0972,
+     "mean_age": 51.43,
+     "mean_education-num": 8.7,
+     "mean_capital-gain": 2.2,
+     "mean_capital-loss": 0.0,
+     "mean_hours-per-week": 35.33,
+     "share_married_civ": 0.283,
+     "share_never_married": 0.104,
+     "share_male": 0.415,
+     "share_cg_pos": 0.003,
+     "share_cl_pos": 0.0,
+     "share_workclass_missing": 0.087,
+     "top_relationship": "Not-in-family",
+     "top_occupation": "Adm-clerical"
+    },
+    "1": {
+     "n": 2013,
+     "pos_rate": 0.0387,
+     "mean_age": 26.34,
+     "mean_education-num": 9.82,
+     "mean_capital-gain": 1.47,
+     "mean_capital-loss": 0.0,
+     "mean_hours-per-week": 36.08,
+     "share_married_civ": 0.07,
+     "share_never_married": 0.801,
+     "share_male": 0.523,
+     "share_cg_pos": 0.002,
+     "share_cl_pos": 0.0,
+     "share_workclass_missing": 0.071,
+     "top_relationship": "Not-in-family",
+     "top_occupation": "Adm-clerical"
+    },
+    "2": {
+     "n": 1984,
+     "pos_rate": 0.3952,
+     "mean_age": 41.93,
+     "mean_education-num": 10.85,
+     "mean_capital-gain": 0.0,
+     "mean_capital-loss": 0.0,
+     "mean_hours-per-week": 47.29,
+     "share_married_civ": 0.893,
+     "share_never_married": 0.039,
+     "share_male": 0.949,
+     "share_cg_pos": 0.0,
+     "share_cl_pos": 0.0,
+     "share_workclass_missing": 0.023,
+     "top_relationship": "Husband",
+     "top_occupation": "Craft-repair"
+    },
+    "3": {
+     "n": 495,
+     "pos_rate": 0.6263,
+     "mean_age": 44.68,
+     "mean_education-num": 11.14,
+     "mean_capital-gain": 13077.31,
+     "mean_capital-loss": 0.0,
+     "mean_hours-per-week": 43.83,
+     "share_married_civ": 0.689,
+     "share_never_married": 0.158,
+     "share_male": 0.798,
+     "share_cg_pos": 1.0,
+     "share_cl_pos": 0.0,
+     "share_workclass_missing": 0.057,
+     "top_relationship": "Husband",
+     "top_occupation": "Prof-specialty"
+    },
+    "4": {
+     "n": 284,
+     "pos_rate": 0.5141,
+     "mean_age": 41.24,
+     "mean_education-num": 10.96,
+     "mean_capital-gain": 0.0,
+     "mean_capital-loss": 1911.24,
+     "mean_hours-per-week": 43.88,
+     "share_married_civ": 0.585,
+     "share_never_married": 0.254,
+     "share_male": 0.739,
+     "share_cg_pos": 0.0,
+     "share_cl_pos": 1.0,
+     "share_workclass_missing": 0.049,
+     "top_relationship": "Husband",
+     "top_occupation": "Exec-managerial"
+    }
+   },
+   "ward": {
+    "0": {
+     "n": 2944,
+     "pos_rate": 0.089,
+     "mean_age": 33.45,
+     "mean_education-num": 10.23,
+     "mean_capital-gain": 0.0,
+     "mean_capital-loss": 0.0,
+     "mean_hours-per-week": 38.03,
+     "share_married_civ": 0.102,
+     "share_never_married": 0.577,
+     "share_male": 0.459,
+     "share_cg_pos": 0.0,
+     "share_cl_pos": 0.0,
+     "share_workclass_missing": 0.064,
+     "top_relationship": "Not-in-family",
+     "top_occupation": "Adm-clerical"
+    },
+    "1": {
+     "n": 535,
+     "pos_rate": 0.0411,
+     "mean_age": 49.33,
+     "mean_education-num": 6.29,
+     "mean_capital-gain": 102.56,
+     "mean_capital-loss": 0.0,
+     "mean_hours-per-week": 31.76,
+     "share_married_civ": 0.464,
+     "share_never_married": 0.193,
+     "share_male": 0.684,
+     "share_cg_pos": 0.021,
+     "share_cl_pos": 0.0,
+     "share_workclass_missing": 0.12,
+     "top_relationship": "Husband",
+     "top_occupation": "Other-service"
+    },
+    "2": {
+     "n": 284,
+     "pos_rate": 0.5141,
+     "mean_age": 41.24,
+     "mean_education-num": 10.96,
+     "mean_capital-gain": 0.0,
+     "mean_capital-loss": 1911.24,
+     "mean_hours-per-week": 43.88,
+     "share_married_civ": 0.585,
+     "share_never_married": 0.254,
+     "share_male": 0.739,
+     "share_cg_pos": 0.0,
+     "share_cl_pos": 1.0,
+     "share_workclass_missing": 0.049,
+     "top_relationship": "Husband",
+     "top_occupation": "Exec-managerial"
+    },
+    "3": {
+     "n": 493,
+     "pos_rate": 0.6227,
+     "mean_age": 44.06,
+     "mean_education-num": 11.06,
+     "mean_capital-gain": 13030.5,
+     "mean_capital-loss": 0.0,
+     "mean_hours-per-week": 44.18,
+     "share_married_civ": 0.682,
+     "share_never_married": 0.166,
+     "share_male": 0.795,
+     "share_cg_pos": 1.0,
+     "share_cl_pos": 0.0,
+     "share_workclass_missing": 0.045,
+     "top_relationship": "Husband",
+     "top_occupation": "Prof-specialty"
+    },
+    "4": {
+     "n": 1744,
+     "pos_rate": 0.4014,
+     "mean_age": 42.83,
+     "mean_education-num": 10.62,
+     "mean_capital-gain": 0.0,
+     "mean_capital-loss": 0.0,
+     "mean_hours-per-week": 46.25,
+     "share_married_civ": 0.983,
+     "share_never_married": 0.007,
+     "share_male": 0.992,
+     "share_cg_pos": 0.0,
+     "share_cl_pos": 0.0,
+     "share_workclass_missing": 0.028,
+     "top_relationship": "Husband",
+     "top_occupation": "Craft-repair"
+    }
+   },
+   "kmeans_vs_ward_crosstab": {
+    "0": {
+     "0": 778,
+     "1": 375,
+     "2": 0,
+     "3": 1,
+     "4": 70
+    },
+    "1": {
+     "0": 1895,
+     "1": 102,
+     "2": 0,
+     "3": 5,
+     "4": 11
+    },
+    "2": {
+     "0": 271,
+     "1": 50,
+     "2": 0,
+     "3": 0,
+     "4": 1663
+    },
+    "3": {
+     "0": 0,
+     "1": 8,
+     "2": 0,
+     "3": 487,
+     "4": 0
+    },
+    "4": {
+     "0": 0,
+     "1": 0,
+     "2": 284,
+     "3": 0,
+     "4": 0
+    }
+   }
+  }
+ },
+ "k_profiled_in_fig13": 5,
+ "ari_kmeans_vs_ward": 0.5388,
+ "iqr_flags_full_train": {
+  "age": {
+   "n": 170,
+   "share": 0.0044,
+   "iqr": 20.0
+  },
+  "education-num": {
+   "n": 1424,
+   "share": 0.0365,
+   "iqr": 3.0
+  },
+  "capital-gain": {
+   "n": 3210,
+   "share": 0.0822,
+   "iqr": 0.0
+  },
+  "capital-loss": {
+   "n": 1856,
+   "share": 0.0476,
+   "iqr": 0.0
+  },
+  "hours-per-week": {
+   "n": 10821,
+   "share": 0.2772,
+   "iqr": 5.0
+  },
+  "fnlwgt": {
+   "n": 1164,
+   "share": 0.0298,
+   "iqr": 119702.0
+  }
+ },
+ "isoforest_full": {
+  "n_flagged": 781,
+  "pos_rate_flagged": 0.1472,
+  "pos_rate_unflagged": 0.2413
+ },
+ "isoforest_flagged_profile": {
+  "share_cg_99999": 0.0102,
+  "share_cg_pos": 0.1127,
+  "share_cl_pos": 0.0909,
+  "share_hours_ge_80": 0.0128,
+  "share_age_ge_75": 0.0256,
+  "share_workclass_missing": 0.2394,
+  "share_non_us": 0.7503,
+  "share_race_non_white": 0.8118,
+  "train_share_cg_pos": 0.0822,
+  "train_share_cl_pos": 0.0476,
+  "train_share_non_us": 0.1031,
+  "train_share_race_non_white": 0.1459
+ },
+ "outlier_overlap_subsample": {
+  "n_iso": 110,
+  "n_lof": 120,
+  "n_iqr_age_or_edu": 246,
+  "iso_and_lof": 0,
+  "jaccard_iso_lof": 0.0,
+  "iso_and_iqr": 15,
+  "lof_and_iqr": 2,
+  "all_three": 0,
+  "spearman_iso_lof_scores": 0.4155,
+  "pos_rate_iso": 0.1273,
+  "pos_rate_lof": 0.2417
+ },
+ "lof_flagged_profile": {
+  "share_cg_pos": 0.0,
+  "share_cl_pos": 0.0,
+  "share_workclass_missing": 0.0083,
+  "share_rare_occupation": 0.0,
+  "share_rare_workclass": 0.0,
+  "share_non_us": 0.4083,
+  "share_race_non_white": 0.3333,
+  "share_female": 0.0167,
+  "median_age": 37.0,
+  "median_hours": 40.0,
+  "share_hours_le20_or_ge60": 0.0833,
+  "share_edu_num_le6": 0.0417,
+  "share_marital_rare": 0.05,
+  "top_relationship": {
+   "Husband": 107,
+   "Own-child": 4,
+   "Unmarried": 3,
+   "Not-in-family": 3
+  },
+  "top_occupation": {
+   "Craft-repair": 76,
+   "Machine-op-inspct": 14,
+   "Exec-managerial": 9,
+   "Prof-specialty": 9
+  },
+  "top_native_country": {
+   "United-States": 71,
+   "__missing__": 12,
+   "Mexico": 5,
+   "Puerto-Rico": 3,
+   "Germany": 3
+  }
+ },
+ "lof_duplicate_diagnostic": {
+  "share_subsample_rows_with_exact_twin": 0.0723,
+  "share_lof_flagged_with_exact_twin": 0.05,
+  "share_iso_flagged_with_exact_twin": 0.0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "dataset": "adult",
+ "openml_name": "adult",
+ "openml_version": 2,
+ "target": "class",
+ "positive_label": ">50K",
+ "n_rows_raw": 48842,
+ "n_exact_duplicates_removed": 52,
+ "n_rows": 48790,
+ "leaky_columns_dropped": [],
+ "positive_rate": 0.23941381430621028,
+ "notes": "UCI Adult / Census Income (48,842 rows). '?' means missing. Positive class (>50K) is ~24%, so accuracy alone is misleading."
+}

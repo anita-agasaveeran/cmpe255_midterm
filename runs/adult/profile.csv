@@ -1,0 +1,15 @@
+column,dtype,n_missing,pct_missing,n_unique,unique_ratio,top_value,top_share,pct_zero,min,max,mean,median
+age,float64,0,0.0,74,0.0015,36.0,0.0276,0.0,17.0,90.0,38.6528,37.0
+workclass,str,2795,5.729,8,0.0002,Private,0.7362,,,,,
+fnlwgt,float64,0,0.0,28523,0.5846,203488.0,0.0004,0.0,12285.0,1490400.0,189668.9994,178138.5
+education,str,0,0.0,16,0.0003,HS-grad,0.3232,,,,,
+education-num,float64,0,0.0,16,0.0003,9.0,0.3232,0.0,1.0,16.0,10.0788,10.0
+marital-status,str,0,0.0,7,0.0001,Married-civ-spouse,0.4584,,,,,
+occupation,str,2805,5.749,14,0.0003,Prof-specialty,0.1341,,,,,
+relationship,str,0,0.0,6,0.0001,Husband,0.4038,,,,,
+race,str,0,0.0,5,0.0001,White,0.855,,,,,
+sex,str,0,0.0,2,0.0,Male,0.6685,,,,,
+capital-gain,float64,0,0.0,123,0.0025,0.0,0.9173,91.73,0.0,99999.0,1080.2177,0.0
+capital-loss,float64,0,0.0,99,0.002,0.0,0.9532,95.32,0.0,4356.0,87.5956,0.0
+hours-per-week,float64,0,0.0,96,0.002,40.0,0.4668,0.0,1.0,99.0,40.4259,40.0
+native-country,str,856,1.754,41,0.0008,United-States,0.9136,,,,,
