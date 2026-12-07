@@ -9,3 +9,6 @@ __pycache__/
 data/
 *.egg-info/
 .venv.nosync/
+
+# Personal notes, not part of the submission
+video_script.md
