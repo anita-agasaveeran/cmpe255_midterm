@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# OpenML download cache (re-downloaded on demand; dataset version is pinned in code)
+data/
+*.egg-info/

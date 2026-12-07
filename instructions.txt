@@ -1,0 +1,40 @@
+write or reuse SKILL.md skills for doing data science task and use a multi agent based data science system.
+
+Run them e2e on Titanic / Adult Income  or similar data sets to do full data science leveraging the skils. 
+
+Ensure the skills do not do reward hacking (no leakage, Pipeline + stratified split, baseline + multi-metric, honest hold-out).
+
+Submit public GitHub url wioth all artifacts and video to explanation of the work.
+
+
+Hints and references : 
+
+
+github.com/business-science/ai-data-science-teamLinks to an external site. (~5.5k★)
+Full team of specialized agents (loader, cleaner, EDA, feature eng, modeling, SQL) + visual AI Pipeline Studio. Most practical e2e example.
+
+github.com/K-Dense-AI/agentic-data-scientistLinks to an external site. (~850★)
+Adaptive multi-agent framework for end-to-end data science (planning → execution → validation → reflection). Built on Google ADK + Claude.
+
+github.com/zjunlp/DataMindLinks to an external site.
+Research suite of open-source LLM data-analysis agents (DataMind, DataPRM, LongDS-Bench, etc.). Strong on process supervision and long-horizon tasks.
+
+github.com/guosyjlu/DS-AgentLinks to an external site. (~250★)
+ICML 2024 DS-Agent: automated data science via case-based reasoni
+
+github.com/Emily2040/data-science-agent-skillsLinks to an external site.
+Strongest match. Judgment-heavy skills with explicit decision contracts, leakage probes, and structured “go / fix-first / stop” verdicts. Easy to adapt into customer-interview + critic style.
+
+github.com/ericwang915/data-scientist-skillsLinks to an external site.
+Broad lifecycle skills (cleaning, EDA, modeling). Good coverage and SKILL.md examples.
+
+github.com/wenmin-wu/ds-skillsLinks to an external site.
+Techniques distilled from top Kaggle notebooks. Useful for concrete cleaning / feature / modeling patterns.
+
+github.com/K-Dense-AI/scientific-agent-skillsLinks to an external site.
+Large scientific skill library; includes data-analysis and validation patterns.
+
+github.com/Votee-AI/magic-agent-skillsLinks to an external site.
+Data-pipeline skills (loading, profiling, cleaning, validation) with clear stage separation.
+
+
