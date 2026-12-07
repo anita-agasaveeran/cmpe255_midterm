@@ -1,0 +1,38 @@
+{
+ "stage": "02_eda",
+ "verdict": "go",
+ "reasons": [
+  "EDA ran on the training split only (n=1047, base rate 0.382) via load_train. The hold-out was never loaded into a variable. Nothing was imputed, encoded or saved for modeling.",
+  "Leakage smell test: single-feature 5-fold CV ROC-AUC (each probe a full Pipeline; high-cardinality strings also with cross-fitted TargetEncoder). Max is title 0.783, then sex 0.755, fare 0.672, ticket(TE) 0.668. No feature reaches 0.90, so there is no new leak suspect beyond boat/body, which the profiler already removed.",
+  "home.dest (profiler soft caution) reaches only 0.651 even target-encoded. However, shared tickets (157 groups, 415 rows) are 64.3% outcome-pure and shared home.dest groups 54.6%, so target-encoding ticket/surname/home.dest would pass co-travellers' outcomes between rows. Recommend group-size features only and flag this for the auditor.",
+  "Strongest signals (MI, training split): title 0.149, sex 0.136, fare 0.127. Interaction: female survival 0.973/0.857/0.500 vs male 0.338/0.154/0.160 across classes 1/2/3. Family size is non-monotonic (alone 0.294, 2-4 0.592, 5+ 0.176).",
+  "Missingness: cabin 78.5%, home.dest 43.0%, age 20.0%, fare 1 row. All are lower-survival when missing, but largely class-confounded (cabin missing 19.7%/92.7%/98.4% by class). Keep indicators. Both missing embarked values are in the hold-out, so the pipeline must impute embarked.",
+  "Outliers (fare 133 IQR / 28 z>3; sibsp 48; age 11; 12 fare=0 rows) are real passengers, not errors. Keep all rows and use log1p/caps inside the pipeline. IsolationForest and LOF barely overlap (1/53), and no rows were dropped.",
+  "Non-blocking data-quality note: the shared build_preprocessor's add_indicator + StandardScaler turns the single missing fare into a missingindicator_fare value at |z|=32.3 (other columns max 10.0). It forms a singleton cluster in k-means/GMM/Ward. The feature-engineer should impute fare without an indicator for distance/linear models, without editing src/dsagents.",
+  "Segmentation is informational: silhouette is flat at 0.27-0.30 for k=2..10 (weak structure). GMM BIC does not settle (monotone to k=10, degenerate on 0/1 dummies). k-means vs Ward ARI is 0.72. Clusters re-encode class/fare/family/age-missing.",
+  "eda.md contains 12 numbered feature hypotheses with evidence. 13 figures were produced (fig01-fig13).",
+  "Environment: `import dsagents` still fails in the venv (hidden .pth flag), so the scripts were run with PYTHONPATH=src. The venv was not modified."
+ ],
+ "artifacts": [
+  "runs/titanic/02_eda.py",
+  "runs/titanic/02b_segments.py",
+  "runs/titanic/eda.md",
+  "runs/titanic/segments.md",
+  "runs/titanic/eda_summary.json",
+  "runs/titanic/segments_summary.json",
+  "runs/titanic/figures/fig01_numeric_distributions.png",
+  "runs/titanic/figures/fig02_categorical_counts.png",
+  "runs/titanic/figures/fig03_missingness.png",
+  "runs/titanic/figures/fig04_survival_by_category.png",
+  "runs/titanic/figures/fig05_numeric_by_class.png",
+  "runs/titanic/figures/fig06_interactions.png",
+  "runs/titanic/figures/fig07_mutual_info.png",
+  "runs/titanic/figures/fig08_correlation.png",
+  "runs/titanic/figures/fig09_single_feature_auc.png",
+  "runs/titanic/figures/fig10_pca.png",
+  "runs/titanic/figures/fig11_kmeans_sweep.png",
+  "runs/titanic/figures/fig12_clusters.png",
+  "runs/titanic/figures/fig13_outliers.png",
+  "runs/titanic/verdicts/02_eda.json"
+ ]
+}

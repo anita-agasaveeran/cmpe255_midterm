@@ -1,0 +1,23 @@
+{
+ "stage": "03_features",
+ "verdict": "go",
+ "reasons": [
+  "features.py exposes make_features() (selected 'full' set), make_preprocessor() (run-local ColumnTransformer) and FEATURE_SETS {base, core, full}. Every learned value (ticket counts, fare medians by pclass, age medians by title, numeric medians, indicator column choice, scaler stats, one-hot categories, rare-level grouping) is learned in fit inside the Pipeline. No step reads y, and no transform is fitted outside a Pipeline.",
+  "No target encoding of ticket, surname or home.dest, per the EDA warning. Ticket enters only as an unsupervised ticket_group_size learned on the training fold. Raw name/ticket/cabin/home.dest and boat/body never reach the model (asserted in 03_features_check.py).",
+  "03_features_check.py: the LR pipeline fits on the 1,047 training rows. The design matrix is 1047x36 with 0 NaN/inf (max |z| 9.99 = parch 9, a real value). Rows with missing embarked/fare/age/cabin, an unseen ticket and an unseen title score without error. 5-fold CV ROC-AUC: base 0.8429 +/- 0.0225, core 0.8497 +/- 0.0287, full 0.8517 +/- 0.0289. cv_results.csv is not written.",
+  "Shuffled-label probe on the full pipeline: LR 0.516, HistGB 0.493. No leakage around the folds, including through the stateful ticket-count step.",
+  "Per-hypothesis paired 25-fold CV (features_ablation.csv): sex_pclass (H2, LR -0.0034 when removed) and family_bucket (H5, LR -0.0029; removing it helped on only 3/25 folds) are the clear wins. ticket_group_size (H8) helps HistGB by +0.0019. fare_per_person (H4) hurts HistGB by 0.0090, so it is rejected. has_cabin and is_child are exactly redundant (deck __missing__, title Master), so they are rejected. log1p fare (H3), the H11 fare-indicator fix and rare-deck grouping are CV-neutral and kept for robustness.",
+  "H11 done without touching src/dsagents: make_preprocessor() adds missing indicators only for columns >= 1% missing in the fold, and fare is imputed by pclass median, so the 32-SD missingindicator_fare column is gone. It has no measurable AUC effect.",
+  "For the auditor: home_dest_missing (H10) gave LR +0.0016 (19/25 folds) but was deliberately left out. It is mostly a class proxy, and home.dest missingness may depend on post-voyage record-keeping (outcome-dependent). It remains available only as an opt-in flag.",
+  "For the modeler: the engineered features help LR (+0.006) and kNN (+0.013) but are neutral for untuned HistGB and slightly negative for untuned RBF-SVC (-0.004 vs base). Compare FEATURE_SETS per model family by CV. Choosing among about 20 CV variants adds a small selection optimism (<= 0.006). The hold-out was never loaded.",
+  "Environment: scripts run with PYTHONPATH=src (the venv .pth issue persists). src/dsagents, tests and split.json are unmodified."
+ ],
+ "artifacts": [
+  "runs/titanic/features.py",
+  "runs/titanic/features.md",
+  "runs/titanic/03_features_check.py",
+  "runs/titanic/03b_feature_ablation.py",
+  "runs/titanic/features_ablation.csv",
+  "runs/titanic/verdicts/03_features.json"
+ ]
+}

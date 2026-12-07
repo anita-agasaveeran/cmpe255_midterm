@@ -1,0 +1,28 @@
+{
+ "stage": "06_holdout",
+ "verdict": "go",
+ "reasons": [
+  "All preconditions held before running: audit_pre.json verdict go, verdicts/05_audit_pre.json verdict go, selection.json present (logreg_default__full, threshold 0.38), holdout_lock.json / holdout_log.jsonl / holdout_metrics.json absent",
+  "evaluate_on_holdout called exactly once (2026-12-07T02:33:14Z) on n_test=262, test_hash 4094a03d...b70 (matches audited split); 3 models scored: logreg_default__full @0.38, baseline_logreg @0.5, baseline_dummy_prior @0.5. Code was dry-run beforehand on training rows only.",
+  "Hold-out ROC-AUC 0.8978 (bootstrap 95% CI 0.851-0.936) vs CV 0.8517 +/- 0.0289: +0.046 = +1.60 CV SD, inside the plan's ~2-SD band [0.794, 0.910]",
+  "Gain flagged, not acted on: hold-out AUC exceeds the model's in-sample training AUC (0.8705); with no leakage signals in the pre-audit this reads as a favourable 262-row draw. Expected performance on new data remains ~0.85 (CV 0.852, nested CV 0.849, 5x5 fresh folds 0.851)",
+  "Final model is indistinguishable from baseline_logreg (ROC-AUC 0.8978 vs 0.8976, paired bootstrap diff CI [-0.0005, +0.0012]; Brier 0.1157 both); far above dummy (ROC-AUC 0.500, Brier 0.236)",
+  "Final @0.38: accuracy 0.840, balanced acc 0.836, precision 0.774, recall 0.820, F1 0.796, PR-AUC 0.868, Brier 0.116, log loss 0.384 (TN 138 FP 24 FN 18 TP 82). Accuracy is lower than baseline_logreg at 0.5 (0.847); the threshold buys recall (+0.04) for precision (-0.04)",
+  "Threshold-dependent metrics beat CV by more than AUC does (recall at 0.5 +5.1 CV SD); consistent with an easier test sample",
+  "No re-selection or threshold change after the call; selection.json, split.json, src/, tests/ untouched; lock and log left in place. selection.json still reads holdout_used=false (written pre-call; not editable by this stage) - the lock/log are the authoritative record"
+ ],
+ "artifacts": [
+  "runs/titanic/06_holdout.py",
+  "runs/titanic/holdout_metrics.json",
+  "runs/titanic/holdout_log.jsonl",
+  "runs/titanic/holdout_lock.json",
+  "runs/titanic/holdout_predictions.csv",
+  "runs/titanic/holdout.md",
+  "runs/titanic/figures/fig14_holdout_roc.png",
+  "runs/titanic/figures/fig15_holdout_pr.png",
+  "runs/titanic/figures/fig16_holdout_confusion.png",
+  "runs/titanic/figures/fig17_holdout_calibration.png",
+  "runs/titanic/figures/fig18_holdout_permutation_importance.png",
+  "runs/titanic/verdicts/06_holdout.json"
+ ]
+}

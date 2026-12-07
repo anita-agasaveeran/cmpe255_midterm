@@ -1,0 +1,33 @@
+{
+ "stage": "01_data",
+ "verdict": "go",
+ "reasons": [
+  "Target 'survived' is binary with no missing values. Positive rate is 38.2% (500/1309), so it is not imbalanced by the <35% rule. ROC-AUC stays primary.",
+  "Known post-outcome columns 'boat' and 'body' were dropped by load_dataset. No remaining column name matches the target or a post-outcome term.",
+  "0 exact duplicate rows. 11 features remain: pclass, name, sex, age, sibsp, parch, ticket, fare, cabin, embarked, home.dest.",
+  "'cabin' is 77.5% missing (>50%). Use only derived flags/deck, not raw. 'home.dest' is 43.1% missing and 'age' is 20.1% missing; impute inside the pipeline.",
+  "'name' is ID-like (1307 unique / 1309 rows) and must not be used raw (title extraction is OK). 'ticket' is high-cardinality (929 unique). No near-constant columns.",
+  "Soft caution: 'home.dest' was compiled partly after the disaster. It is allowed as pre-boarding info, but the audit should probe it. Group features from ticket/name/cabin must be fitted on training folds only.",
+  "Split frozen once, stratified 80/20, seed 42: n_train=1047, n_test=262, positive rate train 0.3820 vs test 0.3817 (gap 0.04 pp < 2 pp). load_split_record integrity check passed.",
+  "Environment note: the venv's editable-install .pth file has the macOS 'hidden' flag, so Python 3.12 skips it and 'import dsagents' fails. Scripts were run with PYTHONPATH=src (same source tree, venv not modified). Fix: 'chflags nohidden .venv/lib/python3.12/site-packages/*.pth' or reinstall."
+ ],
+ "split": {
+  "seed": 42,
+  "test_size": 0.2,
+  "n_train": 1047,
+  "n_test": 262,
+  "positive_rate_train": 0.38204393505253104,
+  "positive_rate_test": 0.3816793893129771,
+  "test_hash": "4094a03d6ecd970877fbb1942e7d6a411fd751d9b2abe7bdb988ee4acd974b70"
+ },
+ "artifacts": [
+  "runs/titanic/01_profile.py",
+  "runs/titanic/01_split.py",
+  "runs/titanic/data_meta.json",
+  "runs/titanic/profile.csv",
+  "runs/titanic/profile.md",
+  "runs/titanic/profile_summary.json",
+  "runs/titanic/split.json",
+  "runs/titanic/verdicts/01_data.json"
+ ]
+}

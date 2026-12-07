@@ -1,0 +1,19 @@
+{
+ "stage": "08_report",
+ "verdict": "go",
+ "reasons": [
+  "Content is complete and traceable: every number in the drafted report.md and model_card.md is copied from a run artifact (00_plan.md, data_meta.json, profile.md, split.json summary fields, eda.md, segments.md, features.md, features_ablation.csv, cv_results.csv, model.md, selection.json, cv_finalists_repeated.csv, search_summary.json, holdout_metrics.json, holdout.md, audit_pre.json/.md, audit_post.json/.md, verdicts/01-07, agent_log.md), and the source file is cited next to each table or claim. Nothing was recomputed. holdout_predictions.csv was not opened.",
+  "Blocking (persistence only): the subagent harness refused to write runs/titanic/report.md ('Subagents should return findings as text, not write report files'). The guardrail was not bypassed. The full report.md and model_card.md text was returned to the orchestrator in the hand-off message. Change this verdict to go once both files are saved verbatim.",
+  "Stated plainly in the report: the selected logreg_default__full ties baseline_logreg on the hold-out (ROC-AUC 0.8978 vs 0.8976; paired bootstrap CI [-0.0005, +0.0012]; Brier 0.1157 both). At threshold 0.5 their confusion matrices are identical. Note: baseline_logreg already uses make_features() 'full', so the tie shows the run preprocessor added nothing. The engineered features' gain over the 'base' set is CV-only and small (LR 0.8517 vs 0.8429; paired +0.0059 over 25 folds).",
+  "Stated plainly: hold-out 0.8978 is above CV 0.8517 +/- 0.0289 (+1.60 SD, inside the 2-SD band [0.7939, 0.9095]) and above train AUC 0.8705. The auditor attributes this to an easier test sample. The expected performance on new data is about 0.85 (CV 0.8517, nested 0.8485, fresh 5x5 0.8508).",
+  "Disclosed: the 'fewer model inputs' tie-break was added after the first CV run, which had picked baseline_logreg on CV std. The effect is a name change only (CV delta 0.0002, paired 0.0000 +/- 0.0005, hold-out 0.8978 vs 0.8976).",
+  "Integrity section includes the anti-reward-hacking measures, the pre and post audit findings tables (10/10 pass each), all non-blocking warnings, and the caveat that the split is random rather than group-aware.",
+  "Per-group recall/precision is not available in any artifact and was not computed (it would require holdout_predictions.csv). This is stated as a limitation.",
+  "Orchestrator note: the reporter's write of report.md was blocked by a harness rule that subagents return text; the orchestrator saved report.md and model_card.md from the reporter's returned text after spot-checking hold-out metrics, 8 CV rows, the bootstrap CI, the 2-SD band and the 386 s timestamp gap against source files."
+ ],
+ "artifacts": [
+  "runs/titanic/verdicts/08_report.json",
+  "runs/titanic/report.md",
+  "runs/titanic/model_card.md"
+ ]
+}

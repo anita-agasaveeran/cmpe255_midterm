@@ -1,0 +1,19 @@
+{
+ "stage": "07_audit_post",
+ "verdict": "go",
+ "reasons": [
+  "run_audit(stage='post') verdict go: 10/10 checks pass (split_integrity, known_leaky_columns, pipeline_encapsulation, cross_split_duplicates 0, single_feature_probe max 0.755 sex, shuffled_label 0.518, adversarial 0.542, baseline_beaten 0.852 vs 0.500, holdout_used_once, guardrail_code_untouched)",
+  "Hold-out used exactly once: holdout_log.jsonl has 1 entry; final_model logreg_default__full and threshold 0.38 both equal selection.json; test_hash equals split.json; lock == log entry; metrics timestamp == log",
+  "selection.json mtime is 386 s before the hold-out call (features.py, selected_model.py, 04_model.py, split.json all earlier); after the call only stage-6 outputs, agent_log.md and this audit's files changed",
+  "06_holdout.py: single evaluate_on_holdout call behind lock/log/metrics-absent preconditions; model and threshold read from selection.json; post-call steps (bootstrap, figures, permutation importance, @0.5 reference) are descriptive and feed nothing back; no re-selection or threshold change",
+  "Threshold 0.38 from select_threshold_oof on training split only; rebuilt pipeline reproduces CV 0.8517 +/- 0.0289 exactly; no target use or out-of-Pipeline fitting in features.py / 04_model.py",
+  "Hold-out ROC-AUC 0.8978 vs CV 0.8517: Hanley-McNeil z=+1.76; P(>=0.8978) in 262-row OOF subsamples 1.5% (about 3% with finite-population correction). Upper tail but plausible. Partly explained without labels by an easier test feature mix (model-implied AUC 0.874 test vs 0.864 train) and the 1047- vs 838-row fit; baseline_logreg rises identically (0.8976), so the gain is sample-wide, not model-specific; leakage paths ruled out. Expect about 0.85 on new data",
+  "Non-blocking: selection.json holdout_used=false is stale (lock/log authoritative); holdout_predictions.csv holds test y_true and must not feed any later tuning; library check does not compare threshold (verified manually); random non-grouped split means co-travellers span train/test (affects CV and hold-out equally)"
+ ],
+ "artifacts": [
+  "runs/titanic/07_audit_post.py",
+  "runs/titanic/audit_post.json",
+  "runs/titanic/audit_post.md",
+  "runs/titanic/verdicts/07_audit_post.json"
+ ]
+}

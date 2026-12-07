@@ -1,0 +1,18 @@
+{
+ "stage": "05_audit_pre",
+ "verdict": "go",
+ "reasons": [
+  "run_audit(stage='pre') verdict go: all 10 checks pass (split integrity, no boat/body, pipeline encapsulation, 0 cross-split duplicates, max single raw feature AUC 0.755 (sex), shuffled-label AUC 0.518, adversarial AUC 0.542, beats dummy 0.852 vs 0.500, hold-out untouched, guardrail code unchanged)",
+  "Rebuilt selected pipeline (logreg_default__full) reproduces claimed CV ROC-AUC exactly: 0.8517 +/- 0.0289",
+  "Engineered single-feature probe (features refit per fold): max sex_pclass 0.785; ticket_group_size 0.592; none near 0.95",
+  "Manual review: no test_idx/load_test_features/holdout reads, no train_test_split outside dsagents, no target use in features.py, all learned steps inside Pipeline; full-data access only in descriptive 01_profile.py",
+  "No holdout_log.jsonl exists; selection.json written before any hold-out use",
+  "Non-blocking: n_model_inputs tie-break added after run 1 (CV-only, 0.0002 AUC effect); 04_model.py hard-codes an assert on the selected model name; 130 configs on one fold set but nested CV 0.8485 bounds the optimism"
+ ],
+ "artifacts": [
+  "runs/titanic/05_audit_pre.py",
+  "runs/titanic/audit_pre.json",
+  "runs/titanic/audit_pre.md",
+  "runs/titanic/verdicts/05_audit_pre.json"
+ ]
+}

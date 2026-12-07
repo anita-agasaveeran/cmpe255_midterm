@@ -1,0 +1,12 @@
+{
+ "timestamp": "2026-12-07T02:33:14.523154+00:00",
+ "final_model": "logreg_default__full",
+ "threshold": 0.38,
+ "test_hash": "4094a03d6ecd970877fbb1942e7d6a411fd751d9b2abe7bdb988ee4acd974b70",
+ "n_test": 262,
+ "models_scored": [
+  "baseline_dummy_prior",
+  "baseline_logreg",
+  "logreg_default__full"
+ ]
+}

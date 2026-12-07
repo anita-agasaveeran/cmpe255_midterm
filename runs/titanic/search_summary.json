@@ -1,0 +1,117 @@
+{
+ "random_search": {
+  "logreg": {
+   "best_score": 0.8512101222420989,
+   "feature_set": "full",
+   "hyperparameters": {
+    "max_iter": 5000,
+    "random_state": 42,
+    "C": 2.608060094552367,
+    "class_weight": "balanced"
+   },
+   "n_iter": 20,
+   "seconds": 1.7
+  },
+  "knn": {
+   "best_score": 0.8445995825879548,
+   "feature_set": "full",
+   "hyperparameters": {
+    "n_neighbors": 39,
+    "p": 1,
+    "weights": "uniform"
+   },
+   "n_iter": 20,
+   "seconds": 0.3
+  },
+  "svc_rbf": {
+   "best_score": 0.8432371049493141,
+   "feature_set": "full",
+   "hyperparameters": {
+    "probability": true,
+    "random_state": 42,
+    "C": 0.16560138507329725,
+    "gamma": 0.011362158667616029
+   },
+   "n_iter": 25,
+   "seconds": 0.9
+  },
+  "random_forest": {
+   "best_score": 0.8580903398926655,
+   "feature_set": "core",
+   "hyperparameters": {
+    "random_state": 42,
+    "n_estimators": 300,
+    "min_samples_leaf": 8,
+    "max_features": 0.5,
+    "max_depth": 12,
+    "class_weight": "balanced_subsample"
+   },
+   "n_iter": 25,
+   "seconds": 4.3
+  },
+  "hist_gb": {
+   "best_score": 0.8601249254621347,
+   "feature_set": "full",
+   "hyperparameters": {
+    "random_state": 42,
+    "l2_regularization": 0.2616191420516961,
+    "learning_rate": 0.06272067883482679,
+    "max_depth": null,
+    "max_iter": 100,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 40
+   },
+   "n_iter": 30,
+   "seconds": 1.7
+  }
+ },
+ "nested": [
+  {
+   "family": "hist_gb",
+   "inner_best_mean": 0.8501618511949216,
+   "outer_mean": 0.8459118217054264,
+   "outer_std": 0.033030039527892574,
+   "optimism": 0.004250029489495155
+  },
+  {
+   "family": "knn",
+   "inner_best_mean": 0.8403726544996266,
+   "outer_mean": 0.8427173524150268,
+   "outer_std": 0.033671519388069795,
+   "optimism": -0.0023446979154001513
+  },
+  {
+   "family": "logreg",
+   "inner_best_mean": 0.8505587483663183,
+   "outer_mean": 0.8488193947525342,
+   "outer_std": 0.026373476361092083,
+   "optimism": 0.0017393536137840782
+  },
+  {
+   "family": "random_forest",
+   "inner_best_mean": 0.8513240699682599,
+   "outer_mean": 0.8513755963029219,
+   "outer_std": 0.03400863596546169,
+   "optimism": -5.152633466198875e-05
+  },
+  {
+   "family": "svc_rbf",
+   "inner_best_mean": 0.8426338743932039,
+   "outer_mean": 0.8266276088252832,
+   "outer_std": 0.035740577412976565,
+   "optimism": 0.01600626556792073
+  }
+ ],
+ "nested_select_across_families": {
+  "outer_mean": 0.8484525193798449,
+  "outer_std": 0.026283270810768145,
+  "inner_best_mean": 0.8528184512696043,
+  "families_picked": [
+   "logreg",
+   "hist_gb",
+   "random_forest",
+   "random_forest",
+   "random_forest"
+  ]
+ }
+}

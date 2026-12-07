@@ -1,0 +1,25 @@
+{
+ "stage": "04_model",
+ "verdict": "go",
+ "reasons": [
+  "selection.json written before any hold-out evaluation. Selected logreg_default__full: make_features() 'full' -> make_preprocessor(scale=True) -> LogisticRegression(max_iter=2000, random_state=42), i.e. L2 with C=1 and 36 inputs. CV ROC-AUC 0.8517 +/- 0.0289 on stratified_cv(42). It beats baseline_dummy_prior (0.5000) by 0.352, about 12 CV SDs, which is well above the 'margin > 1 SD' go bar. It matches baseline_logreg (0.8519; paired delta on 25 fresh folds 0.0000 +/- 0.0005).",
+  "130 configurations are in cv_results.csv from one cross_validate_models call, with none dropped: 2 baselines, 8 untuned defaults (including LR on the run's own preprocessor for a fair comparison with baseline_logreg) and every RandomizedSearchCV candidate (LR 20, kNN 20, SVC 25, RF 25, HistGB 30 iterations; cv=stratified_cv(42); feature set base/core/full searched jointly). The script asserts that the table reproduces each search score exactly.",
+  "Selection rule: the best CV score is hist_gb_rs19__full at 0.8601 +/- 0.0270, and 91/129 non-dummy configurations fall within one SD of it, across every family. The simplest family in the band is LR. Tie-breakers agree: LR has a train-CV gap of 0.019 vs 0.06-0.09 for the top RF/HistGB, and its Brier score of 0.1403 is on par with the best (0.1398). None of the 20 tuned LR configurations beat C=1.",
+  "Disclosed post-hoc tie-break: on the first run, baseline_logreg (shared preprocessor, 37 inputs) and logreg_default__full (run preprocessor, 36 inputs, rare decks G/T grouped) tied at 0.852 and differed by only 0.0003 in CV std. I added 'fewer model inputs' as the tie-break key before std. It has no effect on expected performance (paired delta 0.0000).",
+  "Optimism quantified: the top-of-table HistGB drops from 0.8601 to 0.8528 on fresh 5x5 folds and to 0.8459 in nested CV. The selected LR moves from 0.8517 to 0.8508 (fresh folds), and the tuned-LR nested estimate is 0.8488. Nested CV of the whole 'tune 5 families, pick best' procedure gives 0.8485 +/- 0.0263. Expected hold-out ROC-AUC is about 0.85; the plan's 2-SD band is about 0.79-0.91, and > 0.92 would be a leakage alarm.",
+  "Runner-up flagged for the reviewer: random_forest_rs24__core is +0.0040 +/- 0.0134 on fresh folds (better on 17/25), which is under one SD, with a 3x larger overfit gap. It was not selected under the simplicity rule.",
+  "Threshold 0.38 from select_threshold_oof (OOF F1 0.753, training split only). selected_model.build_selected_pipeline() rebuilds the unfitted pipeline from selection.json, and its CV ROC-AUC reproduces 0.8517 exactly (asserted in 04_model.py).",
+  "The hold-out was never touched: no load_test_features, no evaluate_on_holdout, no test_idx reads. src/dsagents, tests, split.json, holdout_log.jsonl and holdout_lock.json are unmodified. Environment note: features.py is now imported by name via selected_model.load_features_module(), which puts runs/titanic on sys.path/PYTHONPATH, so joblib workers can unpickle its transformers."
+ ],
+ "artifacts": [
+  "runs/titanic/04_model.py",
+  "runs/titanic/selected_model.py",
+  "runs/titanic/cv_results.csv",
+  "runs/titanic/nested_cv.csv",
+  "runs/titanic/cv_finalists_repeated.csv",
+  "runs/titanic/search_summary.json",
+  "runs/titanic/selection.json",
+  "runs/titanic/model.md",
+  "runs/titanic/verdicts/04_model.json"
+ ]
+}

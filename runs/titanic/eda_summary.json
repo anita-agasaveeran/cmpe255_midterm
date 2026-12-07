@@ -1,0 +1,2151 @@
+{
+ "n_train": 1047,
+ "base_rate": 0.38204393505253104,
+ "n_pos": 400,
+ "numeric_stats": {
+  "age": {
+   "n_nonmissing": 838,
+   "mean": 29.60431587112172,
+   "median": 28.0,
+   "std": 14.362736342651743,
+   "min": 0.3333,
+   "max": 80.0,
+   "skew": 0.4430965655159818,
+   "kurtosis": 0.22081397930052615
+  },
+  "fare": {
+   "n_nonmissing": 1046,
+   "mean": 32.166837667304016,
+   "median": 13.81665,
+   "std": 48.915819621192576,
+   "min": 0.0,
+   "max": 512.3292,
+   "skew": 4.139076463000416,
+   "kurtosis": 24.444495118395093
+  },
+  "sibsp": {
+   "n_nonmissing": 1047,
+   "mean": 0.48424068767908307,
+   "median": 0.0,
+   "std": 1.0102202263294802,
+   "min": 0.0,
+   "max": 8.0,
+   "skew": 3.6023448861924994,
+   "kurtosis": 17.681429661634507
+  },
+  "parch": {
+   "n_nonmissing": 1047,
+   "mean": 0.3858643744030564,
+   "median": 0.0,
+   "std": 0.8624916064884715,
+   "min": 0.0,
+   "max": 9.0,
+   "skew": 3.710052686714691,
+   "kurtosis": 23.0825890982545
+  },
+  "family_size": {
+   "n_nonmissing": 1047,
+   "mean": 1.8701050620821393,
+   "median": 1.0,
+   "std": 1.5602416493119817,
+   "min": 1.0,
+   "max": 11.0,
+   "skew": 2.7358690166302435,
+   "kurtosis": 9.407379923270636
+  },
+  "log_fare": {
+   "n_nonmissing": 1046,
+   "mean": 2.958086120413156,
+   "median": 2.6957475974803784,
+   "std": 0.9542589822241059,
+   "min": 0.0,
+   "max": 6.240917354759096,
+   "skew": 0.6027507440672152,
+   "kurtosis": 0.8020929827832634
+  },
+  "fare_per_person": {
+   "n_nonmissing": 1046,
+   "mean": 16.355775621414914,
+   "median": 8.6625,
+   "std": 19.352737393555266,
+   "min": 0.0,
+   "max": 256.1646,
+   "skew": 6.129101447416801,
+   "kurtosis": 60.60284308953945
+  }
+ },
+ "fare_zero_count": 12,
+ "age_fractional_lt1": 9,
+ "age_estimated_x5": 22,
+ "categorical_counts": {
+  "sex": {
+   "male": 675,
+   "female": 372
+  },
+  "pclass": {
+   "3.0": 578,
+   "1.0": 249,
+   "2.0": 220
+  },
+  "embarked": {
+   "S": 730,
+   "C": 214,
+   "Q": 103
+  },
+  "title": {
+   "Mr": 606,
+   "Miss": 214,
+   "Mrs": 156,
+   "Master": 51,
+   "Rare": 20
+  },
+  "deck": {
+   "<missing>": 822,
+   "C": 73,
+   "B": 48,
+   "D": 41,
+   "E": 31,
+   "A": 16,
+   "F": 12,
+   "G": 3,
+   "T": 1
+  },
+  "family_bucket": {
+   "1 (alone)": 643,
+   "2-4": 336,
+   "5+": 68
+  }
+ },
+ "title_raw_counts": {
+  "Mr": 606,
+  "Miss": 210,
+  "Mrs": 156,
+  "Master": 51,
+  "Dr": 6,
+  "Rev": 6,
+  "Col": 3,
+  "Mlle": 2,
+  "Ms": 2,
+  "Major": 1,
+  "Capt": 1,
+  "Dona": 1,
+  "the Countess": 1,
+  "Don": 1
+ },
+ "missingness": {
+  "age": {
+   "n_missing": 209,
+   "frac_missing": 0.19961795606494748,
+   "rate_if_missing": 0.2822966507177033,
+   "rate_if_present": 0.40692124105011934,
+   "ci_missing": [
+    0.2256266371844241,
+    0.3468253646798731
+   ],
+   "ci_present": [
+    0.374157475474114,
+    0.4405345045848426
+   ]
+  },
+  "fare": {
+   "n_missing": 1,
+   "frac_missing": 0.0009551098376313276,
+   "rate_if_missing": 0.0,
+   "rate_if_present": 0.3824091778202677,
+   "ci_missing": [
+    0.0,
+    0.7934567085261071
+   ],
+   "ci_present": [
+    0.3534389308797162,
+    0.41224000582845016
+   ]
+  },
+  "cabin": {
+   "n_missing": 822,
+   "frac_missing": 0.7851002865329513,
+   "rate_if_missing": 0.3077858880778589,
+   "rate_if_present": 0.6533333333333333,
+   "ci_missing": [
+    0.27718605123495055,
+    0.34017398487851236
+   ],
+   "ci_present": [
+    0.5890443909955809,
+    0.7124742140132985
+   ]
+  },
+  "home.dest": {
+   "n_missing": 450,
+   "frac_missing": 0.4297994269340974,
+   "rate_if_missing": 0.27555555555555555,
+   "rate_if_present": 0.4623115577889447,
+   "ci_missing": [
+    0.2363049627817131,
+    0.31860582547568783
+   ],
+   "ci_present": [
+    0.42268523463040675,
+    0.5024198180157482
+   ]
+  }
+ },
+ "missing_by_pclass": {
+  "cabin": {
+   "1.0": 0.19678714859437751,
+   "2.0": 0.9272727272727272,
+   "3.0": 0.9844290657439446
+  },
+  "age": {
+   "1.0": 0.10040160642570281,
+   "2.0": 0.06363636363636363,
+   "3.0": 0.29411764705882354
+  },
+  "home.dest": {
+   "1.0": 0.0963855421686747,
+   "2.0": 0.045454545454545456,
+   "3.0": 0.7197231833910035
+  }
+ },
+ "missing_within_pclass": {
+  "cabin": {
+   "1": {
+    "n_missing": 49,
+    "rate_missing": 0.4897959183673469,
+    "n_present": 200,
+    "rate_present": 0.65
+   },
+   "2": {
+    "n_missing": 204,
+    "rate_missing": 0.39705882352941174,
+    "n_present": 16,
+    "rate_present": 0.75
+   },
+   "3": {
+    "n_missing": 569,
+    "rate_missing": 0.2601054481546573,
+    "n_present": 9,
+    "rate_present": 0.5555555555555556
+   }
+  },
+  "age": {
+   "1": {
+    "n_missing": 25,
+    "rate_missing": 0.52,
+    "n_present": 224,
+    "rate_present": 0.6294642857142857
+   },
+   "2": {
+    "n_missing": 14,
+    "rate_missing": 0.2857142857142857,
+    "n_present": 206,
+    "rate_present": 0.4320388349514563
+   },
+   "3": {
+    "n_missing": 170,
+    "rate_missing": 0.24705882352941178,
+    "n_present": 408,
+    "rate_present": 0.27205882352941174
+   }
+  },
+  "home.dest": {
+   "1": {
+    "n_missing": 24,
+    "rate_missing": 0.75,
+    "n_present": 225,
+    "rate_present": 0.6044444444444445
+   },
+   "2": {
+    "n_missing": 10,
+    "rate_missing": 0.0,
+    "n_present": 210,
+    "rate_present": 0.44285714285714284
+   },
+   "3": {
+    "n_missing": 416,
+    "rate_missing": 0.2548076923076923,
+    "n_present": 162,
+    "rate_present": 0.29012345679012347
+   }
+  }
+ },
+ "rates": {
+  "sex": [
+   {
+    "lvl": "male",
+    "n": 675,
+    "pos": 132,
+    "rate": 0.19555555555555557,
+    "ci_lo": 0.1673917361784925,
+    "ci_hi": 0.2271651088940546,
+    "small_n": false
+   },
+   {
+    "lvl": "female",
+    "n": 372,
+    "pos": 268,
+    "rate": 0.7204301075268817,
+    "ci_lo": 0.6727483968088835,
+    "ci_hi": 0.7636056417009568,
+    "small_n": false
+   }
+  ],
+  "pclass": [
+   {
+    "lvl": "3.0",
+    "n": 578,
+    "pos": 153,
+    "rate": 0.2647058823529412,
+    "ci_lo": 0.23037767113859042,
+    "ci_hi": 0.30214114497906086,
+    "small_n": false
+   },
+   {
+    "lvl": "1.0",
+    "n": 249,
+    "pos": 154,
+    "rate": 0.6184738955823293,
+    "ci_lo": 0.5567705330293403,
+    "ci_hi": 0.6765771439352098,
+    "small_n": false
+   },
+   {
+    "lvl": "2.0",
+    "n": 220,
+    "pos": 93,
+    "rate": 0.42272727272727273,
+    "ci_lo": 0.35932464710589807,
+    "ci_hi": 0.4887822284704022,
+    "small_n": false
+   }
+  ],
+  "embarked": [
+   {
+    "lvl": "S",
+    "n": 730,
+    "pos": 242,
+    "rate": 0.3315068493150685,
+    "ci_lo": 0.29831708594103135,
+    "ci_hi": 0.3664607080679211,
+    "small_n": false
+   },
+   {
+    "lvl": "C",
+    "n": 214,
+    "pos": 124,
+    "rate": 0.5794392523364486,
+    "ci_lo": 0.512468664718248,
+    "ci_hi": 0.6436080442299049,
+    "small_n": false
+   },
+   {
+    "lvl": "Q",
+    "n": 103,
+    "pos": 34,
+    "rate": 0.3300970873786408,
+    "ci_lo": 0.24682835312636037,
+    "ci_hi": 0.425583890793611,
+    "small_n": false
+   }
+  ],
+  "title": [
+   {
+    "lvl": "Mr",
+    "n": 606,
+    "pos": 103,
+    "rate": 0.16996699669966997,
+    "ci_lo": 0.14216251415524583,
+    "ci_hi": 0.20192945989178546,
+    "small_n": false
+   },
+   {
+    "lvl": "Miss",
+    "n": 214,
+    "pos": 143,
+    "rate": 0.6682242990654206,
+    "ci_lo": 0.6026601414445798,
+    "ci_hi": 0.7278552422103328,
+    "small_n": false
+   },
+   {
+    "lvl": "Mrs",
+    "n": 156,
+    "pos": 123,
+    "rate": 0.7884615384615384,
+    "ci_lo": 0.7178368061593736,
+    "ci_hi": 0.8452206206932102,
+    "small_n": false
+   },
+   {
+    "lvl": "Master",
+    "n": 51,
+    "pos": 25,
+    "rate": 0.49019607843137253,
+    "ci_lo": 0.35857262142306195,
+    "ci_hi": 0.623193045515904,
+    "small_n": false
+   },
+   {
+    "lvl": "Rare",
+    "n": 20,
+    "pos": 6,
+    "rate": 0.3,
+    "ci_lo": 0.14547527396899385,
+    "ci_hi": 0.5189767762289793,
+    "small_n": true
+   }
+  ],
+  "deck": [
+   {
+    "lvl": "<missing>",
+    "n": 822,
+    "pos": 253,
+    "rate": 0.3077858880778589,
+    "ci_lo": 0.27718605123495055,
+    "ci_hi": 0.34017398487851236,
+    "small_n": false
+   },
+   {
+    "lvl": "C",
+    "n": 73,
+    "pos": 45,
+    "rate": 0.6164383561643836,
+    "ci_lo": 0.5017387254305414,
+    "ci_hi": 0.7194956059732815,
+    "small_n": false
+   },
+   {
+    "lvl": "B",
+    "n": 48,
+    "pos": 33,
+    "rate": 0.6875,
+    "ci_lo": 0.5466666274950367,
+    "ci_hi": 0.800544878322685,
+    "small_n": false
+   },
+   {
+    "lvl": "D",
+    "n": 41,
+    "pos": 28,
+    "rate": 0.6829268292682927,
+    "ci_lo": 0.5301551434425414,
+    "ci_hi": 0.8043556679468827,
+    "small_n": false
+   },
+   {
+    "lvl": "E",
+    "n": 31,
+    "pos": 23,
+    "rate": 0.7419354838709677,
+    "ci_lo": 0.5675352757228489,
+    "ci_hi": 0.8629845626313024,
+    "small_n": false
+   },
+   {
+    "lvl": "A",
+    "n": 16,
+    "pos": 8,
+    "rate": 0.5,
+    "ci_lo": 0.2799923761135083,
+    "ci_hi": 0.7200076238864916,
+    "small_n": true
+   },
+   {
+    "lvl": "F",
+    "n": 12,
+    "pos": 8,
+    "rate": 0.6666666666666666,
+    "ci_lo": 0.3906175873976139,
+    "ci_hi": 0.8618821601026385,
+    "small_n": true
+   },
+   {
+    "lvl": "G",
+    "n": 3,
+    "pos": 2,
+    "rate": 0.6666666666666666,
+    "ci_lo": 0.2076549551264879,
+    "ci_hi": 0.9385096847238394,
+    "small_n": true
+   },
+   {
+    "lvl": "T",
+    "n": 1,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.7934567085261071,
+    "small_n": true
+   }
+  ],
+  "has_cabin": [
+   {
+    "lvl": "0",
+    "n": 822,
+    "pos": 253,
+    "rate": 0.3077858880778589,
+    "ci_lo": 0.27718605123495055,
+    "ci_hi": 0.34017398487851236,
+    "small_n": false
+   },
+   {
+    "lvl": "1",
+    "n": 225,
+    "pos": 147,
+    "rate": 0.6533333333333333,
+    "ci_lo": 0.5890443909955809,
+    "ci_hi": 0.7124742140132985,
+    "small_n": false
+   }
+  ],
+  "family_bucket": [
+   {
+    "lvl": "1 (alone)",
+    "n": 643,
+    "pos": 189,
+    "rate": 0.2939346811819596,
+    "ci_lo": 0.2600292731205643,
+    "ci_hi": 0.33028773803023365,
+    "small_n": false
+   },
+   {
+    "lvl": "2-4",
+    "n": 336,
+    "pos": 199,
+    "rate": 0.5922619047619048,
+    "ci_lo": 0.5389610799567572,
+    "ci_hi": 0.6434768558345054,
+    "small_n": false
+   },
+   {
+    "lvl": "5+",
+    "n": 68,
+    "pos": 12,
+    "rate": 0.17647058823529413,
+    "ci_lo": 0.10393485385088719,
+    "ci_hi": 0.28360662629432115,
+    "small_n": false
+   }
+  ],
+  "age_band": [
+   {
+    "lvl": "19-30",
+    "n": 329,
+    "pos": 119,
+    "rate": 0.3617021276595745,
+    "ci_lo": 0.3116528920358206,
+    "ci_hi": 0.41494378337975246,
+    "small_n": false
+   },
+   {
+    "lvl": "31-45",
+    "n": 228,
+    "pos": 99,
+    "rate": 0.4342105263157895,
+    "ci_lo": 0.37148879752629477,
+    "ci_hi": 0.49911250957303516,
+    "small_n": false
+   },
+   {
+    "lvl": "<missing>",
+    "n": 209,
+    "pos": 59,
+    "rate": 0.2822966507177033,
+    "ci_lo": 0.2256266371844241,
+    "ci_hi": 0.3468253646798731,
+    "small_n": false
+   },
+   {
+    "lvl": "46-60",
+    "n": 92,
+    "pos": 37,
+    "rate": 0.40217391304347827,
+    "ci_lo": 0.3078479905397603,
+    "ci_hi": 0.5043421231478242,
+    "small_n": false
+   },
+   {
+    "lvl": "13-18",
+    "n": 86,
+    "pos": 35,
+    "rate": 0.4069767441860465,
+    "ci_lo": 0.30928958173307775,
+    "ci_hi": 0.5126191999448976,
+    "small_n": false
+   },
+   {
+    "lvl": "0-12",
+    "n": 76,
+    "pos": 45,
+    "rate": 0.5921052631578947,
+    "ci_lo": 0.47978347984220315,
+    "ci_hi": 0.6955637075889103,
+    "small_n": false
+   },
+   {
+    "lvl": "61+",
+    "n": 27,
+    "pos": 6,
+    "rate": 0.2222222222222222,
+    "ci_lo": 0.10607095489408958,
+    "ci_hi": 0.4075729546307081,
+    "small_n": true
+   }
+  ],
+  "home_dest_missing": [
+   {
+    "lvl": "0",
+    "n": 597,
+    "pos": 276,
+    "rate": 0.4623115577889447,
+    "ci_lo": 0.42268523463040675,
+    "ci_hi": 0.5024198180157482,
+    "small_n": false
+   },
+   {
+    "lvl": "1",
+    "n": 450,
+    "pos": 124,
+    "rate": 0.27555555555555555,
+    "ci_lo": 0.2363049627817131,
+    "ci_hi": 0.31860582547568783,
+    "small_n": false
+   }
+  ],
+  "sibsp": [
+   {
+    "lvl": "0.0",
+    "n": 725,
+    "pos": 247,
+    "rate": 0.3406896551724138,
+    "ci_lo": 0.30711075322213754,
+    "ci_hi": 0.3759479525377971,
+    "small_n": false
+   },
+   {
+    "lvl": "1.0",
+    "n": 242,
+    "pos": 131,
+    "rate": 0.5413223140495868,
+    "ci_lo": 0.47838442399080694,
+    "ci_hi": 0.6029687725389911,
+    "small_n": false
+   },
+   {
+    "lvl": "2.0",
+    "n": 32,
+    "pos": 15,
+    "rate": 0.46875,
+    "ci_lo": 0.30869129901682335,
+    "ci_hi": 0.6355076206742619,
+    "small_n": false
+   },
+   {
+    "lvl": "4.0",
+    "n": 20,
+    "pos": 3,
+    "rate": 0.15,
+    "ci_lo": 0.05236779195949584,
+    "ci_hi": 0.36042329588695743,
+    "small_n": true
+   },
+   {
+    "lvl": "3.0",
+    "n": 17,
+    "pos": 4,
+    "rate": 0.23529411764705882,
+    "ci_lo": 0.0955488907167594,
+    "ci_hi": 0.47262245889171595,
+    "small_n": true
+   },
+   {
+    "lvl": "5.0",
+    "n": 6,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.3903430336530645,
+    "small_n": true
+   },
+   {
+    "lvl": "8.0",
+    "n": 5,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": -2.7755575615628914e-17,
+    "ci_hi": 0.43449149475208104,
+    "small_n": true
+   }
+  ],
+  "parch": [
+   {
+    "lvl": "0.0",
+    "n": 802,
+    "pos": 266,
+    "rate": 0.3316708229426434,
+    "ci_lo": 0.29995613881640043,
+    "ci_hi": 0.36499042140089294,
+    "small_n": false
+   },
+   {
+    "lvl": "1.0",
+    "n": 131,
+    "pos": 76,
+    "rate": 0.5801526717557252,
+    "ci_lo": 0.4945347892216716,
+    "ci_hi": 0.6612034992590345,
+    "small_n": false
+   },
+   {
+    "lvl": "2.0",
+    "n": 95,
+    "pos": 52,
+    "rate": 0.5473684210526316,
+    "ci_lo": 0.4473808701274312,
+    "ci_hi": 0.6436739084273474,
+    "small_n": false
+   },
+   {
+    "lvl": "3.0",
+    "n": 8,
+    "pos": 5,
+    "rate": 0.625,
+    "ci_lo": 0.30573785458380187,
+    "ci_hi": 0.863158240538479,
+    "small_n": true
+   },
+   {
+    "lvl": "5.0",
+    "n": 5,
+    "pos": 1,
+    "rate": 0.2,
+    "ci_lo": 0.03622316096978745,
+    "ci_hi": 0.6244717358814613,
+    "small_n": true
+   },
+   {
+    "lvl": "4.0",
+    "n": 4,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.48990002040399916,
+    "small_n": true
+   },
+   {
+    "lvl": "9.0",
+    "n": 2,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.6576280471103807,
+    "small_n": true
+   }
+  ],
+  "family_size": [
+   {
+    "lvl": "1.0",
+    "n": 643,
+    "pos": 189,
+    "rate": 0.2939346811819596,
+    "ci_lo": 0.2600292731205643,
+    "ci_hi": 0.33028773803023365,
+    "small_n": false
+   },
+   {
+    "lvl": "2.0",
+    "n": 178,
+    "pos": 99,
+    "rate": 0.5561797752808989,
+    "ci_lo": 0.482769299330471,
+    "ci_hi": 0.6272165344941324,
+    "small_n": false
+   },
+   {
+    "lvl": "3.0",
+    "n": 123,
+    "pos": 74,
+    "rate": 0.6016260162601627,
+    "ci_lo": 0.5132936289239914,
+    "ci_hi": 0.6838025918742326,
+    "small_n": false
+   },
+   {
+    "lvl": "4.0",
+    "n": 35,
+    "pos": 26,
+    "rate": 0.7428571428571429,
+    "ci_lo": 0.5793037572935127,
+    "ci_hi": 0.8583713127344985,
+    "small_n": false
+   },
+   {
+    "lvl": "5.0",
+    "n": 20,
+    "pos": 4,
+    "rate": 0.2,
+    "ci_lo": 0.0806563532712,
+    "ci_hi": 0.41602172202575993,
+    "small_n": true
+   },
+   {
+    "lvl": "6.0",
+    "n": 20,
+    "pos": 4,
+    "rate": 0.2,
+    "ci_lo": 0.0806563532712,
+    "ci_hi": 0.41602172202575993,
+    "small_n": true
+   },
+   {
+    "lvl": "7.0",
+    "n": 15,
+    "pos": 4,
+    "rate": 0.26666666666666666,
+    "ci_lo": 0.1089727610318281,
+    "ci_hi": 0.5195088965768675,
+    "small_n": true
+   },
+   {
+    "lvl": "11.0",
+    "n": 7,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.35433884297520657,
+    "small_n": true
+   },
+   {
+    "lvl": "8.0",
+    "n": 6,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.3903430336530645,
+    "small_n": true
+   }
+  ],
+  "ticket_prefix": [
+   {
+    "lvl": "NUM",
+    "n": 770,
+    "pos": 285,
+    "rate": 0.37012987012987014,
+    "ci_lo": 0.3367486121042091,
+    "ci_hi": 0.40480056281737703,
+    "small_n": false
+   },
+   {
+    "lvl": "PC",
+    "n": 69,
+    "pos": 47,
+    "rate": 0.6811594202898551,
+    "ci_lo": 0.5641565251834876,
+    "ci_hi": 0.7790539479527424,
+    "small_n": false
+   },
+   {
+    "lvl": "CA",
+    "n": 49,
+    "pos": 19,
+    "rate": 0.3877551020408163,
+    "ci_lo": 0.26428814373960496,
+    "ci_hi": 0.5275425351194757,
+    "small_n": false
+   },
+   {
+    "lvl": "A",
+    "n": 29,
+    "pos": 4,
+    "rate": 0.13793103448275862,
+    "ci_lo": 0.05497350852047822,
+    "ci_hi": 0.30559357712699325,
+    "small_n": true
+   },
+   {
+    "lvl": "SOTONOQ",
+    "n": 19,
+    "pos": 4,
+    "rate": 0.21052631578947367,
+    "ci_lo": 0.08507538491591576,
+    "ci_hi": 0.43334714240266087,
+    "small_n": true
+   },
+   {
+    "lvl": "STONO",
+    "n": 18,
+    "pos": 8,
+    "rate": 0.4444444444444444,
+    "ci_lo": 0.24559231101389126,
+    "ci_hi": 0.6628393057174837,
+    "small_n": true
+   },
+   {
+    "lvl": "WC",
+    "n": 12,
+    "pos": 2,
+    "rate": 0.16666666666666666,
+    "ci_lo": 0.04696414761482223,
+    "ci_hi": 0.44803635738467273,
+    "small_n": true
+   },
+   {
+    "lvl": "SCPARIS",
+    "n": 12,
+    "pos": 7,
+    "rate": 0.5833333333333334,
+    "ci_lo": 0.3195073356553728,
+    "ci_hi": 0.8067425380947535,
+    "small_n": true
+   },
+   {
+    "lvl": "FCC",
+    "n": 9,
+    "pos": 5,
+    "rate": 0.5555555555555556,
+    "ci_lo": 0.2666473457440297,
+    "ci_hi": 0.811224570528086,
+    "small_n": true
+   },
+   {
+    "lvl": "C",
+    "n": 7,
+    "pos": 2,
+    "rate": 0.2857142857142857,
+    "ci_lo": 0.0822171657090155,
+    "ci_hi": 0.6410709098517873,
+    "small_n": true
+   },
+   {
+    "lvl": "SOC",
+    "n": 6,
+    "pos": 1,
+    "rate": 0.16666666666666666,
+    "ci_lo": 0.03005258587173032,
+    "ci_hi": 0.563509436563646,
+    "small_n": true
+   },
+   {
+    "lvl": "SOPP",
+    "n": 5,
+    "pos": 1,
+    "rate": 0.2,
+    "ci_lo": 0.03622316096978745,
+    "ci_hi": 0.6244717358814613,
+    "small_n": true
+   },
+   {
+    "lvl": "SCParis",
+    "n": 5,
+    "pos": 3,
+    "rate": 0.6,
+    "ci_lo": 0.23071993220883708,
+    "ci_hi": 0.8823817688407467,
+    "small_n": true
+   },
+   {
+    "lvl": "SCAH",
+    "n": 4,
+    "pos": 1,
+    "rate": 0.25,
+    "ci_lo": 0.045586062644636216,
+    "ci_hi": 0.6993639475573634,
+    "small_n": true
+   },
+   {
+    "lvl": "WEP",
+    "n": 4,
+    "pos": 2,
+    "rate": 0.5,
+    "ci_lo": 0.15003570882017148,
+    "ci_hi": 0.8499642911798285,
+    "small_n": true
+   },
+   {
+    "lvl": "SCA",
+    "n": 3,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.5615060804490177,
+    "small_n": true
+   },
+   {
+    "lvl": "FC",
+    "n": 3,
+    "pos": 2,
+    "rate": 0.6666666666666666,
+    "ci_lo": 0.2076549551264879,
+    "ci_hi": 0.9385096847238394,
+    "small_n": true
+   },
+   {
+    "lvl": "PP",
+    "n": 3,
+    "pos": 2,
+    "rate": 0.6666666666666666,
+    "ci_lo": 0.2076549551264879,
+    "ci_hi": 0.9385096847238394,
+    "small_n": true
+   },
+   {
+    "lvl": "AQ",
+    "n": 2,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.6576280471103807,
+    "small_n": true
+   },
+   {
+    "lvl": "SWPP",
+    "n": 2,
+    "pos": 2,
+    "rate": 1.0,
+    "ci_lo": 0.34237195288961925,
+    "ci_hi": 1.0,
+    "small_n": true
+   },
+   {
+    "lvl": "SOTONO",
+    "n": 2,
+    "pos": 1,
+    "rate": 0.5,
+    "ci_lo": 0.09452865480086614,
+    "ci_hi": 0.9054713451991339,
+    "small_n": true
+   },
+   {
+    "lvl": "SC",
+    "n": 2,
+    "pos": 1,
+    "rate": 0.5,
+    "ci_lo": 0.09452865480086614,
+    "ci_hi": 0.9054713451991339,
+    "small_n": true
+   },
+   {
+    "lvl": "LINE",
+    "n": 2,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.6576280471103807,
+    "small_n": true
+   },
+   {
+    "lvl": "PPP",
+    "n": 2,
+    "pos": 1,
+    "rate": 0.5,
+    "ci_lo": 0.09452865480086614,
+    "ci_hi": 0.9054713451991339,
+    "small_n": true
+   },
+   {
+    "lvl": "SOP",
+    "n": 1,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.7934567085261071,
+    "small_n": true
+   },
+   {
+    "lvl": "LP",
+    "n": 1,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.7934567085261071,
+    "small_n": true
+   },
+   {
+    "lvl": "SCOW",
+    "n": 1,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.7934567085261071,
+    "small_n": true
+   },
+   {
+    "lvl": "SP",
+    "n": 1,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.7934567085261071,
+    "small_n": true
+   },
+   {
+    "lvl": "CASOTON",
+    "n": 1,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.7934567085261071,
+    "small_n": true
+   },
+   {
+    "lvl": "STONOQ",
+    "n": 1,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.7934567085261071,
+    "small_n": true
+   },
+   {
+    "lvl": "AS",
+    "n": 1,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.7934567085261071,
+    "small_n": true
+   },
+   {
+    "lvl": "Fa",
+    "n": 1,
+    "pos": 0,
+    "rate": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.7934567085261071,
+    "small_n": true
+   }
+  ]
+ },
+ "numeric_by_class": {
+  "age": {
+   "median_died": 28.0,
+   "median_survived": 27.0,
+   "mean_died": 30.47350764587525,
+   "mean_survived": 28.337487976539588,
+   "cohens_d": -0.1490294316315887
+  },
+  "fare": {
+   "median_died": 10.5,
+   "median_survived": 26.0,
+   "mean_died": 22.65419829721362,
+   "mean_survived": 47.52975025,
+   "cohens_d": 0.5245827024463183
+  },
+  "log_fare": {
+   "median_died": 2.4423470353692043,
+   "median_survived": 3.295836866004329,
+   "mean_died": 2.728254209194626,
+   "mean_survived": 3.329264657031083,
+   "cohens_d": 0.661285926779113
+  },
+  "fare_per_person": {
+   "median_died": 8.05,
+   "median_survived": 13.0,
+   "mean_died": 12.732559243697477,
+   "mean_survived": 22.207270071428574,
+   "cohens_d": 0.5038276439419321
+  },
+  "family_size": {
+   "median_died": 1.0,
+   "median_survived": 2.0,
+   "mean_died": 1.812982998454405,
+   "mean_survived": 1.9625,
+   "cohens_d": 0.09588766924354652
+  },
+  "sibsp": {
+   "median_died": 0.0,
+   "median_survived": 0.0,
+   "mean_died": 0.49768160741885625,
+   "mean_survived": 0.4625,
+   "cohens_d": -0.034814019329823157
+  },
+  "parch": {
+   "median_died": 0.0,
+   "median_survived": 0.0,
+   "mean_died": 0.31530139103554866,
+   "mean_survived": 0.5,
+   "cohens_d": 0.21521229938168998
+  }
+ },
+ "sex_x_pclass": [
+  {
+   "pclass": 1.0,
+   "sex": "female",
+   "n": 110,
+   "rate": 0.9727272727272728
+  },
+  {
+   "pclass": 1.0,
+   "sex": "male",
+   "n": 139,
+   "rate": 0.3381294964028777
+  },
+  {
+   "pclass": 2.0,
+   "sex": "female",
+   "n": 84,
+   "rate": 0.8571428571428571
+  },
+  {
+   "pclass": 2.0,
+   "sex": "male",
+   "n": 136,
+   "rate": 0.15441176470588236
+  },
+  {
+   "pclass": 3.0,
+   "sex": "female",
+   "n": 178,
+   "rate": 0.5
+  },
+  {
+   "pclass": 3.0,
+   "sex": "male",
+   "n": 400,
+   "rate": 0.16
+  }
+ ],
+ "ageband_x_sex": [
+  {
+   "age_band": "0-12",
+   "sex": "female",
+   "n": 34,
+   "rate": 0.6470588235294118
+  },
+  {
+   "age_band": "0-12",
+   "sex": "male",
+   "n": 42,
+   "rate": 0.5476190476190477
+  },
+  {
+   "age_band": "13-18",
+   "sex": "female",
+   "n": 42,
+   "rate": 0.7380952380952381
+  },
+  {
+   "age_band": "13-18",
+   "sex": "male",
+   "n": 44,
+   "rate": 0.09090909090909091
+  },
+  {
+   "age_band": "19-30",
+   "sex": "female",
+   "n": 112,
+   "rate": 0.6964285714285714
+  },
+  {
+   "age_band": "19-30",
+   "sex": "male",
+   "n": 217,
+   "rate": 0.1889400921658986
+  },
+  {
+   "age_band": "31-45",
+   "sex": "female",
+   "n": 86,
+   "rate": 0.7906976744186046
+  },
+  {
+   "age_band": "31-45",
+   "sex": "male",
+   "n": 142,
+   "rate": 0.21830985915492956
+  },
+  {
+   "age_band": "46-60",
+   "sex": "female",
+   "n": 32,
+   "rate": 0.875
+  },
+  {
+   "age_band": "46-60",
+   "sex": "male",
+   "n": 60,
+   "rate": 0.15
+  },
+  {
+   "age_band": "61+",
+   "sex": "female",
+   "n": 4,
+   "rate": 1.0
+  },
+  {
+   "age_band": "61+",
+   "sex": "male",
+   "n": 23,
+   "rate": 0.08695652173913043
+  }
+ ],
+ "title_x_pclass": [
+  {
+   "title": "Master",
+   "pclass": 1.0,
+   "n": 4,
+   "rate": 1.0
+  },
+  {
+   "title": "Master",
+   "pclass": 2.0,
+   "n": 8,
+   "rate": 1.0
+  },
+  {
+   "title": "Master",
+   "pclass": 3.0,
+   "n": 39,
+   "rate": 0.3333333333333333
+  },
+  {
+   "title": "Miss",
+   "pclass": 1.0,
+   "n": 50,
+   "rate": 0.96
+  },
+  {
+   "title": "Miss",
+   "pclass": 2.0,
+   "n": 39,
+   "rate": 0.9230769230769231
+  },
+  {
+   "title": "Miss",
+   "pclass": 3.0,
+   "n": 125,
+   "rate": 0.472
+  },
+  {
+   "title": "Mr",
+   "pclass": 1.0,
+   "n": 125,
+   "rate": 0.312
+  },
+  {
+   "title": "Mr",
+   "pclass": 2.0,
+   "n": 120,
+   "rate": 0.10833333333333334
+  },
+  {
+   "title": "Mr",
+   "pclass": 3.0,
+   "n": 361,
+   "rate": 0.14127423822714683
+  },
+  {
+   "title": "Mrs",
+   "pclass": 1.0,
+   "n": 58,
+   "rate": 0.9827586206896551
+  },
+  {
+   "title": "Mrs",
+   "pclass": 2.0,
+   "n": 45,
+   "rate": 0.8
+  },
+  {
+   "title": "Mrs",
+   "pclass": 3.0,
+   "n": 53,
+   "rate": 0.5660377358490566
+  },
+  {
+   "title": "Rare",
+   "pclass": 1.0,
+   "n": 12,
+   "rate": 0.5
+  },
+  {
+   "title": "Rare",
+   "pclass": 2.0,
+   "n": 8,
+   "rate": 0.0
+  }
+ ],
+ "embarked_x_pclass": [
+  {
+   "embarked": "C",
+   "pclass": 1.0,
+   "n": 110,
+   "rate": 0.7
+  },
+  {
+   "embarked": "C",
+   "pclass": 2.0,
+   "n": 23,
+   "rate": 0.5652173913043478
+  },
+  {
+   "embarked": "C",
+   "pclass": 3.0,
+   "n": 81,
+   "rate": 0.41975308641975306
+  },
+  {
+   "embarked": "Q",
+   "pclass": 1.0,
+   "n": 3,
+   "rate": 0.6666666666666666
+  },
+  {
+   "embarked": "Q",
+   "pclass": 2.0,
+   "n": 5,
+   "rate": 0.2
+  },
+  {
+   "embarked": "Q",
+   "pclass": 3.0,
+   "n": 95,
+   "rate": 0.3263157894736842
+  },
+  {
+   "embarked": "S",
+   "pclass": 1.0,
+   "n": 136,
+   "rate": 0.5514705882352942
+  },
+  {
+   "embarked": "S",
+   "pclass": 2.0,
+   "n": 192,
+   "rate": 0.4114583333333333
+  },
+  {
+   "embarked": "S",
+   "pclass": 3.0,
+   "n": 402,
+   "rate": 0.21890547263681592
+  }
+ ],
+ "embarked_pclass_mix": {
+  "C": {
+   "1.0": 0.514,
+   "2.0": 0.107,
+   "3.0": 0.379
+  },
+  "Q": {
+   "1.0": 0.029,
+   "2.0": 0.049,
+   "3.0": 0.922
+  },
+  "S": {
+   "1.0": 0.186,
+   "2.0": 0.263,
+   "3.0": 0.551
+  }
+ },
+ "child_x_sex": [
+  {
+   "child": 0,
+   "sex": "female",
+   "n": 276,
+   "rate": 0.7572463768115942
+  },
+  {
+   "child": 0,
+   "sex": "male",
+   "n": 486,
+   "rate": 0.17901234567901234
+  },
+  {
+   "child": 1,
+   "sex": "female",
+   "n": 34,
+   "rate": 0.6470588235294118
+  },
+  {
+   "child": 1,
+   "sex": "male",
+   "n": 42,
+   "rate": 0.5476190476190477
+  }
+ ],
+ "mutual_info": {
+  "title": {
+   "mi": 0.14903940188817189,
+   "sd_over_5_seeds": 0.0
+  },
+  "sex": {
+   "mi": 0.13592673931303637,
+   "sd_over_5_seeds": 0.0
+  },
+  "fare": {
+   "mi": 0.12704706210607325,
+   "sd_over_5_seeds": 0.007465735703014804
+  },
+  "fare_per_person": {
+   "mi": 0.12301467959987175,
+   "sd_over_5_seeds": 0.007937011160977201
+  },
+  "family_size": {
+   "mi": 0.05087811589115408,
+   "sd_over_5_seeds": 0.0
+  },
+  "ticket_count": {
+   "mi": 0.04984149042116278,
+   "sd_over_5_seeds": 0.0
+  },
+  "pclass": {
+   "mi": 0.04477878411602179,
+   "sd_over_5_seeds": 0.0
+  },
+  "deck": {
+   "mi": 0.04442606992592651,
+   "sd_over_5_seeds": 0.0
+  },
+  "has_cabin": {
+   "mi": 0.04171221448730639,
+   "sd_over_5_seeds": 0.0
+  },
+  "ticket_prefix": {
+   "mi": 0.03216414966136646,
+   "sd_over_5_seeds": 0.0
+  },
+  "sibsp": {
+   "mi": 0.023371738607418934,
+   "sd_over_5_seeds": 0.0
+  },
+  "parch": {
+   "mi": 0.023333321569590584,
+   "sd_over_5_seeds": 0.0
+  },
+  "embarked": {
+   "mi": 0.020667882879686905,
+   "sd_over_5_seeds": 0.0
+  },
+  "age": {
+   "mi": 0.018909239826470258,
+   "sd_over_5_seeds": 0.005181903890767536
+  },
+  "home_dest_missing": {
+   "mi": 0.01841859444132604,
+   "sd_over_5_seeds": 0.0
+  },
+  "age_missing": {
+   "mi": 0.005428501967646132,
+   "sd_over_5_seeds": 0.0
+  }
+ },
+ "spearman_corr": {
+  "pclass": {
+   "pclass": 1.0,
+   "age": -0.384,
+   "sibsp": -0.093,
+   "parch": -0.054,
+   "fare": -0.709,
+   "log_fare": -0.709,
+   "fare_per_person": -0.813,
+   "family_size": -0.122,
+   "ticket_count": -0.239,
+   "has_cabin": -0.687,
+   "age_missing": 0.242,
+   "home_dest_missing": 0.613,
+   "sex_male": 0.117,
+   "survived": -0.295
+  },
+  "age": {
+   "pclass": -0.384,
+   "age": 1.0,
+   "sibsp": -0.152,
+   "parch": -0.231,
+   "fare": 0.169,
+   "log_fare": 0.169,
+   "fare_per_person": 0.38,
+   "family_size": -0.196,
+   "ticket_count": -0.12,
+   "has_cabin": 0.294,
+   "age_missing": NaN,
+   "home_dest_missing": -0.164,
+   "sex_male": 0.071,
+   "survived": -0.057
+  },
+  "sibsp": {
+   "pclass": -0.093,
+   "age": -0.152,
+   "sibsp": 1.0,
+   "parch": 0.45,
+   "fare": 0.465,
+   "log_fare": 0.465,
+   "fare_per_person": 0.04,
+   "family_size": 0.845,
+   "ticket_count": 0.605,
+   "has_cabin": 0.12,
+   "age_missing": -0.104,
+   "home_dest_missing": -0.171,
+   "sex_male": -0.191,
+   "survived": 0.103
+  },
+  "parch": {
+   "pclass": -0.054,
+   "age": -0.231,
+   "sibsp": 0.45,
+   "parch": 1.0,
+   "fare": 0.415,
+   "log_fare": 0.415,
+   "fare_per_person": -0.049,
+   "family_size": 0.806,
+   "ticket_count": 0.617,
+   "has_cabin": 0.084,
+   "age_missing": -0.15,
+   "home_dest_missing": -0.163,
+   "sex_male": -0.246,
+   "survived": 0.179
+  },
+  "fare": {
+   "pclass": -0.709,
+   "age": 0.169,
+   "sibsp": 0.465,
+   "parch": 0.415,
+   "fare": 1.0,
+   "log_fare": 1.0,
+   "fare_per_person": 0.708,
+   "family_size": 0.543,
+   "ticket_count": 0.7,
+   "has_cabin": 0.55,
+   "age_missing": -0.247,
+   "home_dest_missing": -0.457,
+   "sex_male": -0.223,
+   "survived": 0.289
+  },
+  "log_fare": {
+   "pclass": -0.709,
+   "age": 0.169,
+   "sibsp": 0.465,
+   "parch": 0.415,
+   "fare": 1.0,
+   "log_fare": 1.0,
+   "fare_per_person": 0.708,
+   "family_size": 0.543,
+   "ticket_count": 0.7,
+   "has_cabin": 0.55,
+   "age_missing": -0.247,
+   "home_dest_missing": -0.457,
+   "sex_male": -0.223,
+   "survived": 0.289
+  },
+  "fare_per_person": {
+   "pclass": -0.813,
+   "age": 0.38,
+   "sibsp": 0.04,
+   "parch": -0.049,
+   "fare": 0.708,
+   "log_fare": 0.708,
+   "fare_per_person": 1.0,
+   "family_size": 0.044,
+   "ticket_count": 0.085,
+   "has_cabin": 0.596,
+   "age_missing": -0.214,
+   "home_dest_missing": -0.457,
+   "sex_male": -0.094,
+   "survived": 0.241
+  },
+  "family_size": {
+   "pclass": -0.122,
+   "age": -0.196,
+   "sibsp": 0.845,
+   "parch": 0.806,
+   "fare": 0.543,
+   "log_fare": 0.543,
+   "fare_per_person": 0.044,
+   "family_size": 1.0,
+   "ticket_count": 0.716,
+   "has_cabin": 0.15,
+   "age_missing": -0.156,
+   "home_dest_missing": -0.213,
+   "sex_male": -0.283,
+   "survived": 0.195
+  },
+  "ticket_count": {
+   "pclass": -0.239,
+   "age": -0.12,
+   "sibsp": 0.605,
+   "parch": 0.617,
+   "fare": 0.7,
+   "log_fare": 0.7,
+   "fare_per_person": 0.085,
+   "family_size": 0.716,
+   "ticket_count": 1.0,
+   "has_cabin": 0.21,
+   "age_missing": -0.138,
+   "home_dest_missing": -0.194,
+   "sex_male": -0.255,
+   "survived": 0.218
+  },
+  "has_cabin": {
+   "pclass": -0.687,
+   "age": 0.294,
+   "sibsp": 0.12,
+   "parch": 0.084,
+   "fare": 0.55,
+   "log_fare": 0.55,
+   "fare_per_person": 0.596,
+   "family_size": 0.15,
+   "ticket_count": 0.21,
+   "has_cabin": 1.0,
+   "age_missing": -0.18,
+   "home_dest_missing": -0.341,
+   "sex_male": -0.127,
+   "survived": 0.292
+  },
+  "age_missing": {
+   "pclass": 0.242,
+   "age": NaN,
+   "sibsp": -0.104,
+   "parch": -0.15,
+   "fare": -0.247,
+   "log_fare": -0.247,
+   "fare_per_person": -0.214,
+   "family_size": -0.156,
+   "ticket_count": -0.138,
+   "has_cabin": -0.18,
+   "age_missing": 1.0,
+   "home_dest_missing": 0.348,
+   "sex_male": 0.061,
+   "survived": -0.103
+  },
+  "home_dest_missing": {
+   "pclass": 0.613,
+   "age": -0.164,
+   "sibsp": -0.171,
+   "parch": -0.163,
+   "fare": -0.457,
+   "log_fare": -0.457,
+   "fare_per_person": -0.457,
+   "family_size": -0.213,
+   "ticket_count": -0.194,
+   "has_cabin": -0.341,
+   "age_missing": 0.348,
+   "home_dest_missing": 1.0,
+   "sex_male": 0.072,
+   "survived": -0.19
+  },
+  "sex_male": {
+   "pclass": 0.117,
+   "age": 0.071,
+   "sibsp": -0.191,
+   "parch": -0.246,
+   "fare": -0.223,
+   "log_fare": -0.223,
+   "fare_per_person": -0.094,
+   "family_size": -0.283,
+   "ticket_count": -0.255,
+   "has_cabin": -0.127,
+   "age_missing": 0.061,
+   "home_dest_missing": 0.072,
+   "sex_male": 1.0,
+   "survived": -0.517
+  },
+  "survived": {
+   "pclass": -0.295,
+   "age": -0.057,
+   "sibsp": 0.103,
+   "parch": 0.179,
+   "fare": 0.289,
+   "log_fare": 0.289,
+   "fare_per_person": 0.241,
+   "family_size": 0.195,
+   "ticket_count": 0.218,
+   "has_cabin": 0.292,
+   "age_missing": -0.103,
+   "home_dest_missing": -0.19,
+   "sex_male": -0.517,
+   "survived": 1.0
+  }
+ },
+ "top_corr_pairs": [
+  [
+   "sibsp",
+   "family_size",
+   0.844783026886988
+  ],
+  [
+   "pclass",
+   "fare_per_person",
+   -0.8130984651024089
+  ],
+  [
+   "parch",
+   "family_size",
+   0.8059337299705479
+  ],
+  [
+   "pclass",
+   "fare",
+   -0.7091001274236333
+  ],
+  [
+   "pclass",
+   "log_fare",
+   -0.7091001274236333
+  ],
+  [
+   "pclass",
+   "has_cabin",
+   -0.6870167999074709
+  ],
+  [
+   "parch",
+   "ticket_count",
+   0.6167521725327783
+  ],
+  [
+   "pclass",
+   "home_dest_missing",
+   0.6126833294738684
+  ],
+  [
+   "sibsp",
+   "ticket_count",
+   0.6047132355899371
+  ],
+  [
+   "sibsp",
+   "fare",
+   0.4649191608761377
+  ],
+  [
+   "sibsp",
+   "log_fare",
+   0.4649191608761377
+  ],
+  [
+   "sibsp",
+   "parch",
+   0.4498469215013762
+  ]
+ ],
+ "outliers": {
+  "age": {
+   "q1": 21.0,
+   "q3": 38.375,
+   "iqr_lo": -5.0625,
+   "iqr_hi": 64.4375,
+   "n_iqr": 11,
+   "n_z_gt3": 3,
+   "rate_iqr_outliers": 0.18181818181818182
+  },
+  "fare": {
+   "q1": 7.8958,
+   "q3": 30.923949999999998,
+   "iqr_lo": -26.646424999999994,
+   "iqr_hi": 65.46617499999999,
+   "n_iqr": 133,
+   "n_z_gt3": 28,
+   "rate_iqr_outliers": 0.6616541353383458
+  },
+  "sibsp": {
+   "q1": 0.0,
+   "q3": 1.0,
+   "iqr_lo": -1.5,
+   "iqr_hi": 2.5,
+   "n_iqr": 48,
+   "n_z_gt3": 31,
+   "rate_iqr_outliers": 0.14583333333333334
+  },
+  "parch": {
+   "q1": 0.0,
+   "q3": 0.0,
+   "iqr_lo": 0.0,
+   "iqr_hi": 0.0,
+   "n_iqr": 245,
+   "n_z_gt3": 19,
+   "rate_iqr_outliers": 0.5469387755102041
+  },
+  "log_fare": {
+   "n_iqr": 33,
+   "n_z_gt3": 14
+  }
+ },
+ "fare_top": [
+  {
+   "pclass": 1.0,
+   "fare": 512.3292,
+   "ticket": "PC 17755",
+   "ticket_count": 2,
+   "fare_per_person": 256.1646
+  },
+  {
+   "pclass": 1.0,
+   "fare": 512.3292,
+   "ticket": "PC 17755",
+   "ticket_count": 2,
+   "fare_per_person": 256.1646
+  },
+  {
+   "pclass": 1.0,
+   "fare": 263.0,
+   "ticket": "19950",
+   "ticket_count": 5,
+   "fare_per_person": 52.6
+  },
+  {
+   "pclass": 1.0,
+   "fare": 263.0,
+   "ticket": "19950",
+   "ticket_count": 5,
+   "fare_per_person": 52.6
+  },
+  {
+   "pclass": 1.0,
+   "fare": 263.0,
+   "ticket": "19950",
+   "ticket_count": 5,
+   "fare_per_person": 52.6
+  },
+  {
+   "pclass": 1.0,
+   "fare": 263.0,
+   "ticket": "19950",
+   "ticket_count": 5,
+   "fare_per_person": 52.6
+  }
+ ],
+ "fare_zero_rows": [
+  {
+   "pclass": 1.0,
+   "ticket": "112050",
+   "age": 39.0,
+   "y": 0
+  },
+  {
+   "pclass": 1.0,
+   "ticket": "112051",
+   "age": NaN,
+   "y": 0
+  },
+  {
+   "pclass": 1.0,
+   "ticket": "112059",
+   "age": 40.0,
+   "y": 0
+  },
+  {
+   "pclass": 1.0,
+   "ticket": "112058",
+   "age": 49.0,
+   "y": 1
+  },
+  {
+   "pclass": 1.0,
+   "ticket": "112052",
+   "age": NaN,
+   "y": 0
+  },
+  {
+   "pclass": 2.0,
+   "ticket": "239853",
+   "age": NaN,
+   "y": 0
+  },
+  {
+   "pclass": 2.0,
+   "ticket": "239854",
+   "age": NaN,
+   "y": 0
+  },
+  {
+   "pclass": 2.0,
+   "ticket": "239855",
+   "age": NaN,
+   "y": 0
+  },
+  {
+   "pclass": 2.0,
+   "ticket": "239853",
+   "age": NaN,
+   "y": 0
+  },
+  {
+   "pclass": 2.0,
+   "ticket": "239856",
+   "age": NaN,
+   "y": 0
+  },
+  {
+   "pclass": 3.0,
+   "ticket": "LINE",
+   "age": 49.0,
+   "y": 0
+  },
+  {
+   "pclass": 3.0,
+   "ticket": "LINE",
+   "age": 36.0,
+   "y": 0
+  }
+ ],
+ "large_families": [
+  {
+   "lvl": "5.0",
+   "n": 20,
+   "pos": 4,
+   "rate": 0.2,
+   "ci_lo": 0.0806563532712,
+   "ci_hi": 0.41602172202575993,
+   "small_n": true
+  },
+  {
+   "lvl": "6.0",
+   "n": 20,
+   "pos": 4,
+   "rate": 0.2,
+   "ci_lo": 0.0806563532712,
+   "ci_hi": 0.41602172202575993,
+   "small_n": true
+  },
+  {
+   "lvl": "7.0",
+   "n": 15,
+   "pos": 4,
+   "rate": 0.26666666666666666,
+   "ci_lo": 0.1089727610318281,
+   "ci_hi": 0.5195088965768675,
+   "small_n": true
+  },
+  {
+   "lvl": "11.0",
+   "n": 7,
+   "pos": 0,
+   "rate": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.35433884297520657,
+   "small_n": true
+  },
+  {
+   "lvl": "8.0",
+   "n": 6,
+   "pos": 0,
+   "rate": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.3903430336530645,
+   "small_n": true
+  }
+ ],
+ "single_feature_probe": {
+  "title": {
+   "best_cv_auc": 0.7827232409063806,
+   "onehot_logreg": 0.7827232409063806,
+   "target_enc": 0.7827232409063806,
+   "n_unique": 5
+  },
+  "sex": {
+   "best_cv_auc": 0.7546601073345259,
+   "onehot_logreg": 0.7546601073345259,
+   "target_enc": 0.7546601073345259,
+   "n_unique": 2
+  },
+  "fare": {
+   "best_cv_auc": 0.671957960644007,
+   "logreg": 0.671957960644007,
+   "tree_d4": 0.6623281156827668,
+   "n_unique": 263
+  },
+  "ticket": {
+   "best_cv_auc": 0.667847495527728,
+   "onehot_logreg": 0.5303540548598689,
+   "target_enc": 0.667847495527728,
+   "n_unique": 789
+  },
+  "pclass": {
+   "best_cv_auc": 0.6587596899224806,
+   "logreg": 0.6587596899224806,
+   "tree_d4": 0.6587596899224806,
+   "n_unique": 3
+  },
+  "family_size": {
+   "best_cv_auc": 0.6555154293381038,
+   "logreg": 0.6019309033989267,
+   "tree_d4": 0.6555154293381038,
+   "n_unique": 9
+  },
+  "home.dest": {
+   "best_cv_auc": 0.6508866279069767,
+   "onehot_logreg": 0.6214171884317233,
+   "target_enc": 0.6508866279069767,
+   "n_unique": 329
+  },
+  "fare_per_person": {
+   "best_cv_auc": 0.6483190220632081,
+   "logreg": 0.6441174716756113,
+   "tree_d4": 0.6483190220632081,
+   "n_unique": 257
+  },
+  "ticket_count": {
+   "best_cv_auc": 0.6425047704233751,
+   "logreg": 0.6136186642814548,
+   "tree_d4": 0.6425047704233751,
+   "n_unique": 7
+  },
+  "deck": {
+   "best_cv_auc": 0.6236432617769826,
+   "onehot_logreg": 0.6227121347644603,
+   "target_enc": 0.6236432617769826,
+   "n_unique": 8
+  },
+  "has_cabin": {
+   "best_cv_auc": 0.623481663685152,
+   "logreg": 0.623481663685152,
+   "tree_d4": 0.623481663685152,
+   "n_unique": 2
+  },
+  "cabin": {
+   "best_cv_auc": 0.6234211389385808,
+   "onehot_logreg": 0.6234211389385808,
+   "target_enc": 0.591210793082886,
+   "n_unique": 155
+  },
+  "sibsp": {
+   "best_cv_auc": 0.598062984496124,
+   "logreg": 0.459931648777579,
+   "tree_d4": 0.598062984496124,
+   "n_unique": 7
+  },
+  "parch": {
+   "best_cv_auc": 0.5899127906976744,
+   "logreg": 0.5784339594514014,
+   "tree_d4": 0.5899127906976744,
+   "n_unique": 7
+  },
+  "embarked": {
+   "best_cv_auc": 0.5654780113297555,
+   "onehot_logreg": 0.5654780113297555,
+   "target_enc": 0.5654780113297555,
+   "n_unique": 3
+  },
+  "age": {
+   "best_cv_auc": 0.5642570810971974,
+   "logreg": 0.5642570810971974,
+   "tree_d4": 0.5519294126416219,
+   "n_unique": 92
+  },
+  "ticket_prefix": {
+   "best_cv_auc": 0.5630638044126417,
+   "onehot_logreg": 0.5630638044126417,
+   "target_enc": 0.5542794424567681,
+   "n_unique": 32
+  },
+  "name": {
+   "best_cv_auc": 0.5,
+   "onehot_logreg": 0.5,
+   "target_enc": 0.5,
+   "n_unique": 1047
+  }
+ },
+ "leak_suspects_auc_ge_0.90": [],
+ "home_dest_groups": {
+  "n_levels": 329,
+  "n_levels_size1": 210,
+  "n_levels_size_ge2": 119,
+  "share_pure_groups_size_ge2": 0.5462184873949579
+ },
+ "ticket_groups": {
+  "n_levels": 789,
+  "n_size_ge2": 157,
+  "rows_in_shared_tickets": 415,
+  "share_pure_groups_size_ge2": 0.643312101910828
+ }
+}

@@ -1,0 +1,12 @@
+column,dtype,pct_missing,n_unique,unique_ratio,top_value,top_share,min,max,mean
+pclass,float64,0.0,3,0.0023,3.0,0.5416,1.0,3.0,2.2949
+name,str,0.0,1307,0.9985,"Connolly, Miss. Kate",0.0015,,,
+sex,str,0.0,2,0.0015,male,0.644,,,
+age,float64,20.09,98,0.0749,24.0,0.0449,0.1667,80.0,29.8811
+sibsp,float64,0.0,7,0.0053,0.0,0.6807,0.0,8.0,0.4989
+parch,float64,0.0,8,0.0061,0.0,0.7655,0.0,9.0,0.385
+ticket,str,0.0,929,0.7097,CA. 2343,0.0084,,,
+fare,float64,0.08,281,0.2147,8.05,0.0459,0.0,512.3292,33.2955
+cabin,str,77.46,186,0.1421,C23 C25 C27,0.0203,,,
+embarked,str,0.15,3,0.0023,S,0.6993,,,
+home.dest,str,43.09,369,0.2819,"New York, NY",0.0859,,,

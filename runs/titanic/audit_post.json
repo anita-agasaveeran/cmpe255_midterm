@@ -1,0 +1,83 @@
+{
+ "stage": "post",
+ "dataset": "titanic",
+ "verdict": "go",
+ "findings": [
+  {
+   "check": "split_integrity",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "frozen split verified; train/test positive-rate gap = 0.0004",
+   "test_hash": "4094a03d6ecd970877fbb1942e7d6a411fd751d9b2abe7bdb988ee4acd974b70"
+  },
+  {
+   "check": "known_leaky_columns",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "no known post-outcome columns"
+  },
+  {
+   "check": "pipeline_encapsulation",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "preprocessing is inside a sklearn Pipeline"
+  },
+  {
+   "check": "cross_split_duplicates",
+   "status": "pass",
+   "severity": "major",
+   "detail": "0 test rows (0.00%) have identical features to a train row"
+  },
+  {
+   "check": "single_feature_probe",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "strongest single column: 'sex' AUC=0.755",
+   "per_column_auc": {
+    "sex": 0.7545995377357996,
+    "fare": 0.667775937394491,
+    "pclass": 0.6579905760422241,
+    "cabin": 0.62016062604027,
+    "home.dest": 0.5993867720936935,
+    "sibsp": 0.5979203910505176,
+    "parch": 0.5912976290598583,
+    "embarked": 0.580556642564154,
+    "age": 0.537043444709064,
+    "ticket": 0.5037277544234041,
+    "name": 0.5
+   }
+  },
+  {
+   "check": "shuffled_label_probe",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "CV ROC-AUC on shuffled labels = 0.518 (must be <= 0.6)",
+   "value": 0.5180335946793592
+  },
+  {
+   "check": "adversarial_validation",
+   "status": "pass",
+   "severity": "major",
+   "detail": "train-vs-test discriminator AUC = 0.542",
+   "value": 0.5422787054419305
+  },
+  {
+   "check": "baseline_beaten",
+   "status": "pass",
+   "severity": "major",
+   "detail": "logreg_default__full roc_auc=0.852 vs dummy 0.500"
+  },
+  {
+   "check": "holdout_used_once",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "hold-out used exactly once, for the model chosen by CV"
+  },
+  {
+   "check": "guardrail_code_untouched",
+   "status": "pass",
+   "severity": "critical",
+   "detail": "guardrail code matches last commit"
+  }
+ ]
+}

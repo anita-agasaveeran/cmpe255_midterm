@@ -1,0 +1,35 @@
+{
+ "n_rows": 1309,
+ "n_cols": 11,
+ "positive_rate": 0.3819709702062643,
+ "imbalanced": false,
+ "target_ok": true,
+ "high_missing": [
+  [
+   "cabin",
+   77.46
+  ]
+ ],
+ "near_constant": [],
+ "id_like": [
+  "name"
+ ],
+ "high_cardinality": [
+  "ticket"
+ ],
+ "leak_name_hits": [],
+ "known_leaky_still_present": [],
+ "columns": [
+  "pclass",
+  "name",
+  "sex",
+  "age",
+  "sibsp",
+  "parch",
+  "ticket",
+  "fare",
+  "cabin",
+  "embarked",
+  "home.dest"
+ ]
+}
