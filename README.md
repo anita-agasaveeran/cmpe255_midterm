@@ -73,6 +73,19 @@ uv pip install --python .venv -r requirements.txt -e .
 .venv/bin/python -m pytest -q
 ```
 
+**On macOS with an iCloud-synced Desktop or Documents folder**, use the commands below instead. iCloud marks the files
+inside `.venv` as hidden, and Python 3.12+ skips hidden `.pth` files, so `import dsagents` fails. Folders ending
+in `.nosync` are not synced, so build the venv there and point `.venv` at it:
+
+```bash
+uv venv --python 3.12 .venv.nosync && ln -s .venv.nosync .venv
+```
+```bash
+uv pip install --python .venv -r requirements.txt -e .
+```
+
+The tests import from `src/` directly (`pythonpath` in `pyproject.toml`), so they pass either way.
+
 ## Running the multi-agent pipeline
 
 Open the repo in Claude Code and ask:
@@ -82,9 +95,61 @@ Open the repo in Claude Code and ask:
 The main session loads `ds-orchestrate` and delegates each stage to the subagents. Artifacts appear in
 `runs/titanic/`. Repeat with `adult`.
 
+To re-run a single stage script by hand, put the run folder on the path so `features` and `selected_model` import:
+
+```bash
+PYTHONPATH=runs/titanic .venv/bin/python runs/titanic/04_model.py
+```
+
+Re-running `01_split.py` or `06_holdout.py` in an existing run folder is refused by design: the split is frozen
+and the hold-out is locked.
+
 ## Results
 
-_TODO after the runs: final model vs baselines on the hold-out set, for both datasets, linking `runs/*/report.md`._
+Both runs completed all 8 stages with a **go** verdict, and both leakage audits passed every critical check before
+and after the hold-out. Every number below comes from the run's own files.
+
+| | Titanic | Adult Income |
+|---|---|---|
+| Rows (train / test) | 1,047 / 262 | 39,032 / 9,758 |
+| Selected model | logistic regression, "full" features, threshold 0.38 | logistic regression, "full" features, threshold 0.39 |
+| CV ROC-AUC (5-fold, train) | 0.852 ± 0.029 | 0.928 ± 0.003 |
+| **Hold-out ROC-AUC** | **0.898** | **0.924** |
+| Hold-out PR-AUC | 0.868 | 0.814 |
+| Hold-out F1 | 0.796 | 0.715 |
+| `baseline_logreg` hold-out ROC-AUC | 0.898 (ties the selected model) | the selected model *is* `baseline_logreg` |
+| Dummy baseline hold-out ROC-AUC | 0.500 | 0.500 |
+| Configurations scored in CV | 130 | 69 |
+| Expected score on new data | about 0.85 (the hold-out sample was easy) | about 0.92–0.93 |
+
+Full write-ups: [Titanic report](runs/titanic/report.md) · [Titanic model card](runs/titanic/model_card.md) ·
+[Adult report](runs/adult/report.md) · [Adult model card](runs/adult/model_card.md).
+Stage-by-stage traces: [Titanic agent log](runs/titanic/agent_log.md) · [Adult agent log](runs/adult/agent_log.md).
+
+**What the runs show**
+- **Simple models held up.** On both datasets a logistic regression was within one CV standard deviation of the best
+  model, and a pre-stated simplicity rule picked it.
+  - On Adult that rule had a measurable cost: gradient boosting is better by +0.0026 hold-out ROC-AUC (95% CI
+    +0.0010 to +0.0042). The report states this instead of switching models after seeing the test set.
+  - On Titanic the engineered features gave no hold-out gain over the plain logistic regression baseline.
+- **Hold-out vs CV.**
+  - Titanic's hold-out came in 1.6 CV SDs *above* CV. The auditor ruled out every leak route and traced it to an
+    easier-than-average test sample: the baseline rose by the same amount.
+  - Adult's hold-out came in 1.3 SDs *below* CV, which is normal sampling variation.
+- **Conservative figures are reported next to the headline numbers.** Adult's capital-gain/loss columns are part of the income
+  being predicted. Without them the hold-out ROC-AUC is **0.890**.
+- **Fairness is reported, not tuned.** Adult's hold-out report gives recall, precision and positive-prediction rate
+  for each sex and race group. Sex is recoverable from the other features (AUC 0.936), so dropping the `sex` column
+  would not remove that information.
+
+**Process issues the audits caught and the reports disclose**
+- **Titanic tie-break:** the modeler changed a tie-break rule after seeing the first CV results. It changed only
+  which of two equivalent models was named.
+  - For Adult the rule was written into the code before scoring, and re-applying it reproduces the pick.
+  - The Adult files still cannot *prove* the rule's timing, because `04_model.py` was saved after the CV run for a
+    wording fix.
+- **Titanic test labels on disk:** the Titanic evaluator saved test labels to `holdout_predictions.csv`. No later
+  stage read it, and the Adult evaluator was told to keep labels in memory only.
 
 ## Course connections
 
