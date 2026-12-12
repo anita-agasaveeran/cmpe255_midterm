@@ -151,14 +151,6 @@ Stage-by-stage traces: [Titanic agent log](runs/titanic/agent_log.md) · [Adult 
 - **Titanic test labels on disk:** the Titanic evaluator saved test labels to `holdout_predictions.csv`. No later
   stage read it, and the Adult evaluator was told to keep labels in memory only.
 
-## Course connections
-
-- **CRISP-DM process** (data mining process assignment): the stage order and the gates.
-- **Data preparation lecture**: imputation, discretization and binning, one-hot encoding, feature selection.
-- **Clustering and dimensionality-reduction lectures**: the `segmentation-and-outliers` skill
-  (k-means, Ward, DBSCAN, GMM, PCA, Isolation Forest/LOF).
-- **LLM-as-critic** (earlier assignments): the independent `auditor` agent.
-
 ## References and inspiration
 
 The skills in this repo are written from scratch. Their design borrows ideas from:
