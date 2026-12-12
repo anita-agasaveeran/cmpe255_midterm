@@ -5,7 +5,7 @@ A team of specialist AI agents runs a full, **leakage-safe** data science projec
 
 - **Datasets:** Titanic (OpenML v1) and Adult Income (OpenML v2)
 - **Agent runtime:** Claude Code. The orchestrator is the main session and the specialists are subagents.
-- **Video walkthrough:** _TODO: YouTube link_
+- **Video walkthrough:** [Watch on Loom](https://www.loom.com/share/475b425ef7a44f3b8e790544d0a16cab)
 
 ---
 
